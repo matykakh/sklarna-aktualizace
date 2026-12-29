@@ -1,12 +1,12 @@
 {
- "code": 39,
- "name": "3.9",
- "file": "Sklarna-3.9.apk",
- "size": 9738443,
- "sha256": "adb65db181e262266f5a8e110177673575b97b9f9abbbe0607bb2add78bc0e4f",
+ "code": 40,
+ "name": "4.0",
+ "file": "Sklarna-4.0.apk",
+ "size": 10063175,
+ "sha256": "3f7065cf1e082fc7570073ca37609f36a9b1d5327d274c5f5435993e3f41deae",
  "news": [
-  "Krystaly potřebují dvakrát tolik světla",
-  "Zpívající sklenky mají delší melodii a je jich víc",
-  "Všechny mechaniky, staré i nové, se teď míchají až do posledního levelu"
+  "13 nových emotů od 50 do 2 000 mincí",
+  "Ultra vzácný Skleněný fénix za 10 000: vzplane, shoří a zrodí se znovu",
+  "Drobné opravy obchodu na malých displejích"
  ]
 }
