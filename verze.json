@@ -1,12 +1,11 @@
 {
- "code": 40,
- "name": "4.0",
- "file": "Sklarna-4.0.apk",
+ "code": 41,
+ "name": "4.1",
+ "file": "Sklarna-4.1.apk",
  "size": 10063175,
- "sha256": "3f7065cf1e082fc7570073ca37609f36a9b1d5327d274c5f5435993e3f41deae",
+ "sha256": "defce9058740bb65d6e5b3afc40029f20dca532bfdec9d4ca4ea771188ac9992",
  "news": [
-  "12 nových emotů od 50 do 2 000 mincí",
-  "Ultra vzácný Skleněný fénix za 10 000: vzplane, shoří a zrodí se znovu",
-  "Drobné opravy obchodu na malých displejích"
+  "Když skla samy spadnou do čtyřky, pětky, L nebo T, vždycky z nich vznikne power-up",
+  "Počty tahů lehce dorovnané, ať obtížnost zůstane stejná"
  ]
 }
