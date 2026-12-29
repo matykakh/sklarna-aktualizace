@@ -1,11 +1,12 @@
 {
- "code": 37,
- "name": "3.7",
- "file": "Sklarna-3.7.apk",
- "size": 9479480,
- "sha256": "026ec7df4ef72a42f2ad3fd3979220ad5f2bf1142a1814ce0fc1d131fe69f6fa",
+ "code": 38,
+ "name": "3.8",
+ "file": "Sklarna-3.8.apk",
+ "size": 9738443,
+ "sha256": "5201ada978f97f7961fb331d1d0f88e52e8dcc4ba5dbd696e91896f8805cfe1e",
  "news": [
-  "Duhová koule líp bere led: praskne i písek pod ním a je to pořádně vidět",
-  "Když na kouli jen ťukneš, počítá při výběru barvy i sklíčka pod ledem"
+  "Tři úplně nové věci: zpívající sklenky, bubliny a paprsek světla",
+  "Trojité bedny jsou pryč, nic nevydrží víc než dva zásahy",
+  "Skoro 200 předělaných levelů"
  ]
 }
