@@ -1,12 +1,12 @@
 {
- "code": 38,
- "name": "3.8",
- "file": "Sklarna-3.8.apk",
+ "code": 39,
+ "name": "3.9",
+ "file": "Sklarna-3.9.apk",
  "size": 9738443,
- "sha256": "5201ada978f97f7961fb331d1d0f88e52e8dcc4ba5dbd696e91896f8805cfe1e",
+ "sha256": "adb65db181e262266f5a8e110177673575b97b9f9abbbe0607bb2add78bc0e4f",
  "news": [
-  "Tři úplně nové věci: zpívající sklenky, bubliny a paprsek světla",
-  "Trojité bedny jsou pryč, nic nevydrží víc než dva zásahy",
-  "Skoro 200 předělaných levelů"
+  "Krystaly potřebují dvakrát tolik světla",
+  "Zpívající sklenky mají delší melodii a je jich víc",
+  "Všechny mechaniky, staré i nové, se teď míchají až do posledního levelu"
  ]
 }
