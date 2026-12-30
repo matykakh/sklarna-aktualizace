@@ -260,5 +260,37 @@ function handle(req, res) {
 /* zachytí jen /sklarna na jakémkoli http serveru v tomhle procesu */
 const emit = http.Server.prototype.emit;
 if (!http.Server.prototype.__sklarna) { http.Server.prototype.__sklarna = true; http.Server.prototype.emit = function (ev, req, res) { if (ev === 'request' && handle(req, res)) return true; return emit.apply(this, arguments); }; }
+/* ---------- Partie (druhá hra) – TENTO BLOK NECHÁVEJ I PŘI ÚPRAVÁCH SKLÁRNY ----------
+   Online část Partie leží v tomhle repozitáři jako partie/partie.cjs. Server si ji stáhne po startu a každých 5 minut
+   zkontroluje novou verzi; vymění ji, až nikdo nehraje. Obslouží jen adresu /partie, chyba tu Sklárnu ani Hernu nezastaví. */
+if (!http.Server.prototype.__partie) {
+  http.Server.prototype.__partie = true;
+  const Module = require('module'), LOC = path.join(__dirname, 'partie.cjs'), SRC = env.PARTIE_URL || 'https://raw.githubusercontent.com/matykakh/sklarna-aktualizace/main/partie/partie.cjs';
+  let mod = null, code = '', bad = '';
+  const check = async () => {
+    let c = '';
+    try {
+      const r = await fetch(SRC + '?t=' + Date.now(), { signal: AbortSignal.timeout(20000) }); if (!r.ok) throw new Error('HTTP ' + r.status); c = await r.text();
+      if (c !== code && c !== bad && /\/\* konec partie \*\/\s*$/.test(c) && !(mod && mod.busy())) {
+        const m = new Module(LOC, module); m.filename = LOC; m.paths = Module._nodeModulePaths(__dirname); m._compile(c, LOC);
+        if (typeof m.exports.upgrade !== 'function' || typeof m.exports.stop !== 'function') throw new Error('neúplný soubor');
+        const old = mod; mod = m.exports; code = c; console.log('[partie] běží verze ' + mod.VERZE); if (old) old.stop();
+      }
+    } catch (e) { if (c) bad = c; console.error('[partie]', e.message); }
+    setTimeout(check, mod ? +env.PARTIE_CHECK || 300000 : 30000).unref();
+  };
+  check();
+  const em = http.Server.prototype.emit;
+  http.Server.prototype.emit = function (ev, req, a, b) {
+    if ((ev === 'upgrade' || ev === 'request') && req && /^\/partie\/?(\?|$)/.test(req.url || '')) {
+      try {
+        if (ev === 'request') { a.writeHead(mod ? 200 : 503, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); a.end(JSON.stringify(mod ? mod.status() : { ok: false, hra: 'Partie', stav: 'stahuje se' })); }
+        else if (mod) mod.upgrade(req, a, b); else a.destroy();
+      } catch (e) { console.error('[partie]', e.message); try { a.destroy(); } catch (x) { /* už zavřeno */ } }
+      return true;
+    }
+    return em.apply(this, arguments);
+  };
+}
 if (require.main === module) http.createServer((q, r) => { r.writeHead(404); r.end(); }).listen(env.PORT || 3000, () => console.log('[sklarna] běží na portu ' + (env.PORT || 3000)));
 module.exports = { handle, flush, censor };

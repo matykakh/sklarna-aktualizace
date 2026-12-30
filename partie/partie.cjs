@@ -1,0 +1,2616 @@
+/* Partie – online část mobilní hry (WebSocket /partie). Server si ji odsud stahuje sám, viz konec souboru sklarna.cjs. */
+"use strict";
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __commonJS = (cb, mod) => function __require() {
+  return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+};
+
+// srv/rules.js
+var require_rules = __commonJS({
+  "srv/rules.js"(exports2, module2) {
+    "use strict";
+    var G2 = {};
+    var rint = (r, n) => Math.floor(r() * n);
+    var pick = (r, a) => a[rint(r, a.length)];
+    function shuffle(a, r) {
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = rint(r, i + 1), x = a[i];
+        a[i] = a[j];
+        a[j] = x;
+      }
+      return a;
+    }
+    var fill = (n, v) => {
+      const a = [];
+      for (let i = 0; i < n; i++) a.push(v);
+      return a;
+    };
+    var isInt = (x, a, b) => typeof x === "number" && x % 1 === 0 && x >= a && x < b;
+    var clone = (o) => JSON.parse(JSON.stringify(o));
+    var now0 = () => Date.now();
+    var best = (sc) => {
+      const m = Math.max.apply(null, sc), w = [];
+      sc.forEach((v, i) => {
+        if (v === m) w.push(i);
+      });
+      return w;
+    };
+    var KN = [[-2, -1], [-2, 1], [-1, -2], [-1, 2], [1, -2], [1, 2], [2, -1], [2, 1]];
+    var DG = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
+    var OR = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+    var AL = DG.concat(OR);
+    var VAL = [0, 100, 320, 330, 500, 900, 0];
+    var PST = [
+      null,
+      [0, 0, 0, 0, 0, 0, 0, 0, 50, 50, 50, 50, 50, 50, 50, 50, 10, 10, 20, 30, 30, 20, 10, 10, 5, 5, 10, 25, 25, 10, 5, 5, 0, 0, 0, 20, 20, 0, 0, 0, 5, -5, -10, 0, 0, -10, -5, 5, 5, 10, 10, -20, -20, 10, 10, 5, 0, 0, 0, 0, 0, 0, 0, 0],
+      [-50, -40, -30, -30, -30, -30, -40, -50, -40, -20, 0, 0, 0, 0, -20, -40, -30, 0, 10, 15, 15, 10, 0, -30, -30, 5, 15, 20, 20, 15, 5, -30, -30, 0, 15, 20, 20, 15, 0, -30, -30, 5, 10, 15, 15, 10, 5, -30, -40, -20, 0, 5, 5, 0, -20, -40, -50, -40, -30, -30, -30, -30, -40, -50],
+      [-20, -10, -10, -10, -10, -10, -10, -20, -10, 0, 0, 0, 0, 0, 0, -10, -10, 0, 5, 10, 10, 5, 0, -10, -10, 5, 5, 10, 10, 5, 5, -10, -10, 0, 10, 10, 10, 10, 0, -10, -10, 10, 10, 10, 10, 10, 10, -10, -10, 5, 0, 0, 0, 0, 5, -10, -20, -10, -10, -10, -10, -10, -10, -20],
+      [0, 0, 0, 0, 0, 0, 0, 0, 5, 10, 10, 10, 10, 10, 10, 5, -5, 0, 0, 0, 0, 0, 0, -5, -5, 0, 0, 0, 0, 0, 0, -5, -5, 0, 0, 0, 0, 0, 0, -5, -5, 0, 0, 0, 0, 0, 0, -5, -5, 0, 0, 0, 0, 0, 0, -5, 0, 0, 0, 5, 5, 0, 0, 0],
+      [-20, -10, -10, -5, -5, -10, -10, -20, -10, 0, 0, 0, 0, 0, 0, -10, -10, 0, 5, 5, 5, 5, 0, -10, -5, 0, 5, 5, 5, 5, 0, -5, 0, 0, 5, 5, 5, 5, 0, -5, -10, 5, 5, 5, 5, 5, 0, -10, -10, 0, 5, 0, 0, 0, 0, -10, -20, -10, -10, -5, -5, -10, -10, -20],
+      [-30, -40, -40, -50, -50, -40, -40, -30, -30, -40, -40, -50, -50, -40, -40, -30, -30, -40, -40, -50, -50, -40, -40, -30, -30, -40, -40, -50, -50, -40, -40, -30, -20, -30, -30, -40, -40, -30, -30, -20, -10, -20, -20, -20, -20, -20, -20, -10, 20, 20, 0, 0, 0, 0, 20, 20, 20, 30, 10, 0, 0, 10, 30, 20]
+    ];
+    var KEND = [-50, -40, -30, -20, -20, -30, -40, -50, -30, -20, -10, 0, 0, -10, -20, -30, -30, -10, 20, 30, 30, 20, -10, -30, -30, -10, 30, 40, 40, 30, -10, -30, -30, -10, 30, 40, 40, 30, -10, -30, -30, -10, 20, 30, 30, 20, -10, -30, -30, -30, 0, 0, 0, 0, -30, -30, -50, -30, -30, -30, -30, -30, -30, -50];
+    var colOf = (x) => x === 0 ? -1 : x > 6 ? 1 : 0;
+    var typ = (x) => x > 6 ? x - 6 : x;
+    function chAtt(b, sq, by) {
+      const r = sq >> 3, c = sq & 7, o = by ? 6 : 0;
+      const pr = by ? r - 1 : r + 1;
+      if (pr >= 0 && pr < 8) {
+        if (c > 0 && b[pr * 8 + c - 1] === 1 + o) return true;
+        if (c < 7 && b[pr * 8 + c + 1] === 1 + o) return true;
+      }
+      for (const d of KN) {
+        const y = r + d[0], x = c + d[1];
+        if (y >= 0 && y < 8 && x >= 0 && x < 8 && b[y * 8 + x] === 2 + o) return true;
+      }
+      for (let k = 0; k < 8; k++) {
+        const d = AL[k];
+        let y = r + d[0], x = c + d[1], n = 1;
+        while (y >= 0 && y < 8 && x >= 0 && x < 8) {
+          const q = b[y * 8 + x];
+          if (q) {
+            if (colOf(q) === by) {
+              const t = typ(q);
+              if (t === 5 || n === 1 && t === 6 || (k < 4 ? t === 3 : t === 4)) return true;
+            }
+            break;
+          }
+          y += d[0];
+          x += d[1];
+          n++;
+        }
+      }
+      return false;
+    }
+    function chGen(s, caps) {
+      const b = s.b, me = s.t, out = [], o = me ? 6 : 0;
+      for (let i = 0; i < 64; i++) {
+        const q = b[i];
+        if (!q || colOf(q) !== me) continue;
+        const t = typ(q), r = i >> 3, c = i & 7;
+        if (t === 1) {
+          const dy = me ? 1 : -1, y = r + dy, last = me ? 7 : 0, st = me ? 1 : 6;
+          const add = (to) => {
+            if (y === last) {
+              out.push([i, to, 5]);
+              out.push([i, to, 4], [i, to, 3], [i, to, 2]);
+            } else out.push([i, to, 0]);
+          };
+          if (!b[y * 8 + c]) {
+            if (!caps || y === last) add(y * 8 + c);
+            if (!caps && r === st && !b[(y + dy) * 8 + c]) out.push([i, (y + dy) * 8 + c, 0]);
+          }
+          for (const dx of [-1, 1]) {
+            const x = c + dx;
+            if (x < 0 || x > 7) continue;
+            const to = y * 8 + x;
+            if (b[to] && colOf(b[to]) !== me || to === s.ep) add(to);
+          }
+        } else if (t === 2 || t === 6) {
+          for (const d of t === 2 ? KN : AL) {
+            const y = r + d[0], x = c + d[1];
+            if (y < 0 || y > 7 || x < 0 || x > 7) continue;
+            const to = y * 8 + x, z = b[to];
+            if (z ? colOf(z) !== me : !caps) out.push([i, to, 0]);
+          }
+          if (t === 6 && !caps) {
+            const h = me ? 0 : 56, K = me ? 4 : 1, Q = me ? 8 : 2;
+            if (i === h + 4 && s.c & (K | Q) && !chAtt(b, i, 1 - me)) {
+              if (s.c & K && !b[h + 5] && !b[h + 6] && b[h + 7] === 4 + o && !chAtt(b, h + 5, 1 - me)) out.push([i, h + 6, 0]);
+              if (s.c & Q && !b[h + 3] && !b[h + 2] && !b[h + 1] && b[h] === 4 + o && !chAtt(b, h + 3, 1 - me)) out.push([i, h + 2, 0]);
+            }
+          }
+        } else {
+          const ds = t === 3 ? DG : t === 4 ? OR : AL;
+          for (const d of ds) {
+            let y = r + d[0], x = c + d[1];
+            while (y >= 0 && y < 8 && x >= 0 && x < 8) {
+              const to = y * 8 + x, z = b[to];
+              if (z) {
+                if (colOf(z) !== me) out.push([i, to, 0]);
+                break;
+              }
+              if (!caps) out.push([i, to, 0]);
+              y += d[0];
+              x += d[1];
+            }
+          }
+        }
+      }
+      return out;
+    }
+    var CR = fill(64, 15);
+    CR[60] = 12;
+    CR[56] = 13;
+    CR[63] = 14;
+    CR[4] = 3;
+    CR[0] = 7;
+    CR[7] = 11;
+    function chDo(s, m) {
+      const b = s.b, q = b[m[0]], u = [b[m[1]], s.c, s.ep, -1], t = typ(q), o = s.t ? 6 : 0;
+      b[m[1]] = m[2] ? m[2] + o : q;
+      b[m[0]] = 0;
+      if (t === 1 && m[1] === s.ep) {
+        const cs = m[1] + (s.t ? -8 : 8);
+        u[3] = cs;
+        u[0] = 0;
+        b[cs] = 0;
+      }
+      if (t === 6 && Math.abs(m[1] - m[0]) === 2) {
+        const k = m[1] > m[0];
+        const a = k ? m[1] + 1 : m[1] - 2, z = k ? m[1] - 1 : m[1] + 1;
+        b[z] = b[a];
+        b[a] = 0;
+      }
+      s.c &= CR[m[0]] & CR[m[1]];
+      s.ep = t === 1 && Math.abs(m[1] - m[0]) === 16 ? m[0] + m[1] >> 1 : -1;
+      s.t = 1 - s.t;
+      return u;
+    }
+    function chUndo(s, m, u) {
+      s.t = 1 - s.t;
+      const b = s.b, o = s.t ? 6 : 0;
+      let q = m[2] ? 1 + o : b[m[1]];
+      b[m[0]] = q;
+      b[m[1]] = u[0];
+      s.c = u[1];
+      s.ep = u[2];
+      if (u[3] >= 0) b[u[3]] = s.t ? 1 : 7;
+      if (typ(q) === 6 && Math.abs(m[1] - m[0]) === 2) {
+        const k = m[1] > m[0];
+        const a = k ? m[1] + 1 : m[1] - 2, z = k ? m[1] - 1 : m[1] + 1;
+        b[a] = b[z];
+        b[z] = 0;
+      }
+    }
+    function chLegal(s) {
+      const o = [], me = s.t;
+      for (const m of chGen(s)) {
+        const u = chDo(s, m);
+        const k = s.b.indexOf(me ? 12 : 6);
+        if (!chAtt(s.b, k, 1 - me)) o.push(m);
+        chUndo(s, m, u);
+      }
+      return o;
+    }
+    function chEval(s) {
+      let v = 0, mat = 0;
+      const b = s.b;
+      for (let i = 0; i < 64; i++) {
+        const q = b[i];
+        if (q && typ(q) !== 1) mat += VAL[typ(q)];
+      }
+      const endg = mat < 2600;
+      for (let i = 0; i < 64; i++) {
+        const q = b[i];
+        if (!q) continue;
+        const t = typ(q), w = q < 7, k = w ? i : i ^ 56;
+        const e = VAL[t] + (t === 6 && endg ? KEND : PST[t])[k];
+        v += w ? e : -e;
+      }
+      return s.t ? -v : v;
+    }
+    function chSearch(s, lvl, rnd, ms) {
+      const end = Date.now() + ms, STOP = {};
+      let nodes = 0;
+      const order = (l) => {
+        for (const m of l) m[3] = s.b[m[1]] ? 10 * VAL[typ(s.b[m[1]])] - VAL[typ(s.b[m[0]])] + 5e3 : m[2] ? 4e3 : 0;
+        return l.sort((a, z) => z[3] - a[3]);
+      };
+      const inC = () => chAtt(s.b, s.b.indexOf(s.t ? 12 : 6), 1 - s.t);
+      const qs = (a, z, d) => {
+        if ((++nodes & 255) === 0 && Date.now() > end) throw STOP;
+        const e = chEval(s);
+        if (e >= z) return z;
+        if (e > a) a = e;
+        if (d > 6) return a;
+        for (const m of order(chGen(s, true))) {
+          if (s.b[m[1]] && typ(s.b[m[1]]) === 6) return 3e4;
+          const u = chDo(s, m);
+          let v;
+          try {
+            v = -qs(-z, -a, d + 1);
+          } finally {
+            chUndo(s, m, u);
+          }
+          if (v >= z) return z;
+          if (v > a) a = v;
+        }
+        return a;
+      };
+      const ab = (d, a, z, ply) => {
+        if ((++nodes & 255) === 0 && Date.now() > end) throw STOP;
+        const chk = inC();
+        if (chk && ply < 12) d++;
+        if (d <= 0) return qs(a, z, 0);
+        let any = false;
+        const me = s.t;
+        for (const m of order(chGen(s))) {
+          const u = chDo(s, m);
+          let v;
+          try {
+            if (chAtt(s.b, s.b.indexOf(me ? 12 : 6), 1 - me)) continue;
+            any = true;
+            v = -ab(d - 1, -z, -a, ply + 1);
+          } finally {
+            chUndo(s, m, u);
+          }
+          if (v >= z) return z;
+          if (v > a) a = v;
+        }
+        return any ? a : chk ? -2e4 + ply : 0;
+      };
+      let root = chLegal(s);
+      if (!root.length) return null;
+      shuffle(root, rnd);
+      order(root);
+      let bestM = root[0];
+      const maxD = lvl === 1 ? 1 : lvl === 2 ? 2 : 12, noise = lvl === 1 ? 120 : lvl === 2 ? 25 : 0;
+      try {
+        for (let d = 1; d <= maxD; d++) {
+          const sc = [];
+          let a = -3e4;
+          for (const m of root) {
+            const u = chDo(s, m);
+            let v;
+            try {
+              v = -ab(d - 1, -3e4, noise ? 3e4 : -a, 1);
+            } finally {
+              chUndo(s, m, u);
+            }
+            const k = m.slice(0, 3);
+            if (s.rep) {
+              const uu = chDo(s, m);
+              if (s.rep[chKey(s)]) v = Math.min(v, v > 0 ? v - 60 : v);
+              chUndo(s, m, uu);
+            }
+            v += noise ? (rnd() - 0.5) * 2 * noise : 0;
+            sc.push([v, m, k]);
+            if (v > a) a = v;
+          }
+          sc.sort((x, y) => y[0] - x[0]);
+          bestM = sc[0][1];
+          root = sc.map((x) => x[1]);
+          if (sc[0][0] > 19e3) break;
+        }
+      } catch (e) {
+        if (e !== STOP) throw e;
+      }
+      return { f: bestM[0], t: bestM[1], p: bestM[2] || void 0 };
+    }
+    var chKey = (s) => s.b.join("") + s.t + s.c + s.ep;
+    G2.sachy = {
+      name: "Šachy",
+      min: 2,
+      max: 2,
+      tt: 120,
+      init() {
+        const back = [4, 2, 3, 5, 6, 3, 2, 4], b = fill(64, 0);
+        for (let i = 0; i < 8; i++) {
+          b[i] = back[i] + 6;
+          b[8 + i] = 7;
+          b[48 + i] = 1;
+          b[56 + i] = back[i];
+        }
+        const s = { n: 2, t: 0, b, c: 15, ep: -1, h: 0, rep: {}, ck: -1, last: null, cap: [[], []], ev: [], end: null };
+        s.rep[chKey(s)] = 1;
+        return s;
+      },
+      moves(s) {
+        return chLegal(s).map((m) => ({ f: m[0], t: m[1], p: m[2] || void 0 }));
+      },
+      mv(s, p, m) {
+        if (s.t !== p) return false;
+        const L = chLegal(s), a = L.filter((x2) => x2[0] === m.f && x2[1] === m.t);
+        if (!a.length) return false;
+        const x = a[0][2] ? a.filter((y) => y[2] === m.p)[0] || a[0] : a[0];
+        const pawn = typ(s.b[x[0]]) === 1, pc = s.b[x[0]], tk = s.b[x[1]], cas = typ(pc) === 6 && Math.abs(x[1] - x[0]) === 2;
+        const u = chDo(s, x), cap = tk || (u[3] >= 0 ? p ? 1 : 7 : 0);
+        s.ev = [{ k: "mv", f: x[0], t: x[1], pc, cap, cs: u[3] >= 0 ? u[3] : x[1] }];
+        if (cas) {
+          const k2 = x[1] > x[0];
+          s.ev.push({ k: "mv", f: k2 ? x[1] + 1 : x[1] - 2, t: k2 ? x[1] - 1 : x[1] + 1, pc: p ? 10 : 4 });
+        }
+        if (cap) s.cap[p].push(cap);
+        s.last = [x[0], x[1]];
+        if (pawn || cap) {
+          s.h = 0;
+          s.rep = {};
+        } else s.h++;
+        const k = chKey(s);
+        s.rep[k] = (s.rep[k] || 0) + 1;
+        const kg = s.b.indexOf(s.t ? 12 : 6), chk = chAtt(s.b, kg, 1 - s.t);
+        s.ck = chk ? kg : -1;
+        if (!chLegal(s).length) s.end = chk ? { w: [p], why: "Šach mat" } : { w: [], why: "Pat" };
+        else if (s.rep[k] >= 3) s.end = { w: [], why: "Třikrát stejná pozice" };
+        else if (s.h >= 100) s.end = { w: [], why: "50 tahů bez braní" };
+        else {
+          const r = s.b.filter((q) => q && typ(q) !== 6).map(typ);
+          if (!r.length || r.length === 1 && (r[0] === 2 || r[0] === 3)) s.end = { w: [], why: "Nedostatek figur na mat" };
+        }
+        return true;
+      },
+      view(s) {
+        const v = Object.assign({}, s);
+        delete v.rep;
+        return v;
+      },
+      bot(s, p, l, r, ms) {
+        const c = { b: s.b.slice(), t: s.t, c: s.c, ep: s.ep, rep: s.rep };
+        return chSearch(c, l, r, ms || 500);
+      }
+    };
+    var dCol = (q) => q === 0 ? -1 : q < 3 ? 0 : 1;
+    var dKing = (q) => q === 2 || q === 4;
+    function dJumps(b, from, q) {
+      const me = dCol(q), res = [], K = dKing(q), dirs = K ? DG : me ? [[1, -1], [1, 1]] : [[-1, -1], [-1, 1]];
+      const go = (sq, path, caps) => {
+        let ext = false;
+        const r = sq >> 3, c = sq & 7;
+        for (const d of dirs) {
+          let y = r + d[0], x = c + d[1];
+          if (K) while (y >= 0 && y < 8 && x >= 0 && x < 8 && !b[y * 8 + x]) {
+            y += d[0];
+            x += d[1];
+          }
+          if (y < 0 || y > 7 || x < 0 || x > 7) continue;
+          const v = y * 8 + x;
+          if (!b[v] || dCol(b[v]) === me || caps.indexOf(v) >= 0) continue;
+          y += d[0];
+          x += d[1];
+          while (y >= 0 && y < 8 && x >= 0 && x < 8 && !b[y * 8 + x]) {
+            ext = true;
+            go(y * 8 + x, path.concat(y * 8 + x), caps.concat(v));
+            if (!K) break;
+            y += d[0];
+            x += d[1];
+          }
+        }
+        if (!ext && caps.length) res.push({ p: path, x: caps });
+      };
+      b[from] = 0;
+      go(from, [from], []);
+      b[from] = q;
+      return res;
+    }
+    function dGen(b, me) {
+      let kj = [], mj = [], q0 = [];
+      for (let i = 0; i < 64; i++) if (dCol(b[i]) === me) {
+        const j = dJumps(b, i, b[i]);
+        if (dKing(b[i])) kj = kj.concat(j);
+        else mj = mj.concat(j);
+      }
+      if (kj.length) return kj;
+      if (mj.length) return mj;
+      for (let i = 0; i < 64; i++) if (dCol(b[i]) === me) {
+        const K = dKing(b[i]), dirs = K ? DG : me ? [[1, -1], [1, 1]] : [[-1, -1], [-1, 1]];
+        for (const d of dirs) {
+          let y = (i >> 3) + d[0], x = (i & 7) + d[1];
+          while (y >= 0 && y < 8 && x >= 0 && x < 8 && !b[y * 8 + x]) {
+            q0.push({ p: [i, y * 8 + x], x: [] });
+            if (!K) break;
+            y += d[0];
+            x += d[1];
+          }
+        }
+      }
+      return q0;
+    }
+    function dApply(b, m) {
+      const f = m.p[0], t = m.p[m.p.length - 1], q = b[f];
+      b[f] = 0;
+      for (const c of m.x) b[c] = 0;
+      b[t] = q === 1 && t < 8 ? 2 : q === 3 && t > 55 ? 4 : q;
+    }
+    G2.dama = {
+      name: "Dáma",
+      min: 2,
+      max: 2,
+      tt: 75,
+      init() {
+        const b = fill(64, 0);
+        for (let i = 0; i < 64; i++) if (((i >> 3) + (i & 7)) % 2) {
+          if (i < 24) b[i] = 3;
+          if (i > 39) b[i] = 1;
+        }
+        return { n: 2, t: 0, b, q: 0, last: null, ev: [], end: null };
+      },
+      moves(s) {
+        return dGen(s.b, s.t);
+      },
+      mv(s, p, m) {
+        if (s.t !== p || !m.p || !Array.isArray(m.p) || m.p.length > 14) return false;
+        const k = m.p.join(), a = dGen(s.b, p).filter((x) => x.p.join() === k)[0];
+        if (!a) return false;
+        const q = s.b[a.p[0]], cp = a.x.map((i) => s.b[i]);
+        dApply(s.b, a);
+        s.ev = [{ k: "path", p: a.p, x: a.x, cp, pc: q, up: s.b[a.p[a.p.length - 1]] !== q }];
+        s.last = a.p;
+        s.q = a.x.length || !dKing(q) ? 0 : s.q + 1;
+        s.t = 1 - p;
+        if (!dGen(s.b, s.t).length) s.end = { w: [p], why: s.b.some((z) => dCol(z) === s.t) ? "Soupeř nemá kam táhnout" : "Všechny kameny sebrány" };
+        else if (s.q >= 60) s.end = { w: [], why: "30 tahů dámou bez braní" };
+        return true;
+      },
+      bot(s, p, l, r, ms) {
+        const end = Date.now() + (ms || 350), STOP = {};
+        let n = 0;
+        const ev = (b, me) => {
+          let v = 0;
+          for (let i = 0; i < 64; i++) {
+            const q = b[i];
+            if (!q) continue;
+            const w = dCol(q) === 0, R = i >> 3, c = i & 7;
+            let e = dKing(q) ? 330 : 100 + (w ? 7 - R : R) * 3 + ((w ? R === 7 : R === 0) ? 8 : 0);
+            if (c > 1 && c < 6) e += 3;
+            v += w ? e : -e;
+          }
+          return me ? -v : v;
+        };
+        const ab = (b, me, d, a, z, ply) => {
+          if ((++n & 127) === 0 && Date.now() > end) throw STOP;
+          const L2 = dGen(b, me);
+          if (!L2.length) return -9e3 + ply;
+          if (d <= 0 && !L2[0].x.length) return ev(b, me);
+          if (ply > 20) return ev(b, me);
+          for (const m of L2) {
+            const c = b.slice();
+            dApply(c, m);
+            const v = -ab(c, 1 - me, d - 1, -z, -a, ply + 1);
+            if (v >= z) return z;
+            if (v > a) a = v;
+          }
+          return a;
+        };
+        let L = shuffle(dGen(s.b, p), r);
+        if (L.length < 2) return L[0] && { p: L[0].p };
+        let bm = L[0];
+        const N = l === 1 ? 70 : l === 2 ? 12 : 0;
+        try {
+          for (let d = 1; d <= (l === 1 ? 1 : l === 2 ? 3 : 14); d++) {
+            let a = -1e5, x = null;
+            const o = [];
+            for (const m of L) {
+              const c = s.b.slice();
+              dApply(c, m);
+              let v = -ab(c, 1 - p, d - 1, -1e5, N ? 1e5 : -a, 1) + (N ? (r() - 0.5) * 2 * N : 0);
+              o.push([v, m]);
+              if (v > a) {
+                a = v;
+                x = m;
+              }
+            }
+            bm = x;
+            o.sort((i, j) => j[0] - i[0]);
+            L = o.map((i) => i[1]);
+          }
+        } catch (e) {
+          if (e !== STOP) throw e;
+        }
+        return { p: bm.p };
+      }
+    };
+    var D4 = [[0, 1], [1, 0], [1, 1], [1, -1]];
+    function lineWin(b, W, H, i, need) {
+      const v = b[i], r = Math.floor(i / W), c = i % W;
+      for (const d of D4) {
+        const l = [i];
+        for (const g of [1, -1]) {
+          let y = r + d[0] * g, x = c + d[1] * g;
+          while (y >= 0 && y < H && x >= 0 && x < W && b[y * W + x] === v) {
+            l.push(y * W + x);
+            y += d[0] * g;
+            x += d[1] * g;
+          }
+        }
+        if (l.length >= need) return l.sort((a, z) => a - z);
+      }
+      return null;
+    }
+    var PW = 15;
+    var PWT = [1, 14, 160, 2600, 9e4];
+    function pScore(b, i, v) {
+      const r = Math.floor(i / PW), c = i % PW;
+      let s = 0;
+      for (const d of D4) for (let o = -4; o <= 0; o++) {
+        let n = 0, ok = true;
+        for (let k = 0; k < 5; k++) {
+          const y = r + d[0] * (o + k), x = c + d[1] * (o + k);
+          if (y < 0 || y >= PW || x < 0 || x >= PW) {
+            ok = false;
+            break;
+          }
+          const q = b[y * PW + x];
+          if (q === v) n++;
+          else if (q) {
+            ok = false;
+            break;
+          }
+        }
+        if (ok) s += PWT[n];
+      }
+      return s;
+    }
+    function pCand(b) {
+      const o = [];
+      let any = false;
+      for (let i = 0; i < 225; i++) {
+        if (b[i]) {
+          any = true;
+          continue;
+        }
+        const r = Math.floor(i / PW), c = i % PW;
+        let near = false;
+        for (let y = Math.max(0, r - 2); y <= Math.min(14, r + 2) && !near; y++) for (let x = Math.max(0, c - 2); x <= Math.min(14, c + 2); x++) if (b[y * PW + x]) {
+          near = true;
+          break;
+        }
+        if (near) o.push(i);
+      }
+      return any ? o : [112];
+    }
+    var PWN = [];
+    var PWC = [];
+    for (let i = 0; i < 225; i++) PWC.push([]);
+    for (let r = 0; r < 15; r++) for (let c = 0; c < 15; c++) for (const d of D4) {
+      const l = [];
+      for (let k = 0; k < 5; k++) {
+        const y = r + d[0] * k, x = c + d[1] * k;
+        if (y < 0 || y > 14 || x < 0 || x > 14) break;
+        l.push(y * 15 + x);
+      }
+      if (l.length === 5) {
+        for (const i of l) PWC[i].push(PWN.length);
+        PWN.push(l);
+      }
+    }
+    var PEV = [0, 1, 11, 90, 700, 0];
+    function pSearch(b, me, root, ms) {
+      const end = Date.now() + ms, STOP = {}, C = [null, new Int8Array(PWN.length), new Int8Array(PWN.length)], T = [0, 0, 0], F = [0, 0, 0];
+      let n = 0;
+      const put = (i, v, s) => {
+        const A = C[v], B = C[3 - v];
+        for (const w of PWC[i]) {
+          const a = A[w], z = B[w];
+          if (!z) {
+            T[v] -= PEV[a];
+            if (a === 4) F[v]--;
+          } else if (!a) {
+            T[3 - v] -= PEV[z];
+            if (z === 4) F[3 - v]--;
+          }
+          A[w] = a + s;
+          const a2 = a + s;
+          if (!z) {
+            T[v] += PEV[a2];
+            if (a2 === 4) F[v]++;
+          } else if (!a2) {
+            T[3 - v] += PEV[z];
+            if (z === 4) F[3 - v]++;
+          }
+        }
+        b[i] = s > 0 ? v : 0;
+      };
+      for (let i = 0; i < 225; i++) if (b[i]) {
+        const v = b[i];
+        b[i] = 0;
+        put(i, v, 1);
+      }
+      const hot = (v) => {
+        const o = [];
+        for (let w = 0; w < PWN.length; w++) if (C[v][w] === 4 && !C[3 - v][w]) {
+          for (const i of PWN[w]) if (!b[i] && o.indexOf(i) < 0) o.push(i);
+        }
+        return o;
+      };
+      const val = (i, v) => {
+        let s = 0;
+        const A = C[v], B = C[3 - v];
+        for (const w of PWC[i]) {
+          if (!B[w]) s += PWT[A[w]];
+          if (!A[w]) s += PWT[B[w]] * 0.8;
+        }
+        return s;
+      };
+      const ab = (v, d, a, z, ply) => {
+        if ((++n & 63) === 0 && Date.now() > end) throw STOP;
+        if (F[v]) return 1e6 - ply;
+        let L;
+        if (F[3 - v]) {
+          L = hot(3 - v);
+          if (L.length > 1) return -1e6 + ply + 1;
+          if (ply < 14) d = Math.max(d, 1);
+        }
+        if (d <= 0) return T[v] * 1.35 - T[3 - v];
+        if (!L) L = pCand(b).map((i) => [val(i, v), i]).sort((x, y) => y[0] - x[0]).slice(0, 9).map((x) => x[1]);
+        if (!L.length) return 0;
+        for (const i of L) {
+          put(i, v, 1);
+          let q;
+          try {
+            q = -ab(3 - v, d - 1, -z, -a, ply + 1);
+          } finally {
+            put(i, v, -1);
+          }
+          if (q >= z) return z;
+          if (q > a) a = q;
+        }
+        return a;
+      };
+      const must = hot(3 - me);
+      if (must.length) return must[0];
+      let bi = root[0];
+      try {
+        for (let d = 1; d <= 8; d++) {
+          let a = -1e9, x = root[0];
+          const o = [];
+          for (const i of root) {
+            put(i, me, 1);
+            let q;
+            try {
+              q = -ab(3 - me, d - 1, -1e9, -a, 1);
+            } finally {
+              put(i, me, -1);
+            }
+            o.push([q, i]);
+            if (q > a) {
+              a = q;
+              x = i;
+            }
+          }
+          bi = x;
+          root = [x].concat(root.filter((i) => i !== x));
+          if (Math.abs(a) > 9e5) break;
+        }
+      } catch (e) {
+        if (e !== STOP) throw e;
+      }
+      return bi;
+    }
+    G2.piskvorky = {
+      name: "Piškvorky",
+      min: 2,
+      max: 2,
+      tt: 45,
+      init() {
+        return { n: 2, t: 0, b: fill(225, 0), last: -1, line: null, c: 0, ev: [], end: null };
+      },
+      moves(s) {
+        const o = [];
+        s.b.forEach((v, i) => {
+          if (!v) o.push({ i });
+        });
+        return o;
+      },
+      mv(s, p, m) {
+        if (s.t !== p || !isInt(m.i, 0, 225) || s.b[m.i]) return false;
+        s.b[m.i] = p + 1;
+        s.last = m.i;
+        s.c++;
+        s.ev = [{ k: "put", i: m.i, p }];
+        s.t = 1 - p;
+        const l = lineWin(s.b, 15, 15, m.i, 5);
+        if (l) {
+          s.line = l;
+          s.end = { w: [p], why: "Pět v řadě" };
+        } else if (s.c === 225) s.end = { w: [], why: "Plná plocha" };
+        return true;
+      },
+      bot(s, p, l, r, ms) {
+        const b = s.b.slice(), me = p + 1, op = 2 - p, C = pCand(b);
+        const sc = (i) => pScore(b, i, me) * 1.15 + pScore(b, i, op);
+        let L = C.map((i) => [sc(i) * (l === 1 ? 0.35 + r() : l === 2 ? 0.85 + r() * 0.3 : 1) + r(), i]).sort((a, z) => z[0] - a[0]);
+        if (l < 3 || L[0][0] > 9e4) return { i: L[0][1] };
+        const bi = pSearch(b, me, L.slice(0, 14).map((e) => e[1]), ms || 450);
+        return { i: bi };
+      }
+    };
+    var C4 = (() => {
+      const o = [];
+      for (let r = 0; r < 6; r++) for (let c = 0; c < 7; c++) for (const d of D4) {
+        const l = [];
+        for (let k = 0; k < 4; k++) {
+          const y = r + d[0] * k, x = c + d[1] * k;
+          if (y < 0 || y > 5 || x < 0 || x > 6) break;
+          l.push(y * 7 + x);
+        }
+        if (l.length === 4) o.push(l);
+      }
+      return o;
+    })();
+    var c4row = (b, c) => {
+      for (let r = 5; r >= 0; r--) if (!b[r * 7 + c]) return r;
+      return -1;
+    };
+    G2.ctyrka = {
+      name: "Čtyři v řadě",
+      min: 2,
+      max: 2,
+      tt: 40,
+      init() {
+        return { n: 2, t: 0, b: fill(42, 0), last: -1, line: null, c: 0, ev: [], end: null };
+      },
+      moves(s) {
+        const o = [];
+        for (let c = 0; c < 7; c++) if (!s.b[c]) o.push({ c });
+        return o;
+      },
+      mv(s, p, m) {
+        if (s.t !== p || !isInt(m.c, 0, 7) || s.b[m.c]) return false;
+        const r = c4row(s.b, m.c), i = r * 7 + m.c;
+        s.b[i] = p + 1;
+        s.last = i;
+        s.c++;
+        s.t = 1 - p;
+        s.ev = [{ k: "drop", i, p }];
+        const l = lineWin(s.b, 7, 6, i, 4);
+        if (l) {
+          s.line = l;
+          s.end = { w: [p], why: "Čtyři v řadě" };
+        } else if (s.c === 42) s.end = { w: [], why: "Plná deska" };
+        return true;
+      },
+      bot(s, p, l, r, ms) {
+        const b = s.b.slice(), ORD = [3, 2, 4, 1, 5, 0, 6], end = Date.now() + (ms || 300), STOP = {};
+        let n = 0;
+        const ev = (me) => {
+          let v = 0;
+          for (const w of C4) {
+            let a = 0, z = 0;
+            for (const i of w) {
+              if (b[i] === me) a++;
+              else if (b[i]) z++;
+            }
+            if (a && !z) v += a === 3 ? 40 : a === 2 ? 8 : 1;
+            else if (z && !a) v -= z === 3 ? 44 : z === 2 ? 8 : 1;
+          }
+          return v;
+        };
+        const ab = (me, d, a, z, ply) => {
+          if ((++n & 255) === 0 && Date.now() > end) throw STOP;
+          let any = false;
+          for (const c of ORD) {
+            const y = c4row(b, c);
+            if (y < 0) continue;
+            any = true;
+            const i = y * 7 + c;
+            b[i] = me;
+            let v;
+            try {
+              v = lineWin(b, 7, 6, i, 4) ? 1e4 - ply : d <= 1 ? -ev(3 - me) : -ab(3 - me, d - 1, -z, -a, ply + 1);
+            } finally {
+              b[i] = 0;
+            }
+            if (v >= z) return z;
+            if (v > a) a = v;
+          }
+          return any ? a : 0;
+        };
+        let bc = -1;
+        const N = l === 1 ? 45 : l === 2 ? 6 : 0, cs = ORD.filter((c) => !b[c]);
+        if (r() < 0.5) cs.reverse(), cs.sort((x, y) => Math.abs(x - 3) - Math.abs(y - 3));
+        try {
+          for (let d = l === 1 ? 2 : 1; d <= (l === 1 ? 2 : l === 2 ? 4 : 16); d++) {
+            let a = -1e9, x = cs[0];
+            for (const c of cs) {
+              const i = c4row(b, c) * 7 + c;
+              b[i] = p + 1;
+              let v;
+              try {
+                v = lineWin(b, 7, 6, i, 4) ? 1e4 : d === 1 ? ev(p + 1) : -ab(2 - p, d - 1, -1e9, N ? 1e9 : -a, 1);
+              } finally {
+                b[i] = 0;
+              }
+              if (N) v += (r() - 0.5) * 2 * N;
+              if (v > a) {
+                a = v;
+                x = c;
+              }
+            }
+            bc = x;
+            if (Math.abs(a) > 9e3) break;
+          }
+        } catch (e) {
+          if (e !== STOP) throw e;
+        }
+        return { c: bc < 0 ? cs[0] : bc };
+      }
+    };
+    var RW = [100, -20, 10, 5, 5, 10, -20, 100, -20, -40, -2, -2, -2, -2, -40, -20, 10, -2, 3, 1, 1, 3, -2, 10, 5, -2, 1, 0, 0, 1, -2, 5];
+    var RWT = RW.concat(RW.slice(24, 32), RW.slice(16, 24), RW.slice(8, 16), RW.slice(0, 8));
+    function rvFlips(b, i, me) {
+      if (b[i]) return [];
+      const r = i >> 3, c = i & 7, op = 3 - me;
+      let o = [];
+      for (const d of AL) {
+        const l = [];
+        let y = r + d[0], x = c + d[1];
+        while (y >= 0 && y < 8 && x >= 0 && x < 8 && b[y * 8 + x] === op) {
+          l.push(y * 8 + x);
+          y += d[0];
+          x += d[1];
+        }
+        if (l.length && y >= 0 && y < 8 && x >= 0 && x < 8 && b[y * 8 + x] === me) o = o.concat(l);
+      }
+      return o;
+    }
+    var rvMoves = (b, me) => {
+      const o = [];
+      for (let i = 0; i < 64; i++) if (!b[i] && rvFlips(b, i, me).length) o.push(i);
+      return o;
+    };
+    var cnt = (b, v) => {
+      let n = 0;
+      for (const q of b) if (q === v) n++;
+      return n;
+    };
+    G2.reversi = {
+      name: "Reversi",
+      min: 2,
+      max: 2,
+      tt: 60,
+      init() {
+        const b = fill(64, 0);
+        b[27] = b[36] = 2;
+        b[28] = b[35] = 1;
+        return { n: 2, t: 0, b, sc: [2, 2], last: -1, ev: [], end: null };
+      },
+      moves(s) {
+        return rvMoves(s.b, s.t + 1).map((i) => ({ i }));
+      },
+      mv(s, p, m) {
+        if (s.t !== p || !isInt(m.i, 0, 64)) return false;
+        const f = rvFlips(s.b, m.i, p + 1);
+        if (!f.length) return false;
+        s.b[m.i] = p + 1;
+        for (const i of f) s.b[i] = p + 1;
+        s.last = m.i;
+        s.ev = [{ k: "flip", i: m.i, f, p }];
+        s.sc = [cnt(s.b, 1), cnt(s.b, 2)];
+        if (rvMoves(s.b, 2 - p).length) s.t = 1 - p;
+        else if (rvMoves(s.b, p + 1).length) s.ev.push({ k: "pass", p: 1 - p });
+        else {
+          s.t = 1 - p;
+          s.end = { w: s.sc[0] === s.sc[1] ? [] : best(s.sc), why: s.sc[0] + " : " + s.sc[1] };
+        }
+        return true;
+      },
+      bot(s, p, l, r, ms) {
+        const end = Date.now() + (ms || 350), STOP = {};
+        let n = 0;
+        const ev = (b, me) => {
+          let v = 0, e = 0;
+          for (let i = 0; i < 64; i++) {
+            if (!b[i]) e++;
+            else v += b[i] === me ? RWT[i] : -RWT[i];
+          }
+          if (e < 8) v += 6 * (cnt(b, me) - cnt(b, 3 - me));
+          return v + 7 * (rvMoves(b, me).length - rvMoves(b, 3 - me).length);
+        };
+        const play = (b, i, me) => {
+          const c = b.slice();
+          for (const f of rvFlips(b, i, me)) c[f] = me;
+          c[i] = me;
+          return c;
+        };
+        const ab = (b, me, d, a, z, ps2) => {
+          if ((++n & 31) === 0 && Date.now() > end) throw STOP;
+          if (d <= 0) return ev(b, me);
+          const L2 = rvMoves(b, me);
+          if (!L2.length) {
+            if (ps2) return 1e3 * (cnt(b, me) - cnt(b, 3 - me));
+            return -ab(b, 3 - me, d, -z, -a, true);
+          }
+          L2.sort((x, y) => RWT[y] - RWT[x]);
+          for (const i of L2) {
+            const v = -ab(play(b, i, me), 3 - me, d - 1, -z, -a, false);
+            if (v >= z) return z;
+            if (v > a) a = v;
+          }
+          return a;
+        };
+        const L = rvMoves(s.b, p + 1);
+        if (!L.length) return null;
+        if (l === 1) return { i: r() < 0.55 ? pick(r, L) : L.sort((x, y) => rvFlips(s.b, y, p + 1).length - rvFlips(s.b, x, p + 1).length)[0] };
+        let bi = L[0];
+        const N = l === 2 ? 8 : 0;
+        try {
+          for (let d = 1; d <= (l === 2 ? 2 : 12); d++) {
+            let a = -1e9, x = L[0];
+            for (const i of L) {
+              const v = -ab(play(s.b, i, p + 1), 2 - p, d - 1, -1e9, N ? 1e9 : -a, false) + (r() - 0.5) * 2 * N;
+              if (v > a) {
+                a = v;
+                x = i;
+              }
+            }
+            bi = x;
+          }
+        } catch (e) {
+          if (e !== STOP) throw e;
+        }
+        return { i: bi };
+      }
+    };
+    var FLEET = [5, 4, 3, 3, 2];
+    var shCells = (r, c, d, l) => {
+      const o = [];
+      for (let k = 0; k < l; k++) o.push((d ? r + k : r) * 10 + (d ? c : c + k));
+      return o;
+    };
+    var around = (i) => {
+      const r = Math.floor(i / 10), c = i % 10, o = [];
+      for (let y = r - 1; y <= r + 1; y++) for (let x = c - 1; x <= c + 1; x++) if (y >= 0 && y < 10 && x >= 0 && x < 10) o.push(y * 10 + x);
+      return o;
+    };
+    function fleetOk(sh) {
+      if (!Array.isArray(sh) || sh.length !== 5) return false;
+      const occ = {};
+      for (let k = 0; k < 5; k++) {
+        const a = sh[k];
+        if (!Array.isArray(a) || !isInt(a[0], 0, 10) || !isInt(a[1], 0, 10) || a[2] !== 0 && a[2] !== 1) return false;
+        if ((a[2] ? a[0] : a[1]) + FLEET[k] > 10) return false;
+        const cs = shCells(a[0], a[1], a[2], FLEET[k]);
+        for (const i of cs) for (const j of around(i)) if (occ[j] !== void 0) return false;
+        for (const i of cs) occ[i] = k;
+      }
+      return true;
+    }
+    function randFleet(r) {
+      for (; ; ) {
+        const o = [];
+        for (const l of FLEET) {
+          for (let t = 0; t < 200; t++) {
+            const d = rint(r, 2), a = [rint(r, d ? 11 - l : 10), rint(r, d ? 10 : 11 - l), d];
+            const cs = shCells(a[0], a[1], d, l);
+            let ok = true;
+            for (let k = 0; k < o.length && ok; k++) {
+              const q = shCells(o[k][0], o[k][1], o[k][2], FLEET[k]);
+              for (const i of cs) if (around(i).some((j) => q.indexOf(j) >= 0)) {
+                ok = false;
+                break;
+              }
+            }
+            if (ok) {
+              o.push(a);
+              break;
+            }
+          }
+        }
+        if (o.length === 5) return o;
+      }
+    }
+    G2.lode = {
+      name: "Lodě",
+      min: 2,
+      max: 2,
+      tt: 60,
+      hid: true,
+      init() {
+        return { n: 2, t: -1, ph: "place", rdy: [false, false], sh: [null, null], sea: [fill(100, 0), fill(100, 0)], last: null, ev: [], end: null };
+      },
+      moves(s) {
+        const o = [];
+        if (s.ph === "fire") s.sea[1 - s.t].forEach((v, i) => {
+          if (!v) o.push({ i });
+        });
+        return o;
+      },
+      mv(s, p, m, rnd) {
+        if (s.ph === "place") {
+          if (s.rdy[p] || !fleetOk(m.ships)) return false;
+          s.sh[p] = m.ships.map((a, k) => ({ r: a[0], c: a[1], d: a[2], l: FLEET[k], h: 0 }));
+          s.rdy[p] = true;
+          s.ev = [];
+          if (s.rdy[0] && s.rdy[1]) {
+            s.ph = "fire";
+            s.t = s.first || 0;
+            s.ev = [{ k: "go" }];
+          }
+          return true;
+        }
+        const e = 1 - p;
+        if (s.t !== p || !isInt(m.i, 0, 100) || s.sea[e][m.i]) return false;
+        let hit = null;
+        for (const q of s.sh[e]) if (shCells(q.r, q.c, q.d, q.l).indexOf(m.i) >= 0) hit = q;
+        s.last = [e, m.i];
+        if (!hit) {
+          s.sea[e][m.i] = 1;
+          s.t = e;
+          s.ev = [{ k: "miss", e, i: m.i }];
+          return true;
+        }
+        hit.h++;
+        s.sea[e][m.i] = 2;
+        const ev = { k: "hit", e, i: m.i };
+        if (hit.h === hit.l) {
+          ev.k = "sunk";
+          ev.l = hit.l;
+          const cs = shCells(hit.r, hit.c, hit.d, hit.l);
+          for (const i of cs) for (const j of around(i)) if (!s.sea[e][j]) s.sea[e][j] = 1;
+          for (const i of cs) s.sea[e][i] = 3;
+        }
+        s.ev = [ev];
+        if (s.sh[e].every((q) => q.h === q.l)) s.end = { w: [p], why: "Celá flotila potopena" };
+        return true;
+      },
+      view(s, p) {
+        const v = Object.assign({}, s);
+        v.sh = s.sh.map((a, i) => i === p || s.end || !a ? a : a.filter((q) => q.h === q.l));
+        return v;
+      },
+      bot(s, p, l, r) {
+        if (s.ph === "place") return { ships: randFleet(r) };
+        const e = 1 - p, sea = s.sea[e], free = (i) => sea[i] === 0;
+        const hits = [];
+        sea.forEach((v, i) => {
+          if (v === 2) hits.push(i);
+        });
+        if (hits.length) {
+          const o2 = [];
+          const nb = (i, dr, dc) => {
+            const y = Math.floor(i / 10) + dr, x = i % 10 + dc;
+            return y < 0 || y > 9 || x < 0 || x > 9 ? -1 : y * 10 + x;
+          };
+          if (hits.length > 1) {
+            const h = hits[1] - hits[0] < 10 && Math.floor(hits[0] / 10) === Math.floor(hits[1] / 10);
+            const a = nb(hits[0], h ? 0 : -1, h ? -1 : 0), z = nb(hits[hits.length - 1], h ? 0 : 1, h ? 1 : 0);
+            for (const i of [a, z]) if (i >= 0 && free(i)) o2.push(i);
+          } else for (const d of OR) {
+            const i = nb(hits[0], d[0], d[1]);
+            if (i >= 0 && free(i)) o2.push(i);
+          }
+          if (o2.length && (l > 1 || r() < 0.7)) return { i: pick(r, o2) };
+        }
+        const F = [];
+        for (let i = 0; i < 100; i++) if (free(i)) F.push(i);
+        if (l === 1) return { i: pick(r, F) };
+        const left = s.sh[e].filter((q) => q.h < q.l).map((q) => q.l), w = fill(100, 0);
+        for (const q of left) for (let d = 0; d < 2; d++) for (let y = 0; y < (d ? 11 - q : 10); y++) for (let x = 0; x < (d ? 10 : 11 - q); x++) {
+          const cs = shCells(y, x, d, q);
+          if (cs.every(free)) for (const i of cs) w[i]++;
+        }
+        if (l === 2) {
+          const P = F.filter((i) => (Math.floor(i / 10) + i) % 2 === 0 && w[i]);
+          return { i: pick(r, P.length ? P : F) };
+        }
+        let mx = 0, o = [];
+        for (const i of F) {
+          if (w[i] > mx) {
+            mx = w[i];
+            o = [];
+          }
+          if (w[i] === mx) o.push(i);
+        }
+        return { i: pick(r, o) };
+      }
+    };
+    var MA = [];
+    var MM = [];
+    for (let g = 0; g < 3; g++) for (let i = 0; i < 8; i++) {
+      const a = [g * 8 + (i + 1) % 8, g * 8 + (i + 7) % 8];
+      if (i % 2) {
+        if (g) a.push((g - 1) * 8 + i);
+        if (g < 2) a.push((g + 1) * 8 + i);
+      }
+      MA[g * 8 + i] = a;
+    }
+    for (let g = 0; g < 3; g++) for (const m of [[0, 1, 2], [2, 3, 4], [4, 5, 6], [6, 7, 0]]) MM.push(m.map((x) => g * 8 + x));
+    for (const i of [1, 3, 5, 7]) MM.push([i, 8 + i, 16 + i]);
+    var MOF = [];
+    for (let i = 0; i < 24; i++) MOF.push(MM.filter((m) => m.indexOf(i) >= 0));
+    var inMill = (b, i) => MOF[i].some((m) => b[m[0]] === b[i] && b[m[1]] === b[i] && b[m[2]] === b[i]);
+    function mlMoves(s) {
+      const o = [], me = s.t + 1, b = s.b;
+      if (s.rm) {
+        let a = [];
+        for (let i = 0; i < 24; i++) if (b[i] === 3 - me) a.push(i);
+        const f = a.filter((i) => !inMill(b, i));
+        return (f.length ? f : a).map((x) => ({ x }));
+      }
+      if (s.hand[s.t]) {
+        for (let i = 0; i < 24; i++) if (!b[i]) o.push({ t: i });
+        return o;
+      }
+      const fly = cnt(b, me) === 3;
+      for (let i = 0; i < 24; i++) if (b[i] === me) {
+        if (fly) {
+          for (let j = 0; j < 24; j++) if (!b[j]) o.push({ f: i, t: j });
+        } else for (const j of MA[i]) if (!b[j]) o.push({ f: i, t: j });
+      }
+      return o;
+    }
+    function mlDo(s, m) {
+      const p = s.t, me = p + 1;
+      if (s.rm) {
+        s.b[m.x] = 0;
+        s.rm = false;
+        s.q = 0;
+        s.t = 1 - p;
+      } else {
+        if (m.f === void 0) {
+          s.hand[p]--;
+          s.q = 0;
+        } else {
+          s.b[m.f] = 0;
+          s.q++;
+        }
+        s.b[m.t] = me;
+        if (inMill(s.b, m.t) && s.b.indexOf(3 - me) >= 0) s.rm = true;
+        else s.t = 1 - p;
+      }
+      if (!s.rm) {
+        const o = s.t;
+        if (s.hand[o] + cnt(s.b, o + 1) < 3) s.end = { w: [1 - o], why: "Soupeři zbyly dva kameny" };
+        else if (!s.hand[o] && !mlMoves(s).length) s.end = { w: [1 - o], why: "Soupeř nemá kam táhnout" };
+        else if (s.q >= 80) s.end = { w: [], why: "40 tahů bez mlýnu" };
+      }
+    }
+    G2.mlyn = {
+      name: "Mlýn",
+      min: 2,
+      max: 2,
+      tt: 60,
+      adj: MA,
+      mills: MM,
+      init() {
+        return { n: 2, t: 0, b: fill(24, 0), hand: [9, 9], rm: false, q: 0, last: null, ev: [], end: null };
+      },
+      moves: mlMoves,
+      mv(s, p, m) {
+        if (s.t !== p) return false;
+        const a = mlMoves(s).filter((x) => x.f === m.f && x.t === m.t && x.x === m.x)[0];
+        if (!a) return false;
+        s.ev = [a.x !== void 0 ? { k: "rm", i: a.x, p: 1 - p } : { k: "mv", f: a.f === void 0 ? -1 : a.f, t: a.t, p }];
+        if (a.x === void 0) s.last = a.t;
+        mlDo(s, a);
+        if (s.rm) s.ev.push({ k: "mill", i: a.t });
+        return true;
+      },
+      bot(s, p, l, r, ms) {
+        const end = Date.now() + (ms || 350), STOP = {};
+        let n = 0;
+        const cp = (s2) => ({ b: s2.b.slice(), hand: s2.hand.slice(), t: s2.t, rm: s2.rm, q: s2.q, end: null });
+        const ev = (s2) => {
+          let v = 0;
+          const f = [0, 0];
+          for (const m of MM) {
+            let a = 0, z = 0;
+            for (const i of m) {
+              if (s2.b[i] === 1) a++;
+              else if (s2.b[i]) z++;
+            }
+            if (!z) f[0] += a === 3 ? 22 : a === 2 ? 14 : 0;
+            if (!a) f[1] += z === 3 ? 22 : z === 2 ? 14 : 0;
+          }
+          const M = [0, 0];
+          for (let i = 0; i < 24; i++) if (s2.b[i]) {
+            for (const j of MA[i]) if (!s2.b[j]) M[s2.b[i] - 1]++;
+          }
+          v = 100 * (s2.hand[0] + cnt(s2.b, 1) - s2.hand[1] - cnt(s2.b, 2)) + f[0] - f[1] + 3 * (M[0] - M[1]);
+          return v;
+        };
+        const ab = (s2, d, a, z, ply) => {
+          if ((++n & 63) === 0 && Date.now() > end) throw STOP;
+          if (s2.end) return s2.end.w.length ? (s2.end.w[0] ? -1 : 1) * (2e4 - ply) : 0;
+          if (d <= 0 && !s2.rm) return ev(s2);
+          const mx = s2.t === 0;
+          let v = mx ? -1e9 : 1e9;
+          for (const m of mlMoves(s2)) {
+            const c = cp(s2);
+            mlDo(c, m);
+            const w = ab(c, c.rm ? d : d - 1, a, z, ply + 1);
+            if (mx) {
+              if (w > v) v = w;
+              if (v > a) a = v;
+            } else {
+              if (w < v) v = w;
+              if (v < z) z = v;
+            }
+            if (a >= z) break;
+          }
+          return v;
+        };
+        const L = shuffle(mlMoves(s), r);
+        if (!L.length) return null;
+        let bm = L[0];
+        const sg = p ? -1 : 1, N = l === 1 ? 60 : l === 2 ? 10 : 0;
+        try {
+          for (let d = 1; d <= (l === 1 ? 1 : l === 2 ? 2 : 8); d++) {
+            let a = -1e9, x = L[0];
+            for (const m of L) {
+              const c = cp(s);
+              mlDo(c, m);
+              const lo = p ? -1e9 : a, hi = p ? -a : 1e9;
+              const v = sg * ab(c, c.rm ? d : d - 1, N ? -1e9 : lo, N ? 1e9 : hi, 1) + (r() - 0.5) * 2 * N;
+              if (v > a) {
+                a = v;
+                x = m;
+              }
+            }
+            bm = x;
+          }
+        } catch (e) {
+          if (e !== STOP) throw e;
+        }
+        return bm;
+      }
+    };
+    var clAbs = (s, p, x) => (s.col[p] * 10 + x) % 40;
+    function clMoves(s) {
+      if (s.ph !== "move") return [{ r: 1 }];
+      const p = s.t, o = [], me = s.pos[p];
+      let base = false;
+      me.forEach((x, k) => {
+        if (x < 0) {
+          if (s.d === 6 && !base && me.indexOf(0) < 0) {
+            base = true;
+            o.push({ k });
+          }
+          return;
+        }
+        const t = x + s.d;
+        if (t > 43 || me.indexOf(t) >= 0) return;
+        for (let y = Math.max(40, x + 1); y < t; y++) if (me.indexOf(y) >= 0) return;
+        o.push({ k });
+      });
+      return o;
+    }
+    var clNext = (s) => {
+      s.t = (s.t + 1) % s.n;
+      s.ph = "roll";
+      s.tr = 0;
+    };
+    G2.clovece = {
+      name: "Člověče, nezlob se",
+      min: 2,
+      max: 4,
+      tt: 30,
+      init(n) {
+        return { n, t: 0, col: n === 2 ? [0, 2] : n === 3 ? [0, 1, 2] : [0, 1, 2, 3], pos: fill(n, 0).map(() => [-1, -1, -1, -1]), ph: "roll", d: 0, tr: 0, ev: [], end: null };
+      },
+      moves: clMoves,
+      mv(s, p, m, rnd) {
+        if (s.t !== p) return false;
+        if (s.ph === "roll") {
+          if (!m.r) return false;
+          s.d = 1 + rint(rnd, 6);
+          s.ph = "move";
+          s.ev = [{ k: "roll", p, d: s.d }];
+          if (!clMoves(s).length) {
+            const me = s.pos[p], stuck = me.every((x) => x < 0 || x >= 40) && me.some((x) => x < 0);
+            s.tr++;
+            if (s.d === 6) {
+              s.ph = "roll";
+            } else if (stuck && s.tr < 3) {
+              s.ph = "roll";
+              s.ev[0].again = 1;
+            } else {
+              s.ev[0].no = 1;
+              clNext(s);
+            }
+          }
+          return true;
+        }
+        if (!clMoves(s).some((x) => x.k === m.k)) return false;
+        const f = s.pos[p][m.k], t = f < 0 ? 0 : f + s.d;
+        s.pos[p][m.k] = t;
+        s.ev = [{ k: "mv", p, i: m.k, f, t }];
+        if (t < 40) {
+          const a = clAbs(s, p, t);
+          for (let q = 0; q < s.n; q++) if (q !== p) s.pos[q].forEach((x, i) => {
+            if (x >= 0 && x < 40 && clAbs(s, q, x) === a) {
+              s.pos[q][i] = -1;
+              s.ev.push({ k: "hit", p: q, i, f: x });
+            }
+          });
+        }
+        if (s.pos[p].every((x) => x >= 40)) {
+          s.end = { w: [p], why: "Všechny figurky v domečku" };
+          return true;
+        }
+        if (s.d === 6) {
+          s.ph = "roll";
+          s.tr = 0;
+        } else clNext(s);
+        return true;
+      },
+      wait(s) {
+        let t = 250;
+        for (const e of s.ev) t += e.k === "roll" ? e.no || e.again ? 1150 : 750 : e.k === "mv" ? Math.max(1, e.t - e.f) * 95 + 120 : 260;
+        return t;
+      },
+      bot(s, p, l, r) {
+        const L = clMoves(s);
+        if (L.length < 2 || s.ph === "roll") return L[0];
+        if (l === 1 && r() < 0.6) return pick(r, L);
+        let bv = -1e9, bm = L[0];
+        const danger = (a) => {
+          let d = 0;
+          for (let q = 0; q < s.n; q++) if (q !== p) {
+            for (const x of s.pos[q]) if (x >= 0 && x < 40) {
+              const g = (a - clAbs(s, q, x) + 40) % 40;
+              if (g > 0 && g <= 6 && x + g < 40) d++;
+            }
+          }
+          return d;
+        };
+        for (const m of L) {
+          const f = s.pos[p][m.k], t = f < 0 ? 0 : f + s.d;
+          let v = t * 0.3 + r() * 2;
+          if (f < 0) v += 25;
+          if (t >= 40 && f < 40) v += 40;
+          if (t < 40) {
+            const a = clAbs(s, p, t);
+            for (let q = 0; q < s.n; q++) if (q !== p) {
+              for (const x of s.pos[q]) if (x >= 0 && x < 40 && clAbs(s, q, x) === a) v += 45 + x;
+            }
+            if (l > 1) v -= danger(a) * (6 + t * 0.4);
+          }
+          if (f >= 0 && f < 40 && l > 1) v += danger(clAbs(s, p, f)) * (6 + f * 0.4);
+          if (f === 0 && s.pos[p].indexOf(-1) >= 0) v += 8;
+          if (v > bv) {
+            bv = v;
+            bm = m;
+          }
+        }
+        return bm;
+      }
+    };
+    var pv = (c) => c % 8;
+    var ps = (c) => c >> 3;
+    var prOk = (s, c) => s.ac ? pv(c) === 7 : s.pen ? pv(c) === 0 : pv(c) === 5 || ps(c) === s.su || pv(c) === pv(s.top);
+    function prDraw(s, p, n, rnd) {
+      const o = [];
+      for (let i = 0; i < n; i++) {
+        if (!s.dk.length) {
+          s.dk = shuffle(s.di, rnd);
+          s.di = [];
+        }
+        if (!s.dk.length) break;
+        const c = s.dk.pop();
+        s.h[p].push(c);
+        o.push(c);
+      }
+      return o;
+    }
+    G2.prsi = {
+      name: "Prší",
+      min: 2,
+      max: 4,
+      tt: 40,
+      hid: true,
+      init(n, rnd) {
+        const d = [];
+        for (let i = 0; i < 32; i++) d.push(i);
+        shuffle(d, rnd);
+        const h = [];
+        for (let p = 0; p < n; p++) h.push(d.splice(0, 4));
+        let k = d.findIndex((c) => pv(c) !== 0 && pv(c) !== 7 && pv(c) !== 5);
+        if (k < 0) k = 0;
+        const top = d.splice(k, 1)[0];
+        return { n, t: 0, h, dk: d, di: [], top, su: ps(top), pen: 0, ac: false, ev: [], end: null };
+      },
+      moves(s) {
+        const o = [{ d: 1 }];
+        for (const c of s.h[s.t]) if (prOk(s, c)) {
+          if (pv(c) === 5) for (let q = 0; q < 4; q++) o.push({ c, s: q });
+          else o.push({ c });
+        }
+        return o;
+      },
+      mv(s, p, m, rnd) {
+        if (s.t !== p) return false;
+        const nx = () => {
+          s.t = (p + 1) % s.n;
+        };
+        if (m.d) {
+          if (s.ac) {
+            s.ac = false;
+            s.ev = [{ k: "stand", p }];
+          } else {
+            const o = prDraw(s, p, s.pen || 1, rnd);
+            s.ev = [{ k: "draw", p, n: o.length, c: o }];
+            s.pen = 0;
+          }
+          nx();
+          return true;
+        }
+        const i = s.h[p].indexOf(m.c);
+        if (i < 0 || !prOk(s, m.c)) return false;
+        if (pv(m.c) === 5 && !isInt(m.s, 0, 4)) return false;
+        s.h[p].splice(i, 1);
+        s.di.push(s.top);
+        s.top = m.c;
+        s.su = pv(m.c) === 5 ? m.s : ps(m.c);
+        s.ev = [{ k: "play", p, c: m.c, s: s.su }];
+        if (pv(m.c) === 0) s.pen += 2;
+        s.ac = pv(m.c) === 7;
+        if (!s.h[p].length) s.end = { w: [p], why: "Došly karty" };
+        else nx();
+        return true;
+      },
+      view(s, p) {
+        const v = Object.assign({}, s);
+        v.h = s.h.map((a, i) => i === p || s.end ? a : a.map(() => -1));
+        v.dk = s.dk.length;
+        v.di = s.di.length;
+        v.ev = s.ev.map((e) => e.k === "draw" && e.p !== p ? { k: "draw", p: e.p, n: e.n } : e);
+        return v;
+      },
+      wait(s) {
+        let t = 450;
+        for (const e of s.ev) t += e.k === "draw" ? 200 * e.n : 350;
+        return t;
+      },
+      bot(s, p, l, r) {
+        const me = s.h[p], L = me.filter((c) => prOk(s, c));
+        if (!L.length) return { d: 1 };
+        const nx = s.h[(p + 1) % s.n].length;
+        const q = fill(4, 0);
+        for (const c of me) if (pv(c) !== 5) q[ps(c)]++;
+        const bs = q.indexOf(Math.max.apply(null, q));
+        if (l === 1) {
+          const c = pick(r, L);
+          return { c, s: rint(r, 4) };
+        }
+        let bv = -1e9, bc = L[0];
+        for (const c of L) {
+          let v = r() * 2;
+          if (pv(c) === 5) v -= 12 - (me.length < 3 ? 8 : 0);
+          else v += q[ps(c)] * 2;
+          if (pv(c) === 0 || pv(c) === 7) v += nx <= 2 ? 15 : l === 3 ? -2 : 2;
+          if (v > bv) {
+            bv = v;
+            bc = c;
+          }
+        }
+        return { c: bc, s: bs };
+      }
+    };
+    var TW = 5;
+    var TH = 6;
+    var TE = (TH + 1) * TW;
+    var tEd = (r, c) => [r * TW + c, (r + 1) * TW + c, TE + r * (TW + 1) + c, TE + r * (TW + 1) + c + 1];
+    var TB = [];
+    for (let i = 0; i < TE + TH * (TW + 1); i++) TB.push([]);
+    for (let r = 0; r < TH; r++) for (let c = 0; c < TW; c++) for (const e of tEd(r, c)) TB[e].push(r * TW + c);
+    var tDeg = (e, b) => {
+      let n = 0;
+      for (const x of tEd(Math.floor(b / TW), b % TW)) if (e[x] >= 0) n++;
+      return n;
+    };
+    G2.tecky = {
+      name: "Tečky a čtverečky",
+      min: 2,
+      max: 4,
+      tt: 30,
+      W: TW,
+      H: TH,
+      TE,
+      init(n) {
+        return { n, t: 0, e: fill(TB.length, -1), bx: fill(TW * TH, -1), sc: fill(n, 0), last: -1, ev: [], end: null };
+      },
+      moves(s) {
+        const o = [];
+        s.e.forEach((v, e) => {
+          if (v < 0) o.push({ e });
+        });
+        return o;
+      },
+      mv(s, p, m) {
+        if (s.t !== p || !isInt(m.e, 0, TB.length) || s.e[m.e] >= 0) return false;
+        s.e[m.e] = p;
+        s.last = m.e;
+        s.ev = [{ k: "edge", e: m.e, p, b: [] }];
+        for (const b of TB[m.e]) if (tDeg(s.e, b) === 4) {
+          s.bx[b] = p;
+          s.sc[p]++;
+          s.ev[0].b.push(b);
+        }
+        if (!s.ev[0].b.length) s.t = (p + 1) % s.n;
+        if (s.bx.every((b) => b >= 0)) {
+          const w = best(s.sc);
+          s.end = { w: w.length === s.n ? [] : w, why: s.sc.join(" : ") };
+        }
+        return true;
+      },
+      bot(s, p, l, r) {
+        const e = s.e, F = G2.tecky.moves(s).map((m) => m.e), take = F.filter((x) => TB[x].some((b) => tDeg(e, b) === 3));
+        if (take.length && (l > 1 || r() < 0.7)) return { e: pick(r, take) };
+        const safe = F.filter((x) => TB[x].every((b) => tDeg(e, b) < 2));
+        if (safe.length && (l > 1 || r() < 0.6)) return { e: pick(r, safe) };
+        if (l < 3) return { e: pick(r, F) };
+        let bv = 1e9, o = [];
+        for (const x of F) {
+          const c = e.slice();
+          c[x] = 0;
+          let n = 0, go = true;
+          while (go) {
+            go = false;
+            for (let b = 0; b < TW * TH; b++) if (tDeg(c, b) === 3) {
+              const k = tEd(Math.floor(b / TW), b % TW).filter((q) => c[q] < 0)[0];
+              c[k] = 0;
+              n++;
+              go = true;
+            }
+          }
+          if (n < bv) {
+            bv = n;
+            o = [];
+          }
+          if (n === bv) o.push(x);
+        }
+        return { e: pick(r, o) };
+      }
+    };
+    G2.pexeso = {
+      name: "Pexeso",
+      min: 2,
+      max: 4,
+      tt: 25,
+      hid: true,
+      init(n, rnd) {
+        const c = [];
+        for (let i = 0; i < 18; i++) c.push(i, i);
+        return { n, t: 0, c: shuffle(c, rnd), got: fill(36, -1), up: [], sc: fill(n, 0), seen: [], ev: [], end: null };
+      },
+      moves(s) {
+        const o = [], u = s.up.length === 2 ? [] : s.up;
+        for (let i = 0; i < 36; i++) if (s.got[i] < 0 && u.indexOf(i) < 0) o.push({ i });
+        return o;
+      },
+      mv(s, p, m) {
+        if (s.t !== p || !isInt(m.i, 0, 36) || s.got[m.i] >= 0) return false;
+        if (s.up.length === 2) s.up = [];
+        if (s.up.indexOf(m.i) >= 0) return false;
+        s.up = s.up.concat(m.i);
+        if (s.seen.indexOf(m.i) < 0) s.seen.push(m.i);
+        s.ev = [{ k: "flip", i: m.i, p }];
+        if (s.up.length === 2) {
+          const a = s.up[0], z = s.up[1];
+          if (s.c[a] === s.c[z]) {
+            s.got[a] = s.got[z] = p;
+            s.sc[p]++;
+            s.up = [];
+            s.ev.push({ k: "pair", a, z, p });
+            if (s.got.every((g) => g >= 0)) {
+              const w = best(s.sc);
+              s.end = { w: w.length === s.n ? [] : w, why: s.sc.join(" : ") };
+            }
+          } else {
+            s.t = (p + 1) % s.n;
+            s.ev.push({ k: "no" });
+          }
+        }
+        return true;
+      },
+      view(s) {
+        const v = Object.assign({}, s);
+        v.c = s.c.map((c, i) => s.got[i] >= 0 || s.up.indexOf(i) >= 0 ? c : -1);
+        delete v.seen;
+        return v;
+      },
+      wait(s) {
+        return s.ev.some((e) => e.k === "no") ? 1500 : s.ev.some((e) => e.k === "pair") ? 950 : 750;
+      },
+      bot(s, p, l, r) {
+        const mem = [0, 0.35, 0.65, 0.95][l], F = G2.pexeso.moves(s).map((m) => m.i), K = s.seen.filter((i) => s.got[i] < 0 && r() < mem), u = s.up.length === 1 ? s.up[0] : -1;
+        if (u >= 0) {
+          const m = K.filter((i) => i !== u && s.c[i] === s.c[u]);
+          if (m.length) return { i: m[0] };
+          const n2 = F.filter((i) => s.seen.indexOf(i) < 0);
+          return { i: pick(r, n2.length ? n2 : F) };
+        }
+        for (const a of K) for (const z of K) if (a !== z && s.c[a] === s.c[z]) return { i: a };
+        const n = F.filter((i) => s.seen.indexOf(i) < 0);
+        return { i: pick(r, n.length ? n : F) };
+      }
+    };
+    function dScore(v) {
+      const c = fill(7, 0);
+      for (const x of v) c[x]++;
+      if (!v.length) return 0;
+      const kinds = (c2) => {
+        let s = 0;
+        for (let k = 1; k < 7; k++) {
+          if (!c2[k]) continue;
+          if (c2[k] > 2) s += (k === 1 ? 1e3 : k * 100) * Math.pow(2, c2[k] - 3);
+          else if (k === 1) s += 100 * c2[k];
+          else if (k === 5) s += 50 * c2[k];
+          else return -1;
+        }
+        return s;
+      };
+      let b = kinds(c);
+      const st = (a, z, pt) => {
+        const d = c.slice();
+        for (let k = a; k <= z; k++) if (--d[k] < 0) return;
+        const q = kinds(d);
+        if (q >= 0) b = Math.max(b, pt + q);
+      };
+      st(1, 6, 1500);
+      st(2, 6, 750);
+      st(1, 5, 500);
+      return Math.max(0, b);
+    }
+    var dAny = (v) => {
+      const c = fill(7, 0);
+      for (const x of v) c[x]++;
+      return c[1] > 0 || c[5] > 0 || c.some((x) => x > 2) || c[2] && c[3] && c[4] && c[6] && c[5] > 0;
+    };
+    var GOAL = 4e3;
+    G2.kostky = {
+      name: "Kostky",
+      min: 2,
+      max: 4,
+      tt: 40,
+      goal: GOAL,
+      score: dScore,
+      init(n) {
+        return { n, t: 0, d: [], ph: "roll", pts: 0, kept: [], sc: fill(n, 0), ev: [], end: null };
+      },
+      moves(s) {
+        if (s.ph === "roll") return [{ r: 1 }];
+        const o = [], n = s.d.length;
+        for (let m = 1; m < 1 << n; m++) {
+          const k = [];
+          for (let i = 0; i < n; i++) if (m >> i & 1) k.push(i);
+          if (dScore(k.map((i) => s.d[i]))) o.push({ k, a: "r" }, { k, a: "b" });
+        }
+        return o;
+      },
+      mv(s, p, m, rnd) {
+        if (s.t !== p) return false;
+        const nx = () => {
+          s.t = (p + 1) % s.n;
+          s.ph = "roll";
+          s.pts = 0;
+        };
+        const roll = (n) => {
+          s.d = fill(n, 0).map(() => 1 + rint(rnd, 6));
+          s.ev.push({ k: "roll", p, d: s.d.slice() });
+          s.ph = "pick";
+          if (!dAny(s.d)) {
+            s.ev.push({ k: "bust", p, l: s.pts });
+            nx();
+          }
+        };
+        if (s.ph === "roll") {
+          if (!m.r) return false;
+          s.ev = [];
+          s.kept = [];
+          s.pts = 0;
+          roll(6);
+          return true;
+        }
+        if (!Array.isArray(m.k) || !m.k.length || m.k.length > 6 || m.k.some((x, i) => !isInt(x, 0, s.d.length) || m.k.indexOf(x) !== i) || m.a !== "r" && m.a !== "b") return false;
+        const v = m.k.map((i) => s.d[i]), q = dScore(v);
+        if (!q) return false;
+        s.pts += q;
+        s.kept = s.kept.concat(v);
+        s.ev = [];
+        const left = s.d.length - v.length;
+        if (m.a === "b") {
+          s.sc[p] += s.pts;
+          s.ev = [{ k: "bank", p, n: s.pts }];
+          s.d = [];
+          if (s.sc[p] >= GOAL) {
+            s.end = { w: [p], why: s.sc[p] + " bodů" };
+            return true;
+          }
+          nx();
+          return true;
+        }
+        if (!left) s.kept = [];
+        roll(left || 6);
+        return true;
+      },
+      wait(s) {
+        return s.ev.some((e) => e.k === "bust") ? 2100 : s.ev.some((e) => e.k === "roll") ? 1300 : 800;
+      },
+      bot(s, p, l, r) {
+        if (s.ph === "roll") return { r: 1 };
+        const O = G2.kostky.moves(s).filter((m) => m.a === "r").map((m) => ({ k: m.k, q: dScore(m.k.map((i) => s.d[i])) }));
+        const n = s.d.length, all2 = O.filter((o) => o.k.length === n)[0];
+        if (all2 && s.pts + all2.q < 2500) return { k: all2.k, a: s.sc[p] + s.pts + all2.q >= GOAL ? "b" : "r" };
+        O.sort((a, z) => z.q - a.q || a.k.length - z.k.length);
+        const mx = O[0];
+        if (s.sc[p] + s.pts + mx.q >= GOAL) return { k: mx.k, a: "b" };
+        const risk = [0, 0.67, 0.44, 0.28, 0.16, 0.08, 0.03], tot = s.pts + mx.q, lead = Math.max.apply(null, s.sc.filter((_, i) => i !== p));
+        if (l === 1) return { k: mx.k, a: tot >= 300 || r() < 0.4 ? "b" : "r" };
+        let bv = tot + (lead > 3300 ? -200 : 0), bm = { k: mx.k, a: "b" };
+        for (const o of O) {
+          const left = n - o.k.length || 6, t = s.pts + o.q, e = (1 - risk[left]) * (t + 90 + left * 45);
+          if (e > bv) {
+            bv = e;
+            bm = { k: o.k, a: "r" };
+          }
+        }
+        return bm;
+      }
+    };
+    var QN = 12;
+    function mkQ(i, r) {
+      let a, b, t, v;
+      const k = i < 3 ? 0 : i < 6 ? rint(r, 3) : 1 + rint(r, 4);
+      if (k === 0) {
+        a = 5 + rint(r, 30 + i * 3);
+        b = 3 + rint(r, 30 + i * 3);
+        if (r() < 0.5) {
+          t = a + " + " + b;
+          v = a + b;
+        } else {
+          if (b > a) {
+            const x = a;
+            a = b;
+            b = x;
+          }
+          t = a + " − " + b;
+          v = a - b;
+        }
+      } else if (k === 1) {
+        a = 2 + rint(r, 9);
+        b = 2 + rint(r, 9 + (i > 8 ? 4 : 0));
+        t = a + " × " + b;
+        v = a * b;
+      } else if (k === 2) {
+        b = 2 + rint(r, 9);
+        v = 2 + rint(r, 10);
+        t = b * v + " : " + b;
+      } else if (k === 3) {
+        a = 2 + rint(r, 8);
+        b = 2 + rint(r, 8);
+        const c = 1 + rint(r, 20);
+        t = a + " × " + b + " + " + c;
+        v = a * b + c;
+      } else {
+        v = 3 + rint(r, 30);
+        a = v + 4 + rint(r, 40);
+        t = "? + " + (a - v) + " = " + a;
+      }
+      const o = [v];
+      while (o.length < 4) {
+        const w = v + pick(r, [-10, -3, -2, -1, 1, 2, 3, 10, 5, -5]);
+        if (w >= 0 && o.indexOf(w) < 0) o.push(w);
+      }
+      shuffle(o, r);
+      return { t, o, c: o.indexOf(v) };
+    }
+    G2.pocty = {
+      name: "Rychlé počty",
+      min: 2,
+      max: 4,
+      tt: 0,
+      rt: true,
+      tick: 200,
+      QN,
+      init(n, r, now) {
+        const q = [];
+        for (let i = 0; i < QN; i++) q.push(mkQ(i, r));
+        return { n, t: -1, q, i: fill(n, 0), lk: fill(n, 0), bad: fill(n, 0), go: (now || now0()) + 3200, bt: fill(n, 0), ev: [], end: null };
+      },
+      moves() {
+        return [{ a: 0 }, { a: 1 }, { a: 2 }, { a: 3 }];
+      },
+      mv(s, p, m, r, now) {
+        now = now || now0();
+        if (now < s.go || now < s.lk[p] || !isInt(m.a, 0, 4)) return false;
+        const q = s.q[s.i[p]];
+        if (!q) return false;
+        if (q.c === m.a) {
+          s.i[p]++;
+          s.ev = [{ k: "ok", p }];
+          if (s.i[p] >= QN) s.end = { w: [p], why: "Všech " + QN + " příkladů" };
+        } else {
+          s.bad[p]++;
+          s.lk[p] = now + 1800;
+          s.ev = [{ k: "bad", p }];
+        }
+        return true;
+      },
+      view(s, p, now) {
+        now = now || now0();
+        return { n: s.n, t: -1, q: s.q[s.i[p]] ? { t: s.q[s.i[p]].t, o: s.q[s.i[p]].o } : null, i: s.i, bad: s.bad, lk: Math.max(0, s.lk[p] - now), go: Math.max(0, s.go - now), ev: s.ev, end: s.end };
+      },
+      step(s, bots, r, now) {
+        let ch = false;
+        if (now < s.go) return false;
+        if (now > s.go + 24e4) {
+          const w = best(s.i);
+          s.end = { w: w.length === s.n ? [] : w, why: "Došel čas" };
+          s.ev = [];
+          return true;
+        }
+        bots.forEach((l, p) => {
+          if (!l || s.end) return;
+          const T = [0, 6200, 4e3, 2500][l];
+          if (!s.bt[p]) {
+            s.bt[p] = now + T * (0.6 + r() * 0.8);
+            return;
+          }
+          if (now >= s.bt[p]) {
+            const q = s.q[s.i[p]], ok = r() > [0, 0.22, 0.12, 0.05][l];
+            if (this.mv(s, p, { a: ok ? q.c : (q.c + 1) % 4 }, r, now)) ch = true;
+            s.bt[p] = now + T * (0.6 + r() * 0.8) + (ok ? 0 : 1800);
+          }
+        });
+        return ch;
+      }
+    };
+    var MW = 36;
+    var MH = 46;
+    var DX = [0, 1, 0, -1];
+    var DY = [-1, 0, 1, 0];
+    var moNew = (s, now) => {
+      const P = [[8, 38, 0], [27, 7, 2], [27, 38, 0], [8, 7, 2]];
+      s.p = [];
+      s._g = new Uint8Array(MW * MH);
+      for (let i = 0; i < s.n; i++) {
+        const a = P[i];
+        s.p.push({ x: a[0], y: a[1], d: a[2], al: true, tr: [[a[0], a[1]]] });
+        s._g[a[1] * MW + a[0]] = i + 1;
+      }
+      s.qd = s.p.map(() => []);
+      s.go = now + 2600;
+      s.rd = null;
+      s.k = 0;
+    };
+    G2.motorky = {
+      name: "Světelné motorky",
+      min: 2,
+      max: 4,
+      tt: 0,
+      rt: true,
+      tick: 105,
+      W: MW,
+      H: MH,
+      WIN: 3,
+      init(n, r, now) {
+        const s = { n, t: -1, sc: fill(n, 0), ev: [], end: null };
+        moNew(s, now || now0());
+        return s;
+      },
+      moves() {
+        return [{ d: 0 }, { d: 1 }, { d: 2 }, { d: 3 }];
+      },
+      mv(s, p, m) {
+        if (!isInt(m.d, 0, 4) || s.rd || !s.p[p].al) return false;
+        const q = s.qd[p], l = q.length ? q[q.length - 1] : s.p[p].d;
+        if (q.length > 1 || m.d === l || (m.d + 2) % 4 === l) return false;
+        q.push(m.d);
+        s.idl = 0;
+        return "quiet";
+      },
+      view(s, p, now) {
+        now = now || now0();
+        return { n: s.n, t: -1, sc: s.sc, p: s.p, go: Math.max(0, s.go - now), rd: s.rd, k: s.k, ev: s.ev, end: s.end };
+      },
+      step(s, bots, r, now) {
+        if (s.rd) {
+          if (now >= s.rd.u) {
+            if (s.rd.fin) return false;
+            moNew(s, now);
+            s.ev = [{ k: "new" }];
+            return true;
+          }
+          return false;
+        }
+        if (now < s.go) return false;
+        const g = s._g;
+        s.k++;
+        s.ev = [];
+        bots.forEach((l, i) => {
+          if (l && s.p[i].al) {
+            const d = moBot(s, i, l, r);
+            if (d !== s.p[i].d) s.qd[i] = [d];
+          }
+        });
+        const nx = s.p.map((q, i) => {
+          if (!q.al) return -1;
+          if (s.qd[i].length) {
+            const d = s.qd[i].shift();
+            if (d !== q.d && (d + 2) % 4 !== q.d) {
+              q.d = d;
+              q.tr.push([q.x, q.y]);
+            }
+          }
+          const x = q.x + DX[q.d], y = q.y + DY[q.d];
+          return x < 0 || y < 0 || x >= MW || y >= MH ? -2 : y * MW + x;
+        });
+        s.p.forEach((q, i) => {
+          if (!q.al) return;
+          if (nx[i] === -2 || g[nx[i]] || nx.some((z, j) => j !== i && z === nx[i])) q.dead = 1;
+        });
+        s.p.forEach((q, i) => {
+          if (!q.al) return;
+          if (q.dead) {
+            q.al = false;
+            delete q.dead;
+            s.ev.push({ k: "boom", p: i, x: q.x, y: q.y });
+            return;
+          }
+          q.x += DX[q.d];
+          q.y += DY[q.d];
+          g[nx[i]] = i + 1;
+        });
+        const al = [];
+        s.p.forEach((q, i) => {
+          if (q.al) al.push(i);
+        });
+        if (al.length < 2) {
+          const w = al.length ? al[0] : -1;
+          if (w >= 0) s.sc[w]++;
+          s.idl = (s.idl || 0) + 1;
+          const fin = w >= 0 && s.sc[w] >= 3;
+          s.rd = { w, u: now + 2e3, fin };
+          if (s.idl > 5) {
+            s.rd.fin = true;
+            s.end = { w: [], why: "Nikdo neřídí" };
+          } else if (fin) s.end = { w: [w], why: s.sc.join(" : ") };
+        }
+        return true;
+      }
+    };
+    function moBot(s, i, l, r) {
+      const q = s.p[i], g = s._g, free = (x, y) => x >= 0 && y >= 0 && x < MW && y < MH && !g[y * MW + x];
+      let bd = q.d, bv = -1e9;
+      const cap = [0, 40, 160, 420][l];
+      const ahead = free(q.x + DX[q.d], q.y + DY[q.d]);
+      if (l === 1 && ahead && r() < 0.6) return r() < 0.05 ? (q.d + (r() < 0.5 ? 1 : 3)) % 4 : q.d;
+      for (const d of [q.d, (q.d + 1) % 4, (q.d + 3) % 4]) {
+        const x = q.x + DX[d], y = q.y + DY[d];
+        if (!free(x, y)) continue;
+        const seen = new Uint8Array(MW * MH), st = [y * MW + x];
+        seen[st[0]] = 1;
+        let n = 0;
+        for (let h = 0; h < st.length && n < cap; h++) {
+          n++;
+          const a = st[h], ax = a % MW, ay = a / MW | 0;
+          for (let k = 0; k < 4; k++) {
+            const X2 = ax + DX[k], Y2 = ay + DY[k], b = Y2 * MW + X2;
+            if (free(X2, Y2) && !seen[b]) {
+              seen[b] = 1;
+              st.push(b);
+            }
+          }
+        }
+        let v = n + (d === q.d ? 6 : 0) + r() * 6;
+        let run = 0, X = x, Y = y;
+        while (run < 9 && free(X, Y)) {
+          run++;
+          X += DX[d];
+          Y += DY[d];
+        }
+        v += run * 1.5;
+        if (l === 3) {
+          let bdst = 99;
+          s.p.forEach((o, j) => {
+            if (j !== i && o.al) bdst = Math.min(bdst, Math.abs(o.x + DX[o.d] * 5 - x) + Math.abs(o.y + DY[o.d] * 5 - y));
+          });
+          v -= bdst * 0.5;
+        }
+        if (v > bv) {
+          bv = v;
+          bd = d;
+        }
+      }
+      return bd;
+    }
+    var ORDER = ["sachy", "prsi", "clovece", "piskvorky", "lode", "motorky", "dama", "kostky", "ctyrka", "pexeso", "mlyn", "pocty", "reversi", "tecky"];
+    module2.exports = { G: G2, ORDER, shuffle, clone, rint, FLEET, shCells, fleetOk, randFleet, around, dScore, clAbs, clMoves, dGen, rvFlips, prOk, _ch: { chGen, chDo, chUndo, chLegal } };
+  }
+});
+
+// srv/room.js
+var require_room = __commonJS({
+  "srv/room.js"(exports2, module2) {
+    "use strict";
+    var { G: G2 } = require_rules();
+    var safe = (f) => () => {
+      try {
+        f();
+      } catch (e) {
+        console.error("[partie]", e);
+      }
+    };
+    var BOTN = ["Bedřich", "Květa", "Lojza", "Božena", "Vendelín", "Milada", "Horác", "Ludmila", "Ctibor", "Zdislava", "Otík", "Rozárka"];
+    var Room2 = class {
+      /* o: {code,game,pub,auto,timed,botMs,send(member,msg),empty(),max} */
+      constructor(o) {
+        Object.assign(this, { code: "", game: "sachy", pub: false, auto: false, timed: true, botMs: 25, max: 4, rnd: Math.random }, o);
+        this.mem = [];
+        this.st = "wait";
+        this.s = null;
+        this.order = [];
+        this.round = 0;
+        this.tm = null;
+        this.iv = null;
+        this.am = null;
+        this.autoAt = 0;
+        this.dl = 0;
+      }
+      get g() {
+        return G2[this.game];
+      }
+      cap() {
+        return Math.min(this.max, this.g.max);
+      }
+      humans() {
+        return this.mem.filter((m) => !m.bot);
+      }
+      host() {
+        return this.humans()[0];
+      }
+      info(m) {
+        return {
+          t: "room",
+          code: this.code,
+          g: this.game,
+          pub: this.pub,
+          auto: this.autoAt ? Math.max(0, this.autoAt - Date.now()) : 0,
+          q: this.auto,
+          st: this.st,
+          me: this.mem.indexOf(m),
+          host: this.mem.indexOf(this.host()),
+          mem: this.mem.map((x) => ({ n: x.name, a: x.av, b: x.bot || 0, on: x.on !== false, w: x.wins || 0, r: !!x.again }))
+        };
+      }
+      tell() {
+        for (const m of this.humans()) this.send(m, this.info(m));
+      }
+      all(msg) {
+        for (const m of this.humans()) this.send(m, msg);
+      }
+      join(m) {
+        if (this.st === "play") return "Hra už běží.";
+        if (this.mem.length >= this.cap()) return "Stůl je plný.";
+        m.on = true;
+        m.wins = 0;
+        m.again = false;
+        m.idle = 0;
+        this.mem.push(m);
+        this.checkAuto();
+        this.tell();
+        return null;
+      }
+      addBot(lvl) {
+        if (this.st === "play" || this.mem.length >= this.cap()) return;
+        const ua = this.mem.map((m) => m.av), fa = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].filter((a) => ua.indexOf(a) < 0), used = this.mem.map((m) => m.name), f = BOTN.filter((n) => used.indexOf(n) < 0);
+        this.mem.push({ name: f[Math.floor(this.rnd() * f.length)], av: fa[Math.floor(this.rnd() * fa.length)], bot: lvl || 2, on: true, wins: 0, again: true });
+        this.checkAuto();
+        this.tell();
+      }
+      checkAuto() {
+        if (!this.auto || this.st !== "wait") return;
+        clearTimeout(this.am);
+        const n = this.mem.length;
+        if (n < this.g.min) {
+          this.autoAt = 0;
+          return;
+        }
+        const d = n >= this.cap() ? 1500 : 12e3;
+        this.autoAt = Date.now() + d;
+        this.am = setTimeout(safe(() => {
+          this.autoAt = 0;
+          if (this.st === "wait") this.start();
+        }), d);
+      }
+      leave(m) {
+        const i = this.mem.indexOf(m);
+        if (i < 0) return;
+        clearTimeout(m.gone);
+        const seat = this.order.indexOf(m);
+        this.mem.splice(i, 1);
+        if (!this.humans().length) {
+          this.stop();
+          this.mem = [];
+          if (this.empty) this.empty();
+          return;
+        }
+        if (this.st === "play" && seat >= 0) this.quit(seat, m.name);
+        if (this.st !== "play") {
+          this.checkAuto();
+          if (this.st === "end") this.checkAgain();
+        }
+        this.tell();
+      }
+      stop() {
+        clearTimeout(this.tm);
+        clearInterval(this.iv);
+        clearTimeout(this.am);
+        for (const m of this.mem) clearTimeout(m.gone);
+        this.tm = this.iv = this.am = null;
+        this.autoAt = 0;
+      }
+      drop(m) {
+        m.on = false;
+        clearTimeout(m.gone);
+        m.gone = setTimeout(safe(() => this.leave(m)), this.st === "play" ? 6e4 : 25e3);
+        this.tell();
+      }
+      back(m) {
+        m.on = true;
+        clearTimeout(m.gone);
+        this.tell();
+        this.sync(m);
+      }
+      sync(m) {
+        if (this.s && this.st !== "wait") {
+          this.send(m, this.startMsg(m));
+          this.one(m);
+        }
+      }
+      start() {
+        const g = this.g;
+        if (this.mem.length < g.min || this.st === "play") return false;
+        clearTimeout(this.am);
+        this.autoAt = 0;
+        clearTimeout(this.tm);
+        clearInterval(this.iv);
+        const k = this.round % this.mem.length;
+        this.round++;
+        this.order = this.mem.slice(k).concat(this.mem.slice(0, k));
+        for (const m of this.mem) {
+          m.again = !!m.bot;
+          m.idle = 0;
+        }
+        this.lv = this.order.map((m) => m.bot || 0);
+        this.s = g.init(this.order.length, this.rnd, Date.now());
+        this.st = "play";
+        this.mv = 0;
+        this.over = false;
+        this.tell();
+        for (const m of this.humans()) this.send(m, this.startMsg(m));
+        this.push();
+        if (g.rt) this.iv = setInterval(safe(() => {
+          if (g.step(this.s, this.lv, this.rnd, Date.now())) this.push();
+        }), g.tick);
+        return true;
+      }
+      startMsg(m) {
+        return { t: "start", g: this.game, me: this.order.indexOf(m), tt: this.timed ? this.g.tt : 0, pl: this.order.map((x) => ({ n: x.name, a: x.av, b: x.bot || 0 })) };
+      }
+      one(m) {
+        const p = this.order.indexOf(m);
+        if (p < 0) return;
+        this.send(m, { t: "st", p, k: this.mv, s: this.g.view ? this.g.view(this.s, p, Date.now()) : this.s, tl: this.dl ? Math.max(0, this.dl - Date.now()) : 0 });
+      }
+      push() {
+        this.mv++;
+        const g = this.g, s = this.s;
+        clearTimeout(this.tm);
+        this.dl = 0;
+        if (!s.end && !g.rt) {
+          const wait = g.wait ? g.wait(s) : 500, bots = [];
+          if (s.t < 0) this.lv.forEach((l, p) => {
+            if (l && !s.rdy[p]) bots.push(p);
+          });
+          else if (this.lv[s.t]) bots.push(s.t);
+          if (bots.length) this.tm = setTimeout(safe(() => this.botGo(bots[0])), s.t < 0 ? 300 : wait + 250 + this.rnd() * 450);
+          else if (this.timed && g.tt) {
+            const d = g.tt * 1e3 + wait;
+            this.dl = Date.now() + d;
+            this.tm = setTimeout(safe(() => this.late()), d + 400);
+          }
+        }
+        for (const m of this.humans()) this.one(m);
+        if (s.end && !this.over) this.finish();
+      }
+      botGo(p) {
+        const s = this.s;
+        if (!s || s.end) return;
+        const m = this.g.bot(s, p, this.lv[p] || 1, this.rnd, this.botMs);
+        if (m && this.g.mv(s, p, m, this.rnd, Date.now())) this.push();
+      }
+      late() {
+        const s = this.s;
+        if (!s || s.end) return;
+        const ps = s.t < 0 ? s.rdy.map((r, i) => r ? -1 : i).filter((i) => i >= 0) : [s.t];
+        for (const p2 of ps) {
+          const m2 = this.order[p2];
+          if (m2 && !m2.bot) {
+            m2.idle++;
+            if (m2.idle >= 3) {
+              this.send(m2, { t: "out", why: "Třikrát ti vypršel čas, stůl tě pustil ke dveřím." });
+              if (this.kicked) this.kicked(m2);
+              this.leave(m2);
+              return;
+            }
+          }
+        }
+        const p = ps[0], m = this.g.bot(s, p, 1, this.rnd, this.botMs);
+        this.all({ t: "late", p });
+        if (m && this.g.mv(s, p, m, this.rnd, Date.now())) this.push();
+      }
+      move(m, x, k) {
+        if (this.st !== "play" || !this.s || this.s.end || !x || typeof x !== "object") return;
+        const p = this.order.indexOf(m);
+        if (p < 0) return;
+        const r = this.g.mv(this.s, p, x, this.rnd, Date.now());
+        if (r) {
+          m.idle = 0;
+          if (r !== "quiet") this.push();
+        } else this.one(m);
+      }
+      quit(p, name) {
+        const s = this.s;
+        if (!s || s.end) return;
+        const left = this.order.filter((m, i) => i !== p && !this.lv[i] && !m.quit);
+        if (s.n === 2) {
+          s.end = { w: [1 - p], why: name + " to vzdal" };
+          s.ev = [];
+          this.push();
+          return;
+        }
+        const o = this.order[p];
+        this.order[p] = { name: o.name, av: o.av, bot: 2, on: true, quit: true };
+        this.lv[p] = 2;
+        this.all({ t: "bot", p });
+        if (!this.g.rt && (s.t === p || s.t < 0)) this.push();
+        if (!left.length) this.stop();
+      }
+      finish() {
+        this.over = true;
+        clearInterval(this.iv);
+        this.iv = null;
+        clearTimeout(this.tm);
+        this.st = "end";
+        this.dl = 0;
+        for (const p of this.s.end.w) this.order[p].wins = (this.order[p].wins || 0) + 1;
+        this.tell();
+      }
+      checkAgain() {
+        const h = this.humans();
+        if (this.st === "end" && this.mem.length >= this.g.min && h.length && h.every((m) => m.again)) {
+          this.st = "wait";
+          this.start();
+        }
+      }
+      act(m, x) {
+        const H = m === this.host();
+        switch (x.t) {
+          case "mv":
+            return this.move(m, x.m);
+          case "start":
+            if (H && this.st === "wait") this.start();
+            return;
+          case "addbot":
+            if (H) this.addBot([1, 2, 3].indexOf(x.l) >= 0 ? x.l : 2);
+            return;
+          case "kick": {
+            const k = this.mem[x.i];
+            if (H && k && k !== m && this.st !== "play") {
+              if (!k.bot) {
+                this.send(k, { t: "out", why: "Hostitel tě odebral od stolu." });
+                if (this.kicked) this.kicked(k);
+              }
+              this.leave(k);
+            }
+            return;
+          }
+          case "game":
+            if (H && this.st !== "play" && Object.prototype.hasOwnProperty.call(G2, x.g) && this.mem.length <= Math.min(this.max, G2[x.g].max)) {
+              this.game = x.g;
+              this.st = "wait";
+              this.s = null;
+              this.auto = false;
+              this.autoAt = 0;
+              clearTimeout(this.am);
+              for (const q of this.mem) q.again = !!q.bot;
+              this.tell();
+            }
+            return;
+          case "lobby":
+            if (H && this.st === "end") {
+              this.st = "wait";
+              this.auto = false;
+              this.tell();
+            }
+            return;
+          case "again":
+            if (this.st === "end") {
+              m.again = true;
+              if (this.mem.length < this.g.min) {
+                this.st = "wait";
+                this.checkAuto();
+                this.tell();
+              } else {
+                this.tell();
+                this.checkAgain();
+              }
+            }
+            return;
+          case "resign": {
+            const p = this.order.indexOf(m);
+            if (this.st === "play" && p >= 0 && this.s.n === 2) this.quit(p, m.name);
+            return;
+          }
+          case "em": {
+            const n = Date.now();
+            if (n - (m.emAt || 0) < 900 || !(x.k >= 0 && x.k < 12)) return;
+            m.emAt = n;
+            this.all({ t: "em", i: this.mem.indexOf(m), p: this.order.indexOf(m), k: x.k | 0 });
+            return;
+          }
+        }
+      }
+    };
+    module2.exports = { Room: Room2, BOTN };
+  }
+});
+
+// srv/partie.js
+var { G } = require_rules();
+var { Room } = require_room();
+var VERZE = "1.1";
+var MIN = 1;
+var rooms = /* @__PURE__ */ new Map();
+var users = /* @__PURE__ */ new Map();
+var LET = "BCDFGHJKLMNPRSTVXZ";
+var MAXR = 250;
+var MAXU = 500;
+var send = (m, o) => {
+  const w = m && m.ws;
+  if (w && w.readyState === 1 && w.bufferedAmount < 262144) w.send(JSON.stringify(o));
+};
+var code = () => {
+  for (; ; ) {
+    let c = "";
+    for (let i = 0; i < 4; i++) c += LET[Math.floor(Math.random() * LET.length)];
+    if (!rooms.has(c)) return c;
+  }
+};
+var cleanName = (n) => {
+  n = String(n || "").replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202f\u2060-\u206f<>]/g, "").replace(/\s+/g, " ").trim();
+  return Array.from(n).slice(0, 14).join("") || "Hráč";
+};
+var okGame = (g) => typeof g === "string" && Object.prototype.hasOwnProperty.call(G, g);
+function mkRoom(game, pub, auto) {
+  const c = code(), r = new Room({ code: c, game, pub, auto, timed: true, botMs: 25, send, empty: () => rooms.delete(c), kicked: (m) => {
+    m.room = null;
+  } });
+  rooms.set(c, r);
+  return r;
+}
+function lob() {
+  const w = {};
+  let on = 0;
+  for (const u of users.values()) if (u.ws) on++;
+  const list = [];
+  for (const r of rooms.values()) if (r.pub && r.st === "wait" && r.humans().length && r.mem.length < r.cap()) {
+    w[r.game] = (w[r.game] || 0) + 1;
+    if (list.length < 30) list.push({ c: r.code, g: r.game, n: r.mem.length, m: r.cap(), h: r.host().name, a: r.host().av });
+  }
+  return { t: "lob", on, w, list };
+}
+var lastL = "";
+var lt = setInterval(() => {
+  try {
+    const o = lob(), s = JSON.stringify(o);
+    if (s === lastL) return;
+    lastL = s;
+    for (const u of users.values()) if (!u.room) send(u, o);
+  } catch (e) {
+    console.error("[partie]", e);
+  }
+}, 2e3);
+lt.unref();
+function enter(u, r) {
+  const e = r.join(u);
+  if (e) return send(u, { t: "err", msg: e });
+  u.room = r;
+}
+function leave(u) {
+  const r = u.room;
+  if (!r) return;
+  u.room = null;
+  r.leave(u);
+  send(u, { t: "left" });
+  send(u, lob());
+}
+function onMsg(ws, x) {
+  if (x.t === "hi") {
+    if (ws.u) return;
+    if (typeof x.id !== "string" || !/^[A-Za-z0-9_-]{16,64}$/.test(x.id)) return ws.close(1008);
+    let u2 = users.get(x.id);
+    if (!u2) {
+      if (users.size >= MAXU) {
+        ws.send(JSON.stringify({ t: "err", msg: "Server je plný, zkus to za chvíli." }));
+        return ws.close(1013);
+      }
+      u2 = { id: x.id, room: null };
+      users.set(x.id, u2);
+    }
+    if (u2.ws && u2.ws !== ws) {
+      const o = u2.ws;
+      o.u = null;
+      try {
+        o.send(JSON.stringify({ t: "dup" }));
+        o.close();
+      } catch (e) {
+      }
+    }
+    clearTimeout(u2.bye);
+    u2.ws = ws;
+    ws.u = u2;
+    u2.name = cleanName(x.name);
+    u2.av = Number.isInteger(x.av) && x.av >= 0 && x.av < 12 ? x.av : 0;
+    send(u2, { t: "hi", v: 1, min: MIN });
+    send(u2, lob());
+    if (u2.room) u2.room.back(u2);
+    return;
+  }
+  const u = ws.u;
+  if (!u) return;
+  switch (x.t) {
+    case "ping":
+      return send(u, { t: "pong" });
+    case "me":
+      u.name = cleanName(x.name);
+      if (Number.isInteger(x.av) && x.av >= 0 && x.av < 12) u.av = x.av;
+      if (u.room) u.room.tell();
+      return;
+    case "create":
+      if (!okGame(x.g)) return;
+      leaveQ(u);
+      if (rooms.size >= MAXR) return send(u, { t: "err", msg: "Všechny stoly jsou obsazené." });
+      return enter(u, mkRoom(x.g, !!x.pub, false));
+    case "quick": {
+      if (!okGame(x.g)) return;
+      leaveQ(u);
+      let b = null;
+      for (const r of rooms.values()) if (r.pub && r.game === x.g && r.st === "wait" && r.mem.length < r.cap() && r.humans().some((m) => m.on)) {
+        if (!b || r.mem.length > b.mem.length) b = r;
+      }
+      if (!b) {
+        if (rooms.size >= MAXR) return send(u, { t: "err", msg: "Všechny stoly jsou obsazené." });
+        b = mkRoom(x.g, true, true);
+      }
+      return enter(u, b);
+    }
+    case "join": {
+      const r = rooms.get(String(x.code || "").toUpperCase().slice(0, 4));
+      if (!r) return send(u, { t: "err", msg: "Stůl s tímhle kódem není." });
+      if (u.room === r) return r.back(u);
+      leaveQ(u);
+      return enter(u, r);
+    }
+    case "leave":
+      return leave(u);
+    default:
+      if (u.room) u.room.act(u, x);
+  }
+}
+var leaveQ = (u) => {
+  const r = u.room;
+  if (r) {
+    u.room = null;
+    r.leave(u);
+  }
+};
+function handleConnection(ws) {
+  ws.pAlive = true;
+  ws.bk = +process.env.PARTIE_TEST || 40;
+  ws.bt = Date.now();
+  const t = setTimeout(() => {
+    if (!ws.u) ws.close();
+  }, 15e3);
+  ws.on("pong", () => {
+    ws.pAlive = true;
+  });
+  ws.on("message", (d, bin) => {
+    if (bin || d.length > 2048) return;
+    const n = Date.now();
+    ws.bk = Math.min(+process.env.PARTIE_TEST || 40, ws.bk + (n - ws.bt) / 1e3 * 20);
+    ws.bt = n;
+    if (ws.bk < 1) return;
+    ws.bk--;
+    ws.pAlive = true;
+    let x;
+    try {
+      x = JSON.parse(d.toString());
+    } catch (e) {
+      return;
+    }
+    if (!x || typeof x !== "object" || typeof x.t !== "string") return;
+    try {
+      onMsg(ws, x);
+    } catch (e) {
+      console.error("Partie:", e);
+    }
+  });
+  ws.on("close", () => {
+    clearTimeout(t);
+    all.delete(ws);
+    const u = ws.u;
+    if (!u || u.ws !== ws) return;
+    u.ws = null;
+    if (dead) return;
+    if (u.room) u.room.drop(u);
+    u.bye = setTimeout(function chk() {
+      if (u.ws) return;
+      if (u.room) {
+        u.bye = setTimeout(chk, 3e4);
+        return;
+      }
+      users.delete(u.id);
+    }, 3e4);
+  });
+  ws.on("error", () => {
+  });
+  all.add(ws);
+}
+var all = /* @__PURE__ */ new Set();
+var hb = setInterval(() => {
+  for (const w of all) {
+    if (!w.pAlive) {
+      w.terminate();
+      continue;
+    }
+    w.pAlive = false;
+    try {
+      w.ping();
+    } catch (e) {
+    }
+  }
+}, 25e3);
+hb.unref();
+var wss = null;
+function upgrade(req, socket, head) {
+  if (!wss) {
+    wss = new (require("ws")).WebSocketServer({ noServer: true, maxPayload: 2048 });
+    wss.on("connection", handleConnection);
+  }
+  wss.handleUpgrade(req, socket, head, (ws) => wss.emit("connection", ws, req));
+}
+var status = () => {
+  let on = 0;
+  for (const u of users.values()) if (u.ws) on++;
+  return { ok: true, hra: "Partie", verze: VERZE, online: on, stolu: rooms.size };
+};
+var busy = () => {
+  for (const r of rooms.values()) if (r.st === "play" && r.humans().some((m) => m.on)) return true;
+  return false;
+};
+var dead = false;
+function stop() {
+  dead = true;
+  clearInterval(lt);
+  clearInterval(hb);
+  for (const r of rooms.values()) r.stop();
+  rooms.clear();
+  for (const u of users.values()) {
+    clearTimeout(u.bye);
+    u.room = null;
+  }
+  for (const w of all) {
+    try {
+      w.close(1012);
+    } catch (e) {
+    }
+  }
+}
+module.exports = { handleConnection, rooms, users, upgrade, status, busy, stop, VERZE };
+
+/* konec partie */

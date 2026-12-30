@@ -7,3 +7,7 @@ Match-3 hra pro Android. Tady leží jen poslední verze, ze které si ji hra sa
 Novinky:
 - Duhová koule rozbije i barevné bedny, když vedle nich smaže jejich barvu
 - Deset nových úrovní na tři části, první je úroveň 51
+
+---
+
+Ve složce [partie](partie) leží druhá hra, **Partie**. Blok „Partie" na konci `sklarna.cjs` spouští její online část, při úpravách Sklárny ho nech být.
