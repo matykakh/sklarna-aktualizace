@@ -1,11 +1,12 @@
 {
- "code": 42,
- "name": "4.2",
- "file": "Sklarna-4.2.apk",
+ "code": 43,
+ "name": "4.3",
+ "file": "Sklarna-4.3.apk",
  "size": 10063175,
- "sha256": "bb0376c8223f2e7df62e18400bf3b10a557d649e08703c1cfd46f442cef8d1cb",
+ "sha256": "8129685c45866ce0f2f4cc6ddb5f76fbcac8b3720653d5ab51ed11bb5409dbd8",
  "news": [
-  "Padání skel vrácené přesně tak, jak bylo ve verzi 4.0",
-  "Vrácené i původní počty tahů"
+  "Kdo si dokoupí tahy, dostane za úroveň jen jednu hvězdu",
+  "Po dokoupení se zbylé tahy nemění v ohňostroj",
+  "Další dokoupení ve stejné úrovni stojí 500 a pak 1 000 mincí"
  ]
 }
