@@ -1,11 +1,11 @@
 {
- "code": 46,
- "name": "4.6",
- "file": "Sklarna-4.6.apk",
+ "code": 47,
+ "name": "4.7",
+ "file": "Sklarna-4.7.apk",
  "size": 10071367,
- "sha256": "169a17adb8f6abae4c9f51b0130b72d66f524433247ba6000e913de7d6087551",
+ "sha256": "ab391f0ffaa9dbd95de3100d3d70f53b50dac54cc0bb2c71412634e19483bd19",
  "news": [
-  "Přes mobilní data se hra před stažením nové verze vždycky zeptá",
-  "Když zvolíš Až na wifi, stáhne se sama, jakmile se připojíš"
+  "Duhová koule rozbije i barevné bedny, když vedle nich smaže jejich barvu",
+  "Deset nových úrovní na tři části, první je úroveň 51"
  ]
 }
