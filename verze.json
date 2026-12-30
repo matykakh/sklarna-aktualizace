@@ -1,11 +1,11 @@
 {
- "code": 45,
- "name": "4.5",
- "file": "Sklarna-4.5.apk",
+ "code": 46,
+ "name": "4.6",
+ "file": "Sklarna-4.6.apk",
  "size": 10071367,
- "sha256": "ef28a5cc8afce3691ddc4c306e8f8cf0feafd647d17e87fa90710b8713193c4a",
+ "sha256": "169a17adb8f6abae4c9f51b0130b72d66f524433247ba6000e913de7d6087551",
  "news": [
-  "Opravený chybějící návod k barevným bednám",
-  "Návod ke každé mechanice se ukáže, když ji potkáš poprvé, ať je to v jakékoliv úrovni"
+  "Přes mobilní data se hra před stažením nové verze vždycky zeptá",
+  "Když zvolíš Až na wifi, stáhne se sama, jakmile se připojíš"
  ]
 }
