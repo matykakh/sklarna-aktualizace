@@ -1818,6 +1818,7 @@ var require_rules = __commonJS({
         if (now < s.go || now < s.lk[p] || !isInt(m.a, 0, 4)) return false;
         const q = s.q[s.i[p]];
         if (!q) return false;
+        if (m.i !== void 0 && m.i !== s.i[p]) return "quiet";
         if (q.c === m.a) {
           s.i[p]++;
           s.ev = [{ k: "ok", p }];
@@ -1868,13 +1869,15 @@ var require_rules = __commonJS({
       s._g = new Uint8Array(MW * MH);
       for (let i = 0; i < s.n; i++) {
         const a = P[i];
-        s.p.push({ x: a[0], y: a[1], d: a[2], al: true, tr: [[a[0], a[1]]] });
+        s.p.push({ x: a[0], y: a[1], d: a[2], al: true, tr: [[a[0], a[1]]], a: s.p0 ? s.p0[i] : 0 });
         s._g[a[1] * MW + a[0]] = i + 1;
       }
       s.qd = s.p.map(() => []);
       s.go = now + 2600;
+      s.nx = s.go;
       s.rd = null;
       s.k = 0;
+      s.r = (s.r || 0) + 1;
     };
     G2.motorky = {
       name: "Světelné motorky",
@@ -1894,42 +1897,67 @@ var require_rules = __commonJS({
       moves() {
         return [{ d: 0 }, { d: 1 }, { d: 2 }, { d: 3 }];
       },
+      /* tah {d: směr, k: ve kterém kroku zatočit, q: pořadí} – telefon posílá zatáčku s předstihem, aby seděla na políčko i přes síť */
       mv(s, p, m) {
-        if (!isInt(m.d, 0, 4) || s.rd || !s.p[p].al) return false;
-        const q = s.qd[p], l = q.length ? q[q.length - 1] : s.p[p].d;
-        if (q.length > 1 || m.d === l || (m.d + 2) % 4 === l) return false;
-        q.push(m.d);
+        if (!isInt(m.d, 0, 4)) return false;
+        const b = s.p[p], q = s.qd[p], seq = isInt(m.q, 0, 1e9) ? m.q : 0, done = () => {
+          if (q.length) q[q.length - 1].q = seq;
+          else b.a = seq;
+          return "quiet";
+        };
+        if (s.rd || !b.al) return done();
+        const l = q.length ? q[q.length - 1].d : b.d;
+        if (q.length > 2 || m.d === l || (m.d + 2) % 4 === l) return done();
+        q.push({ d: m.d, k: isInt(m.k, 0, s.k + 14) ? m.k : 0, q: seq });
         s.idl = 0;
         return "quiet";
       },
       view(s, p, now) {
         now = now || now0();
-        return { n: s.n, t: -1, sc: s.sc, p: s.p, go: Math.max(0, s.go - now), rd: s.rd, k: s.k, ev: s.ev, end: s.end };
+        return { n: s.n, t: -1, sc: s.sc, p: s.p, go: Math.max(0, s.go - now), rd: s.rd, k: s.k, r: s.r, ev: s.ev, end: s.end };
       },
+      poll: 35,
+      /* kroky podle hodin, ne podle časovače: když se server opozdí, dožene to */
       step(s, bots, r, now) {
+        if (s.rd) return this.one(s, bots, r, now);
+        if (now < s.nx) return false;
+        let ch = false, ev = [];
+        for (let n = 0; n < 4 && now >= s.nx && !s.rd && !s.end; n++) {
+          s.nx += this.tick;
+          if (this.one(s, bots, r, now)) {
+            ch = true;
+            ev = ev.concat(s.ev);
+          }
+        }
+        if (now - s.nx > 1e3) s.nx = now;
+        s.ev = ev;
+        return ch;
+      },
+      one(s, bots, r, now) {
         if (s.rd) {
           if (now >= s.rd.u) {
             if (s.rd.fin) return false;
+            s.p0 = s.p.map((q) => q.a);
             moNew(s, now);
             s.ev = [{ k: "new" }];
             return true;
           }
           return false;
         }
-        if (now < s.go) return false;
         const g = s._g;
         s.k++;
         s.ev = [];
         bots.forEach((l, i) => {
           if (l && s.p[i].al) {
             const d = moBot(s, i, l, r);
-            if (d !== s.p[i].d) s.qd[i] = [d];
+            if (d !== s.p[i].d) s.qd[i] = [{ d, k: 0, q: 0 }];
           }
         });
         const nx = s.p.map((q, i) => {
           if (!q.al) return -1;
-          if (s.qd[i].length) {
-            const d = s.qd[i].shift();
+          if (s.qd[i].length && s.qd[i][0].k <= s.k) {
+            const e = s.qd[i].shift(), d = e.d;
+            if (e.q) q.a = e.q;
             if (d !== q.d && (d + 2) % 4 !== q.d) {
               q.d = d;
               q.tr.push([q.x, q.y]);
@@ -2185,7 +2213,7 @@ var require_room = __commonJS({
         this.push();
         if (g.rt) this.iv = setInterval(safe(() => {
           if (g.step(this.s, this.lv, this.rnd, Date.now())) this.push();
-        }), g.tick);
+        }), g.poll || g.tick);
         return true;
       }
       startMsg(m) {
@@ -2363,7 +2391,7 @@ var require_room = __commonJS({
 // srv/partie.js
 var { G } = require_rules();
 var { Room } = require_room();
-var VERZE = "1.2";
+var VERZE = "1.3";
 var MIN = 1;
 var rooms = /* @__PURE__ */ new Map();
 var users = /* @__PURE__ */ new Map();
