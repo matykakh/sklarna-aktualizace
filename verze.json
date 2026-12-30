@@ -1,12 +1,11 @@
 {
- "code": 43,
- "name": "4.3",
- "file": "Sklarna-4.3.apk",
- "size": 10063175,
- "sha256": "8129685c45866ce0f2f4cc6ddb5f76fbcac8b3720653d5ab51ed11bb5409dbd8",
+ "code": 44,
+ "name": "4.4",
+ "file": "Sklarna-4.4.apk",
+ "size": 10067271,
+ "sha256": "cf6a9e5b119ff5e1fec0ef7305856614ccb9596fc6a26c070258968e40b1e749",
  "news": [
-  "Kdo si dokoupí tahy, dostane za úroveň jen jednu hvězdu",
-  "Po dokoupení se zbylé tahy nemění v ohňostroj",
-  "Další dokoupení ve stejné úrovni stojí 500 a pak 1 000 mincí"
+  "V nastavení je nová Nápověda: pravidla, power-upy a všechny mechaniky",
+  "Najdeš v ní i týdenní závod, vylepšení, továrnu a klany"
  ]
 }
