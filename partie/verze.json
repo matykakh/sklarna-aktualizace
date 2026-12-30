@@ -1,11 +1,10 @@
 {
- "code": 2,
- "name": "1.1",
- "file": "Partie-1.1.apk",
+ "code": 3,
+ "name": "1.2",
+ "file": "Partie-1.2.apk",
  "size": 164679,
- "sha256": "74add24ed8ae1b4e5d421b137fa9ae3c1223281f539094629ba6d7e024415c8b",
+ "sha256": "e052089459ffb0520e311cf1b69c0956f49a3f24018b3f21475c66359389bb5d",
  "news": [
-  "Hra se umí sama aktualizovat přímo z appky",
-  "14 her: online, proti botům i na jednom telefonu"
+  "Zkušební aktualizace, ve hře se nic nemění"
  ]
 }

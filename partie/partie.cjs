@@ -2363,7 +2363,7 @@ var require_room = __commonJS({
 // srv/partie.js
 var { G } = require_rules();
 var { Room } = require_room();
-var VERZE = "1.1";
+var VERZE = "1.2";
 var MIN = 1;
 var rooms = /* @__PURE__ */ new Map();
 var users = /* @__PURE__ */ new Map();
