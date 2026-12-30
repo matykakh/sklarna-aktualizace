@@ -1,11 +1,11 @@
 {
- "code": 44,
- "name": "4.4",
- "file": "Sklarna-4.4.apk",
- "size": 10067271,
- "sha256": "cf6a9e5b119ff5e1fec0ef7305856614ccb9596fc6a26c070258968e40b1e749",
+ "code": 45,
+ "name": "4.5",
+ "file": "Sklarna-4.5.apk",
+ "size": 10071367,
+ "sha256": "ef28a5cc8afce3691ddc4c306e8f8cf0feafd647d17e87fa90710b8713193c4a",
  "news": [
-  "V nastavení je nová Nápověda: pravidla, power-upy a všechny mechaniky",
-  "Najdeš v ní i týdenní závod, vylepšení, továrnu a klany"
+  "Opravený chybějící návod k barevným bednám",
+  "Návod ke každé mechanice se ukáže, když ji potkáš poprvé, ať je to v jakékoliv úrovni"
  ]
 }
