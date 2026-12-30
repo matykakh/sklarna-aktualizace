@@ -2045,8 +2045,210 @@ var require_rules = __commonJS({
       }
       return bd;
     }
-    var ORDER = ["sachy", "prsi", "clovece", "piskvorky", "lode", "motorky", "dama", "kostky", "ctyrka", "pexeso", "mlyn", "pocty", "reversi", "tecky"];
-    module2.exports = { G: G2, ORDER, shuffle, clone, rint, FLEET, shCells, fleetOk, randFleet, around, dScore, clAbs, clMoves, dGen, rvFlips, prOk, _ch: { chGen, chDo, chUndo, chLegal } };
+    var ORDER2 = ["sachy", "prsi", "clovece", "piskvorky", "lode", "motorky", "dama", "kostky", "ctyrka", "pexeso", "mlyn", "pocty", "reversi", "tecky"];
+    module2.exports = { G: G2, ORDER: ORDER2, shuffle, clone, rint, FLEET, shCells, fleetOk, randFleet, around, dScore, clAbs, clMoves, dGen, rvFlips, prOk, _ch: { chGen, chDo, chUndo, chLegal } };
+  }
+});
+
+// srv/slovnik.js
+var require_slovnik = __commonJS({
+  "srv/slovnik.js"(exports2, module2) {
+    "use strict";
+    var g = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefined" ? self : global;
+    var K = 7;
+    var h = (s, x) => {
+      for (let i = 0; i < s.length; i++) x = Math.imul(x ^ s.charCodeAt(i), 16777619);
+      x ^= x >>> 15;
+      x = Math.imul(x, 2246822507);
+      x ^= x >>> 13;
+      return x >>> 0;
+    };
+    var load = (b) => {
+      g.__partieSlova = b;
+    };
+    var raw = (w) => {
+      const B = g.__partieSlova, M = B.length * 8, a = h(w, 2166136261), b = (h(w, 84696351) | 1) >>> 0;
+      for (let i = 0; i < K; i++) {
+        const q = (a + i * b) % M;
+        if (!(B[q >>> 3] & 1 << (q & 7))) return false;
+      }
+      return true;
+    };
+    var known = (w) => {
+      if (!g.__partieSlova) return null;
+      return raw(w) || w.length > 5 && w.slice(0, 2) === "ne" && raw(w.slice(2)) || w.length > 6 && w.slice(0, 3) === "nej" && raw(w.slice(3));
+    };
+    module2.exports = { load, known, ready: () => !!g.__partieSlova };
+  }
+});
+
+// srv/slabiky.json
+var require_slabiky = __commonJS({
+  "srv/slabiky.json"(exports2, module2) {
+    module2.exports = ["BA BE BI BO BU BY CE CI DA DE DI DO DU HA HO HU JA JE KA KE KO KU LA LE LI LO LU MA ME MI MO MU NA NE NI NO NU PA PE PI PO PR PU RA RE RI RO RU SA SE SI SK SO SP ST SU TA TE TI TO TR TU VA VE VI VO VY ZA ZE ZI ZO ZU CH KL KR PL BR DR PŘ TŘ KŘ ČA ČE ČI ČÍ ŠA ŠE ŠI ŠT ŠK ŽA ŽE ŽI ŘE ŘÍ ZÁ NÁ PÁ VÝ ZÍ NĚ TĚ DĚ MĚ BĚ VĚ HÁ LÁ MÍ SÍ KÝ FA FI FO FE GA GO HE HI JI JO JU KI MY NY PY RY SY TY DÁ JÁ MÁ SÁ TÁ BÍ LÍ NÍ PÍ RÍ TÍ VÍ ŽÁ SL SM SN SV ZB ZD ZN ZR VL VR TL KV KN HL HR HN ŠL CK AB AD AK AL AN AR AS AT EN ER ES ET IN IS IT OB OD OK OL ON OP OR OS OT UD UK UL UN UR US", "ENI OVA ANI ELA ACE OST STI NEC KOL VAN ROD LOV ZAK PIS TAL MIN DEN HOD LES SVE BRA KRA TRA DRA PLA SLA STE SMA SKO ZDA STA STO STR PRO POD NAD ROZ OBE ATE ICE KOV LAV MAS NIC OKO ORA PAL RUB SLO TEK VOD ZAL PŘI PŘE PŘÍ ŠTĚ ČEN ŽEN VÝS ZÁK POČ ODČ NÝM ÁNÍ ENÍ OVÁ ÝCH ŠEK ŘEK TŘE STŘ ŽIV ČKA CKY NIK TEL ROV VAL DLO CHA CHO SKA SKY TVA LNI PRA PRI PRE SPO SPR ZVO ZNA ZNE NOS NOV OKA ONI ODE LED ČAS DOM HRA HLA HRO KAM KNI KRE KRO KVA KVĚ LID LOD MOC MOR MRA NOC NEB NEJ OBR OBL PAD PAN PAR PES PEC PLE PLO POL POR PRV RAD RAN REK RES RYB SAD SED SEN SIL SKL SLU SMR SNA SNE SOU SPA SPI STU SUD SVA SVO TAK TEN TOP TRH TRV UCH UHL UST VAR VEL VES VID VLA VRA VRT VYS ZAB ZAH ZAS ZBO ZDE ZEM ZLA ZLO ZUB ŽAB ŽLU ŠPI ČIN ČTE ČER CIT CEL DIV DLE DOB DOL DUB DVA DVO JED JAK JIN KAR KAT KLA KLE KLI KLO KLU KOS KOT KUP KUS LAK LEK LET LEV LIS LOM LUK MAL MAT MED MEZ MOD MOT MUS NAS NAM OCH OPR ORG PAK PEK PEN PER POS ROK ROH ROS RUK SAL SLE SOL SYN SYR TEM TER TIK TON TRU VEN VER VIN VOJ VOL ZIM ZEL PLN OTE OHN NES NEM ČÁS ŘÁD ŘÍK ŽÍT BÝT MÝT"];
+  }
+});
+
+// srv/botslova.json
+var require_botslova = __commonJS({
+  "srv/botslova.json"(exports2, module2) {
+    module2.exports = ["absolutní", "absolutním", "absolutně", "absolvent", "absolventi", "absolventů", "absolvoval", "absolvovat", "absurdní", "abych", "abychom", "abys", "abyste", "adresa", "adresu", "adresy", "advokát", "agentem", "agresivní", "ahoj", "akorát", "alespoň", "alfa", "algoritmus", "alibi", "americká", "americké", "americký", "amerických", "anglicky", "aniž", "anton", "antona", "antone", "apríl", "architekt", "arogantní", "asistent", "asistentka", "aspirin", "aspoň", "autem", "auto", "autobusu", "autonehoda", "autonehodu", "autonehodě", "avšak", "azimut", "babek", "babi", "babička", "baby", "bacha", "balerína", "baru", "baterie", "bavit", "bene", "bere", "bereš", "beru", "beton", "betonu", "beze", "bezpečnost", "bezpečné", "bezpečí", "bezva", "bezvědomí", "bikiny", "bikinách", "bingo", "bitva", "blesk", "blázen", "blázne", "blízko", "blízkosti", "bobe", "boha", "bohu", "bohužel", "bojoval", "bojovala", "bojovali", "bojovat", "bojovníci", "bojovník", "bojová", "bojové", "bojuje", "bolest", "bolesti", "bolestivé", "bolestí", "bolet", "bolí", "bomba", "boty", "bože", "bral", "bratr", "bratra", "bratrem", "bratrovi", "bratře", "bratři", "bravo", "brzo", "brzy", "brácha", "brácho", "brát", "brífink", "bude", "budeme", "budete", "budeš", "budou", "budoucnost", "budu", "bych", "bychom", "bydlel", "bydlela", "bydlení", "bydlet", "byla", "byli", "bylo", "byly", "byste", "bílá", "bílé", "bílý", "býti", "býval", "bývalý", "během", "běžte", "cele", "celkem", "celou", "cely", "celá", "celé", "celého", "celém", "celý", "celých", "celým", "centru", "centrum", "cenu", "cesta", "cestou", "cestování", "cestu", "cesty", "cestě", "charisma", "charleston", "chce", "chceme", "chcete", "chceš", "chci", "chilli", "chirurg", "chirurgie", "chlap", "chlapa", "chlapci", "chlape", "chlapec", "chlapech", "chlapi", "chlapy", "chlapík", "chlapče", "chlupy", "chlápek", "chodil", "chodit", "chodí", "choval", "chovat", "chová", "chování", "chováš", "chránit", "chrání", "chtít", "chtějí", "chtěl", "chtěla", "chudák", "chutná", "chuť", "chvilku", "chvíli", "chyba", "chybí", "chybíš", "chybět", "chápete", "chápeš", "chápu", "cigaretu", "cigarety", "citlivá", "citlivé", "citlivý", "citově", "cituji", "city", "citů", "civilisty", "civilisté", "civilistů", "civilizace", "cizí", "cokoli", "cokoliv", "cookie", "copak", "cože", "cožpak", "cvičení", "cyklus", "cítil", "cítit", "cítím", "cítíš", "dala", "daleko", "dali", "další", "dalších", "dalšího", "dani", "dcera", "dceru", "dcery", "dejte", "denní", "denně", "deník", "deprese", "depresi", "depresivní", "deset", "desky", "detektiv", "detektiva", "detektive", "detonátor", "diplom", "dispozici", "divadla", "divadle", "divadlo", "divize", "divná", "divné", "divného", "divný", "divně", "divoká", "divoké", "divoký", "divu", "dlouho", "dlouhou", "dlouhá", "dlouhé", "dlouhý", "dlužíte", "dnes", "dneska", "dnešek", "doba", "dobou", "dobro", "dobrou", "dobrá", "dobré", "dobrého", "dobrý", "dobrých", "dobrým", "dobu", "doby", "dobýt", "době", "dobře", "dobří", "docela", "dochází", "dohnal", "dohnat", "dohodu", "dohromady", "dokazovat", "dokazuje", "dokaž", "doklady", "dokola", "dokonalý", "dokonce", "dokončit", "doktor", "doktora", "doktore", "doktrína", "dokud", "dokázal", "dokázala", "dokázali", "dolar", "dolarech", "dolary", "dolarů", "dole", "doleva", "dolní", "dolu", "doly", "dolů", "doma", "domem", "domluvit", "domorodci", "domov", "domova", "domu", "domy", "domácí", "domě", "domů", "doopravdy", "dopadlo", "dopis", "dopisy", "doplnit", "doporučení", "doporučuji", "doposud", "doprava", "dopravní", "doprovod", "doprovodit", "doprovodím", "dorazil", "dorazila", "dorazili", "dorazí", "doslova", "dost", "dostal", "dostala", "dostali", "dostalo", "dostane", "dostaneme", "dostaneš", "dostanu", "dostat", "dostatek", "dostatečně", "dosud", "dosáhl", "dosáhli", "dosáhnout", "doteď", "dotkni", "dotýkat", "doufal", "doufala", "doufat", "doufejme", "doufám", "doušek", "dovnitř", "dovolit", "dovolte", "dočasně", "dočkat", "došlo", "dožít", "drahoušek", "drahoušku", "drahá", "drahé", "drahý", "drak", "draka", "drama", "drink", "druh", "druhou", "druhá", "druhé", "druhý", "držení", "držet", "držte", "drží", "držíte", "dube", "dubem", "duben", "dubna", "dubnové", "dubnu", "dubová", "dubové", "dubového", "dubový", "dubových", "dubu", "duby", "dubů", "duch", "ducha", "duchové", "duchy", "duše", "duši", "dvacet", "dvaceti", "dvacku", "dvacátého", "dvakrát", "dvanáct", "dvanácti", "dvanácté", "dveře", "dvojitou", "dvojité", "dvojitý", "dvojka", "dvojčata", "dvojče", "dvora", "dvorku", "dvou", "dvoře", "dvěma", "dálnice", "dálnici", "dáme", "dámy", "dárek", "dáte", "dával", "dávat", "dávej", "dávno", "dává", "démoni", "díry", "dítě", "dítětem", "díval", "dívat", "dýchat", "dýchej", "děcka", "děcko", "děje", "dějiny", "děkuji", "děkuju", "dělal", "dělat", "dělá", "dělám", "děláme", "děláte", "děláš", "dětem", "děti", "děvčata", "děvče", "dřív", "důležité", "důležitý", "důvod", "důvodu", "důvody", "důvodů", "efekt", "elegantní", "elektrické", "elektrický", "elektřina", "elektřinu", "emoce", "epizoda", "espresso", "evidentně", "existence", "existenci", "existuje", "existují", "exkluzivní", "experiment", "expert", "exploduje", "exploze", "explozi", "fajn", "fakt", "fakta", "faktem", "fakticky", "falešné", "falešný", "fanoušek", "fantazie", "federace", "federální", "festival", "figurín", "figurína", "figurínu", "figuríny", "film", "filmech", "filmu", "filmy", "filmů", "finanční", "finále", "firma", "firmu", "firmy", "firmě", "formě", "fotbal", "fotek", "fotka", "fotku", "fotky", "fotografie", "frank", "franku", "frekvence", "frekvenci", "fungoval", "fungovalo", "fungovat", "funguje", "funkce", "furt", "fyzicky", "galaxie", "galaxii", "gang", "gangu", "garáže", "garáži", "gauč", "gauči", "generace", "geneticky", "geniální", "golf", "golfu", "gratuluji", "gratuluju", "guvernér", "guvernéra", "hajzla", "hajzlu", "haló", "harmonii", "hele", "herečka", "hergot", "herpes", "heslo", "hezky", "hezká", "hezké", "hezký", "historické", "historie", "historii", "historka", "historku", "historky", "hlad", "hlas", "hlasování", "hlasy", "hlava", "hlavní", "hlavního", "hlavním", "hlavně", "hlavou", "hlavu", "hlavy", "hlavě", "hledal", "hledat", "hlediska", "hledá", "hledám", "hledáme", "hledání", "hloupá", "hluboko", "hluk", "hluku", "hlupák", "hlášení", "hmota", "hmoty", "hned", "hnout", "hnízda", "hnízdečko", "hochu", "hodin", "hodinami", "hodinu", "hodiny", "hodnocení", "hodný", "hodně", "holek", "holka", "holky", "holčička", "honem", "honil", "hory", "horší", "hotel", "hotelu", "hotová", "hoši", "hraje", "hrajeme", "hrajete", "hraješ", "hrajou", "hraju", "hrají", "hranic", "hranice", "hranici", "hraní", "hračka", "hrdina", "hrob", "hrobu", "hromada", "hromadu", "hrozba", "hrozbou", "hrozbu", "hroznou", "hrozná", "hrozné", "hrozný", "hrozně", "hrozí", "hrubou", "hrubá", "hrubé", "hrubý", "hrubě", "hrál", "hrát", "hrášek", "hubu", "hudba", "hudbu", "humor", "humra", "hurá", "hustý", "hvězda", "hvězdami", "hvězdy", "hádat", "hádám", "hřiště", "idol", "ihned", "imunitu", "infarkt", "infekce", "informace", "informaci", "informací", "informovat", "inspektor", "inspektora", "inspektore", "inspirace", "inspiraci", "inspirací", "inspiroval", "inspirovat", "inspiruje", "instrukce", "intenzivní", "internet", "internetu", "investice", "investoval", "investovat", "ironické", "ironie", "jakmile", "jako", "jakoby", "jakou", "jakpak", "jaká", "jaké", "jaký", "jakým", "jasné", "jasný", "jasně", "jazyk", "jdeme", "jdete", "jdeš", "jede", "jedeme", "jeden", "jedenáct", "jediná", "jediné", "jediný", "jediným", "jedna", "jednička", "jedno", "jednoduché", "jednoduchý", "jednoho", "jednom", "jednou", "jednu", "jednání", "jedné", "jedním", "jedu", "jeho", "jejich", "její", "jela", "jenom", "jeskyni", "jeskyně", "jestli", "jestlipak", "jestliže", "jezdec", "jezdit", "ještě", "jich", "jinak", "jinam", "jinde", "jindy", "jinou", "jiná", "jiné", "jiného", "jiném", "jinému", "jiní", "jiný", "jiných", "jiným", "jinými", "jistá", "jistý", "jistě", "jmenoval", "jmenuje", "jmenuju", "jméno", "jojo", "jsem", "jsme", "jsou", "jste", "judy", "jádra", "jádro", "jádru", "jámy", "játra", "jídle", "jídlem", "jídlo", "jízda", "jízdenka", "jízdenku", "jízdenky", "kafe", "kalhoty", "kamarád", "kamaráda", "kamaráde", "kamarádi", "kamarádka", "kamarádky", "kamarády", "kamera", "kameru", "kamery", "kampak", "kampaně", "kancelář", "kanceláře", "kanceláři", "kapes", "kapesné", "kapesní", "kapesník", "kapesníku", "kapesníky", "kapesníček", "kapesníčky", "kapitán", "kapitána", "kapitáne", "kapsy", "karaoke", "karate", "karavanu", "karet", "kari", "kariéra", "kariéru", "kariéry", "kariéře", "karma", "karta", "kartel", "kartou", "kartu", "karty", "kartáček", "katastrofa", "kate", "kategorie", "každopádně", "každou", "každá", "každý", "kdepak", "kdokoli", "kdokoliv", "kdopak", "kdyby", "kdybych", "kdybychom", "kdybyste", "kdykoliv", "kdysi", "kecy", "kila", "kilo", "kilogramů", "kilometr", "kilometru", "kilometry", "kilometrů", "kina", "kino", "kině", "kite", "kladivo", "klec", "klece", "kleci", "klesne", "klesá", "kletba", "kletbu", "klid", "klidný", "klidně", "klidu", "klient", "klienta", "klienty", "klobouk", "klobouku", "klobouky", "klon", "kloub", "klub", "klubech", "klubu", "kluby", "klubů", "kluci", "kluk", "kluka", "klukem", "klukovi", "kluku", "kluky", "kluků", "klukům", "klíč", "klíče", "kmeni", "knih", "kniha", "knihou", "knihu", "knihy", "knihách", "knize", "knírek", "koberce", "koberci", "koberec", "koho", "kolega", "kolegové", "kolem", "kolik", "kolo", "kolonie", "kolonii", "komedie", "komedii", "komora", "komorník", "komoru", "komory", "kompletní", "kompletně", "komunikace", "komunikaci", "konce", "konci", "konec", "konečně", "konferenci", "kongresman", "kongresu", "koni", "konkurz", "konspirace", "kontakt", "kontaktu", "konverzace", "konverzaci", "končí", "koně", "kopec", "korekce", "kost", "kostel", "kostela", "kostele", "kosti", "kostičko", "kostky", "kostí", "kostým", "kostýmu", "kostýmy", "kotel", "kotlety", "kotník", "kotníku", "kotníky", "kotvu", "kotě", "koukat", "koukej", "koukejte", "koukni", "koule", "koupil", "koupila", "koupit", "koupím", "kousek", "kousky", "kousne", "kouzelná", "kouzelné", "kouzelník", "kouzelný", "kouzla", "kouzlo", "kočka", "krabice", "krabici", "krade", "kraji", "kravatu", "kravina", "kraviny", "kreativní", "kreditku", "kreditky", "kreditní", "kresby", "kreslit", "krev", "krevety", "krevní", "krku", "krok", "krokem", "kroku", "kroky", "kroků", "krom", "kromě", "krve", "krysy", "král", "královna", "království", "krása", "krásná", "krásné", "krásný", "kterou", "která", "které", "kterého", "kterém", "kterému", "který", "kterých", "kterým", "kterými", "kteří", "kuchyni", "kuchyně", "kulka", "kulku", "kupce", "kupec", "kupovat", "kupte", "kupuje", "kupy", "kupředu", "kurz", "kurzu", "kuráž", "kuse", "kusy", "kvadrantu", "kvalita", "kvalitní", "kvalitu", "kvality", "květ", "květin", "květina", "květiny", "května", "květnu", "květy", "kvůli", "kyborg", "kámoši", "kávovar", "křesle", "křeslo", "křik", "křičel", "křičela", "křičet", "křičí", "křoví", "křídla", "křídlo", "kříž", "laboratoř", "laboratoře", "laboratoři", "laptop", "laskav", "laskavost", "laskavá", "laskavý", "laskavě", "latrínu", "latríny", "legrace", "lekce", "lekci", "lektvar", "lenoch", "lepší", "lesa", "lesba", "lese", "lesy", "lesích", "letadla", "letadle", "letadlem", "letadlo", "letech", "letiště", "letos", "lety", "letí", "levné", "levný", "levnější", "levou", "levá", "levé", "levý", "lhal", "lhala", "lhát", "liber", "lidech", "lidem", "lidi", "lidmi", "lidskou", "lidská", "lidské", "lidský", "lidstva", "lidstvo", "lidé", "lidí", "list", "listině", "listopad", "listopadu", "listu", "listy", "listí", "listů", "lisu", "loajální", "lodi", "lodní", "lodí", "lodích", "lodě", "logicky", "logo", "loni", "love", "ložnice", "ložnici", "lucky", "luka", "luku", "láhev", "láska", "lásko", "láskou", "lásku", "lásky", "lépe", "líbilo", "líbit", "líbí", "líbíš", "lístek", "líto", "madam", "magor", "magore", "majetek", "major", "majora", "majore", "maják", "mají", "makat", "maličkost", "malou", "malá", "malé", "malého", "malém", "maléru", "malí", "malý", "malých", "malým", "mami", "maminka", "manžel", "manžela", "manželství", "mapu", "mapy", "maraton", "marek", "masa", "masakr", "masakru", "masce", "masem", "masivní", "maska", "maskot", "maskou", "maskování", "masku", "masky", "maso", "masové", "masový", "masáž", "masáže", "matce", "matematika", "matematiku", "matematiky", "materiál", "matiku", "matiky", "matka", "matko", "matkou", "matku", "matky", "medaile", "medaili", "media", "medicína", "medicínu", "medicíny", "medicíně", "mediální", "medvídek", "medvěd", "medvěda", "medvědi", "medvědy", "medvědí", "melodie", "melodii", "metru", "meze", "mezek", "mezera", "mezeru", "mezery", "mezi", "mezitím", "mezích", "mikinu", "mikrofon", "miliony", "miloval", "milovala", "milovaná", "milované", "milovaný", "milovat", "miluje", "miluji", "milujou", "miluju", "miláčku", "miminko", "mimo", "mimochodem", "mimoto", "minimálně", "ministr", "minule", "minulost", "minulosti", "minulou", "minulé", "minulý", "minulých", "minut", "minutami", "minutku", "minutu", "minuty", "misi", "mistře", "mladá", "mluvil", "mluvila", "mluvit", "mluví", "mluvím", "mluvíte", "mluvíš", "mlčte", "mnoha", "mnohem", "mnoho", "mnou", "mobil", "moci", "mockrát", "mocný", "moct", "model", "modelka", "moderní", "modli", "modlil", "modlit", "modlitby", "modlí", "modlím", "modrou", "modrá", "modré", "modrý", "modul", "modřiny", "modří", "mohl", "mohla", "mohli", "mohlo", "mohu", "moje", "moji", "mojí", "monitor", "monsieur", "monstrum", "morbidní", "more", "morfium", "moru", "morálka", "morálku", "morálky", "morální", "morálně", "motelu", "motiv", "motor", "motorce", "motorku", "motoru", "motory", "mozek", "možnost", "možnosti", "možná", "možné", "mrak", "mraky", "mraků", "mravence", "mravenci", "mravenec", "mrazu", "mrazák", "mrazáku", "mrazík", "mrcha", "mrkni", "mrzne", "mrzí", "musel", "musela", "museli", "muselo", "muset", "musí", "musím", "musíme", "musíte", "musíš", "mučení", "muže", "muži", "myslel", "myslela", "mysleli", "myslet", "mysli", "myslí", "myslím", "myslíte", "myslíš", "myšlenky", "málem", "málo", "máma", "máme", "mámu", "mámě", "máte", "mého", "místa", "místech", "místem", "místnost", "místnosti", "místní", "místo", "místě", "mých", "mýtech", "mýtem", "mýtina", "mýtinu", "mýtině", "mýtné", "mýtu", "mýtus", "mýty", "mýtů", "měla", "měli", "mělo", "města", "městem", "město", "městě", "měsíc", "měsíce", "měsíci", "měsíců", "může", "můžeme", "můžete", "můžeš", "nabídka", "nabídku", "nabídl", "nabídnout", "nabýt", "nade", "nadešel", "nadobro", "nadále", "naděje", "naději", "nadějí", "nadřízeným", "nadšená", "nadšení", "nadšený", "nahoru", "najdu", "najednou", "najít", "nakonec", "nakreslil", "nakreslit", "nakupovat", "nalevo", "namísto", "namířeno", "naneštěstí", "naopak", "napadení", "napadlo", "naplnil", "naplnit", "naplno", "napoprvé", "naposled", "naposledy", "napořád", "naprosto", "napsal", "napsala", "napsali", "napsat", "napsáno", "napít", "napíšu", "například", "narazil", "narkotik", "narkotika", "narodil", "narodila", "narozenin", "narozeniny", "naruby", "nasadil", "nasadit", "nasaď", "naser", "naskoč", "naslouchat", "nastal", "nastala", "nastane", "nastavit", "nastoupil", "nastoupit", "nastražil", "nastup", "nastupte", "nastěhovat", "natrvalo", "natáčení", "naučil", "naučit", "navzdory", "navzájem", "navíc", "navštívit", "navždycky", "nazdar", "nazdárek", "načase", "načasování", "naše", "našeho", "našel", "naši", "našich", "našim", "našla", "našli", "naštval", "naštvala", "naštvalo", "naštvaná", "naštvaní", "naštvaný", "naštvaně", "naštvat", "naštěstí", "naší", "naživu", "nebe", "nebezpečné", "nebezpečí", "nebi", "nebo", "neboj", "nebude", "nebudeme", "nebudete", "nebudeš", "nebudou", "nebudu", "nebuď", "nebyl", "nebyla", "nebyli", "nebylo", "nebýt", "nech", "nechal", "nechala", "nechali", "nechat", "nechce", "nechcete", "nechceš", "nechci", "nechoď", "nechte", "nechtěl", "nechtěla", "nechám", "necháme", "nechápu", "necháš", "nedaleko", "nedivím", "nedokázal", "nedokázala", "nedostal", "nedostatek", "nedá", "neexistuje", "nefunguje", "negativní", "nehoda", "nejde", "nejdu", "nejdřív", "nejdříve", "nejen", "nejhorší", "nejlepší", "nejprve", "nejsem", "nejsi", "nejsme", "nejsou", "nejspíš", "nejste", "nejvyšší", "nejvíc", "největší", "nelíbí", "nemají", "nemoc", "nemoci", "nemocnice", "nemocnici", "nemocná", "nemocný", "nemohl", "nemohla", "nemohu", "nemorální", "nemusel", "nemusela", "nemusí", "nemusím", "nemusíme", "nemusíte", "nemusíš", "nemyslel", "nemyslela", "nemyslím", "nemyslíš", "nemá", "nemám", "nemáme", "nemáte", "nemáš", "neměl", "neměla", "neměli", "nemůže", "nemůžeme", "nemůžete", "nemůžeš", "nemůžu", "nenapadlo", "nenapsal", "nenechal", "nenechám", "není", "neomezené", "neomezený", "nepamatuju", "neplatí", "nepleť", "nepohne", "nepotrvá", "nepořádek", "nepořádku", "nerad", "nerada", "nerozumím", "nerozumíš", "nervózní", "nesedí", "neslyšel", "neslyšela", "nesmysl", "nesmí", "nesmíme", "nesmíte", "nesmíš", "nesnaž", "nesnese", "nesnesl", "nesnesla", "nesnesu", "nesnáším", "nesouhlasí", "nespal", "nespala", "nestalo", "nestane", "nestačí", "nestojí", "nesvedu", "netrvalo", "netrvá", "neukázal", "neustále", "nevadí", "nevaroval", "nevidím", "neviděl", "neviděla", "nevinný", "nevlastní", "nevracej", "nevrátí", "nevypadá", "nevzal", "nevzdal", "neví", "nevím", "nevíme", "nevíš", "newton", "nezajímá", "nezastaví", "nezlob", "neznamená", "neznám", "nezáleží", "neřekl", "neřekla", "neřekli", "neřekneš", "neřeknu", "neříkal", "neříkej", "neříkejte", "neříkám", "nešlo", "neštěstí", "nich", "nicku", "nicky", "nicméně", "nijak", "nikam", "nikde", "nikdo", "nikdy", "nikoho", "nikomu", "nikým", "nimi", "ničemu", "noci", "nocleh", "nocí", "nocích", "nohu", "normální", "normálně", "nosil", "nosit", "nosí", "novin", "novinky", "noviny", "novinách", "novou", "nová", "nové", "nového", "novém", "nový", "nových", "novým", "nudle", "nula", "nyní", "nádhera", "nádherná", "nádherné", "nádherný", "nádraží", "náhodou", "náklaďák", "náklonnost", "nákup", "nákupy", "námi", "nápad", "nápis", "národní", "nárok", "násilí", "nátlak", "návladního", "návnada", "návnadu", "návrat", "návratu", "návrh", "návštěva", "návštěvu", "návštěvy", "názor", "názoru", "názory", "něco", "nějak", "nějakou", "nějaká", "nějaké", "nějakého", "nějaký", "nějakým", "někam", "někde", "někdo", "někdy", "někoho", "několik", "několika", "některé", "některých", "někým", "německy", "něčím", "obavy", "obchod", "obchodu", "období", "obecně", "obejmi", "obejmout", "obejít", "obhajoba", "obklopen", "oblak", "oblast", "oblasti", "oblek", "obleku", "obleky", "obleč", "oblečená", "oblečení", "oblečený", "oblečte", "obličej", "obličeje", "oblíbená", "oblíbené", "oblíbený", "obraz", "obrovskou", "obrovská", "obrovské", "obrovský", "obrázek", "obrázky", "obsadit", "obvinění", "obvykle", "občas", "oběd", "obědvat", "oběma", "oběti", "obětí", "oběť", "obžalovaný", "ocenil", "ocenit", "ochoten", "ochotný", "ochranka", "ochranu", "ochránit", "ocitl", "odbýt", "odcházel", "odchází", "odcházím", "oddělení", "odejde", "odejdi", "odejdu", "odejít", "odevzdat", "odevzdej", "odevzdejte", "odešel", "odešla", "odešli", "odjezdem", "odkud", "odletět", "odložit", "odmítl", "odmítla", "odolat", "odpal", "odpoledne", "odpor", "odpočinek", "odpočinout", "odpočívat", "odprejskni", "odpustit", "odpusť", "odpuštění", "odstranit", "odsud", "odtrhnout", "odtud", "odvaha", "odvahou", "odvahu", "odvahy", "odvaze", "odvaž", "odvezla", "odvezu", "odvolat", "odvolání", "odvoz", "odčerpal", "odčerpat", "odčerpává", "odčinil", "odčinila", "odčinit", "odčiní", "odčiním", "odčinění", "oficiální", "oficiálně", "oheň", "ohledně", "ohni", "ohnivá", "ohnivé", "ohnivý", "ohnout", "ohně", "ohněm", "ohodnocení", "ohrožení", "okamžik", "okamžiku", "okamžitou", "okamžité", "okamžitě", "okna", "okolností", "okolo", "okolí", "okres", "okrese", "okresní", "okresu", "omezená", "omezené", "omezení", "omezený", "omezit", "omlouvám", "omáčka", "omýt", "opak", "opakovaně", "opakovat", "opakuje", "opakuji", "opatrně", "opatruj", "opatrujte", "operace", "operaci", "operací", "operační", "operovat", "opice", "opilý", "opravdovou", "opravdová", "opravdové", "opravdový", "opravdu", "opravit", "oproti", "opustil", "opustila", "opustit", "opět", "organická", "organické", "organický", "organismu", "organismus", "organismy", "organizace", "organizaci", "organizací", "organizuje", "orgie", "orgán", "orgánu", "orgány", "orgánů", "oslava", "oslavit", "oslavu", "oslavě", "osoba", "osobní", "osobně", "osprchovat", "ostatní", "ostrov", "ostrově", "osud", "osudem", "osudu", "osudy", "osvobodit", "osvobození", "otce", "otec", "oteplování", "otevře", "otevřel", "otevřela", "otevřené", "otevřený", "otevřete", "otevři", "otevřu", "otevřít", "otisky", "otočte", "otrok", "otroky", "otázek", "otázka", "otázku", "otázky", "otče", "ovládat", "očividně", "oříšek", "ošklivý", "oženil", "oženit", "pachatel", "padesát", "palačinky", "palbu", "palce", "palec", "palivo", "palubu", "palubě", "palác", "paláce", "pamatovat", "pamatuj", "pamatujete", "pamatuješ", "pamatuji", "pamatujte", "pamatuju", "pana", "pane", "panebože", "panem", "panenka", "panenku", "panenky", "panečku", "panna", "panny", "panu", "panáka", "paní", "papoušek", "paprsky", "papír", "papíry", "paranoidní", "parchant", "parchante", "pardon", "park", "parkovišti", "parkoviště", "parku", "parta", "partner", "partnera", "partneři", "party", "paruku", "paráda", "parádní", "parťák", "patří", "pauzu", "pece", "pecka", "pecku", "pekelné", "pekla", "pekle", "peklem", "peklo", "penny", "peníze", "peněz", "penězi", "penězích", "penězům", "peněženku", "perfektní", "perfektně", "pero", "personál", "personálu", "pesar", "peset", "pesimista", "pesticidy", "pesto", "pestré", "pestrý", "piknik", "pistole", "pistoli", "pistolí", "pitva", "pití", "pivo", "pizzu", "plakal", "plakala", "plakat", "plakát", "plakáty", "planeta", "planetu", "planety", "planetě", "plat", "platit", "platí", "platím", "plavat", "ples", "plese", "plesu", "plete", "pleteš", "pletu", "pleť", "plnit", "plno", "plnou", "plná", "plné", "plní", "plný", "plným", "plně", "plod", "plody", "plot", "plotu", "plout", "plukovník", "plukovníka", "plukovníku", "plus", "plutonium", "plán", "plánu", "plány", "plýtvat", "pneumatik", "pneumatiky", "poblíž", "pobýt", "pochopení", "pochopil", "pochopila", "pochopit", "pochybuji", "pochybuju", "pochází", "pocit", "pocitech", "pocitem", "pocitu", "pocity", "pocitů", "podařilo", "podej", "podepsal", "podepsala", "podepsali", "podepsat", "podezřelý", "podezření", "podivné", "podle", "podnik", "podniku", "podnikání", "podobné", "podpis", "podpora", "podporovat", "podporu", "podprsenku", "podstatě", "podvod", "podvodník", "podzim", "podzimní", "podzimního", "podzimu", "podíval", "podívat", "podívej", "podívejme", "podívejte", "podívám", "podíváme", "poděkovat", "poflakovat", "pohlaví", "pohled", "pohne", "pohneme", "pohni", "pohnout", "pohnul", "pohněte", "pohodě", "pohromadě", "pojištění", "pojď", "pojďme", "pokazil", "pokazilo", "pokazit", "pokazí", "pokaždé", "poklad", "poklop", "pokoj", "pokoje", "pokoji", "pokračoval", "pokračovat", "pokračuj", "pokračuje", "pokračujte", "pokrok", "pokud", "pokus", "pokusil", "pokusila", "pokusit", "pokusí", "pokusím", "polda", "poldové", "pole", "policajt", "policajti", "policejní", "policie", "policii", "policista", "politik", "politika", "politiku", "politiky", "polovina", "polovinu", "polož", "políbit", "pomalu", "pomoc", "pomoci", "pomoct", "pomocí", "pomáhat", "pomáhá", "ponižující", "ponětí", "popelnice", "popis", "popisu", "poplach", "popravdě", "poprosit", "poprvé", "popsal", "popsala", "poradce", "poradit", "poranění", "porazil", "porazit", "porota", "poručík", "poručíku", "porušení", "porušil", "posadil", "posadit", "posaď", "posaďte", "posedlý", "posily", "poskytl", "poskytne", "poskytnout", "poskytuje", "poslal", "poslala", "poslali", "poslat", "poslední", "posledních", "poslouchal", "poslouchat", "poslouchej", "poslouchám", "posloucháš", "posluž", "poslyš", "poslyšte", "pospěšte", "postarat", "postarám", "postavení", "postavit", "postel", "postele", "posteli", "postup", "posudek", "posádka", "posádku", "posádky", "potenciál", "potkat", "potlesk", "potom", "potopit", "potrestat", "potrubí", "potrvá", "potěšení", "potřeba", "potřeboval", "potřebovat", "potřebuje", "potřebuješ", "potřebuji", "potřebujou", "potřebuju", "potřebují", "pouze", "použil", "použít", "povedlo", "povinnost", "povinnosti", "povinností", "povolení", "povzdechne", "pozdrav", "pozdravit", "pozdě", "později", "pozemek", "pozemku", "pozice", "pozici", "pozitivní", "poznal", "poznala", "poznat", "poznávám", "pozor", "pozornost", "pozornosti", "pozorně", "pozval", "pozvání", "počasí", "počet", "počkal", "počkat", "počkej", "počkejte", "počkám", "počkáme", "počtem", "počátku", "počítat", "počítač", "počítače", "počítači", "počítá", "počítám", "pořád", "pořádek", "pořádku", "pořádnou", "pořádná", "pořádné", "pořádný", "pořádně", "pořádá", "poškození", "pošlete", "pošli", "pošlu", "požadavky", "požádal", "požádala", "požádat", "požár", "prachy", "pracky", "pracoval", "pracovala", "pracovat", "pracuje", "pracuju", "prakticky", "pravda", "pravdivé", "pravdu", "pravidla", "pravidlo", "pravý", "praštil", "premiér", "premiéra", "premiére", "premiéru", "prevít", "prezentace", "prezentaci", "prezident", "prezidenta", "prezidente", "prima", "primitivní", "primární", "princ", "prince", "princem", "princezna", "princezno", "princeznou", "princeznu", "princezny", "princi", "princip", "priorita", "prioritou", "priority", "prober", "probere", "probereme", "problém", "problémem", "problému", "problémy", "problémů", "proboha", "probrat", "procesu", "procházel", "prochází", "prodal", "prodat", "prodej", "prodávat", "profesor", "profesora", "profesore", "profil", "prohlašuji", "prohledali", "prohledat", "prohlásil", "prohlášení", "prohlídce", "prohlídka", "prohlídku", "prohraje", "prohraješ", "prohrál", "prohrála", "prohráli", "prohrát", "projít", "prokaž", "prokletí", "prokletý", "prokrista", "prokázat", "promiň", "promiňte", "promluvit", "promluvíme", "proniknout", "propuštění", "prosadit", "proslov", "prospěch", "prostor", "prostoru", "prostě", "prostředky", "prostředí", "prosím", "proti", "proto", "protože", "provedl", "provedla", "provést", "proč", "pročpak", "prožít", "prsa", "prstem", "prsten", "prsty", "prvek", "prvky", "první", "prvních", "prvního", "prvním", "prvnímu", "prvně", "prvotřídní", "prváku", "prvé", "pryč", "práce", "práci", "prádlo", "právo", "právě", "prášek", "prášky", "príma", "průlom", "průvodčí", "průvodčího", "psal", "psala", "psali", "psychiatr", "psychiatra", "psychicky", "psát", "ptal", "ptala", "ptát", "pustil", "pustili", "pustit", "pusu", "pusy", "pusť", "pusťte", "pytel", "pytle", "pytli", "pytlík", "pyšná", "pyšní", "pyšný", "pálí", "pána", "páni", "pánové", "párek", "párkrát", "párty", "páru", "pásky", "pásma", "pátek", "pátrání", "píseň", "písma", "písnička", "písničku", "píše", "pěkná", "pěkné", "pěkný", "pěkně", "pětadvacet", "pěšky", "přece", "před", "přede", "předmětem", "předpis", "předpisy", "předseda", "představit", "předsudky", "předsudků", "předtím", "přeju", "překlad", "překročil", "překvapen", "překvapená", "překvapení", "překvapený", "překvapeně", "překvapil", "překvapilo", "překvapit", "překvapivě", "překvapuje", "překvapí", "přeložil", "přemýšlel", "přemýšlela", "přemýšlet", "přemýšlím", "přepadení", "přepínám", "přes", "přesně", "přespat", "přestal", "přestat", "přestaň", "přestaňte", "přesto", "přestupek", "přesvědčen", "přesvědčit", "převzal", "přečte", "přečtení", "přečteš", "přežít", "přichází", "přijde", "přijdou", "přijdu", "přijel", "přijela", "přijít", "přines", "přinesl", "přinesla", "přinesu", "připraven", "připravena", "připraveni", "připraveno", "připravená", "připravené", "připravení", "připravený", "připravit", "připravte", "přivezla", "přiznat", "přiznej", "přiznejme", "přiznejte", "přišel", "přišla", "přišli", "přišlo", "přání", "přátel", "přátele", "přátelé", "příběh", "příběhy", "příkaz", "příklad", "příliš", "přímo", "případ", "případu", "případě", "přísahám", "přístup", "přístřešek", "přítel", "přítele", "příteli", "přítelkyni", "přítelkyně", "příčina", "příčinou", "příští", "příště", "půjdu", "půlnoc", "půlnoci", "půlnocí", "původní", "původně", "rada", "radost", "radostí", "radu", "rady", "radě", "raději", "radši", "raketoplán", "rakovinu", "rande", "račte", "reagoval", "reagovat", "reklama", "reklamní", "reklamu", "reklamy", "reklamě", "rekord", "respekt", "respektem", "respektu", "respektuji", "respektuju", "restaurace", "restauraci", "retrívr", "reverend", "reverende", "riskantní", "riskovat", "riziko", "rock", "rocky", "rodina", "rodinou", "rodinu", "rodiny", "rodině", "rodiče", "rodiči", "rodičů", "rodičům", "rohem", "rohu", "rokem", "roku", "roky", "roků", "romantické", "romantik", "romantika", "ropy", "rose", "roste", "rovnou", "rozbor", "rozdal", "rozdat", "rozdíl", "rozhodl", "rozhodla", "rozhodnutí", "rozhodně", "rozhodčí", "rozhodčích", "rozhodčího", "rozhodčím", "rozhodčímu", "rozhovor", "rozkaz", "rozkazy", "rozloučit", "rozmezí", "rozsudek", "rozsudku", "roztrhal", "roztrhat", "roztrhám", "rozum", "rozumí", "rozumím", "rozumíme", "rozumíte", "rozumíš", "rozumět", "rozvod", "rozvodu", "rozvoj", "ruby", "rubín", "ruce", "ruka", "rukama", "rukavice", "rukavici", "rukojmí", "rukopis", "rukou", "ruku", "ruky", "rukách", "rukávu", "ryba", "rybami", "rybaření", "rybařit", "rybička", "rybičky", "rybka", "rybu", "ryby", "rybách", "rybář", "rybáři", "rybářské", "rybí", "rychle", "rychleji", "rychlejší", "rychlost", "rychlé", "rychlý", "ráda", "rádi", "ráno", "rány", "různých", "různými", "sadu", "sakra", "salát", "salónu", "sama", "sami", "samotnou", "samotná", "samotné", "samotného", "samotný", "samotě", "samozřejmě", "samé", "samý", "sanitku", "sbohem", "schopen", "schopnost", "schopnosti", "schovaný", "schovávat", "sebe", "sebou", "sedadle", "sedm", "sedmi", "sedni", "sednout", "sedněte", "sedí", "sedím", "sedíš", "seděl", "seděla", "sedět", "sehnal", "sehnat", "sekretářka", "selhání", "sena", "sendvič", "sendviče", "senzace", "senzační", "senzory", "senzorů", "senát", "senátor", "senátora", "senátore", "senátorka", "senátu", "seržant", "seržanta", "seržante", "sestra", "sestro", "sestru", "sestry", "sestře", "sestřenice", "setkat", "setkání", "sever", "severní", "severu", "seznam", "seznamu", "seženu", "sice", "signál", "silnice", "silnici", "silná", "silné", "silný", "silným", "silně", "silnější", "silou", "situace", "situaci", "sjednocení", "skandál", "skla", "sklad", "skladišti", "skladiště", "skladu", "sklapni", "sklenice", "sklenici", "skleničku", "skleničky", "sklenku", "sklep", "sklepa", "sklepě", "sklo", "sklony", "skončil", "skončila", "skončili", "skončilo", "skončit", "skončí", "skončím", "skoro", "skot", "skotskou", "skotská", "skotské", "skotský", "skočil", "skočit", "skočte", "skrz", "skupin", "skupina", "skupinou", "skupinu", "skupiny", "skupině", "skutečným", "skutečně", "skvěle", "skvělou", "skvělá", "skvělé", "skvělého", "skvělí", "skvělý", "skvělých", "skvělým", "skákat", "skříni", "skříně", "skříňce", "skříňku", "skříňky", "slabost", "slabá", "slabé", "slabý", "sladkosti", "sladká", "sladké", "sladký", "slavný", "sledoval", "sledovat", "sledování", "sleduj", "slevu", "slečna", "slečno", "slibuju", "slitování", "sloužit", "slova", "slovo", "slovy", "složité", "složky", "slunce", "slunci", "sluneční", "sluníčko", "slušné", "slušný", "slušně", "sluší", "služba", "službu", "služby", "službě", "služeb", "slyšel", "slyšela", "slyšet", "slíbil", "slíbila", "smajlík", "smazal", "smazat", "smaž", "smažená", "smažené", "smažený", "smažit", "smlouvu", "smoking", "smrad", "smrada", "smrade", "smradem", "smradi", "smradlavou", "smradlavá", "smradlavé", "smradlavý", "smradlavým", "smradu", "smraďoch", "smraďochu", "smršť", "smutné", "smutný", "smysl", "smyslu", "smýt", "směrem", "směšné", "snad", "snadno", "snadné", "snadný", "snazší", "snaž", "snažil", "snažila", "snažili", "snažit", "snaží", "snažím", "snažíme", "snažíte", "snažíš", "snech", "snem", "snese", "snesl", "snesu", "snídani", "sobecká", "sobecké", "sobecký", "sobě", "sole", "soli", "solidarita", "solidarity", "solidní", "solný", "solární", "solí", "sotva", "soucit", "soucitu", "soud", "soudce", "soudní", "soudu", "souhlas", "souhlasil", "souhlasila", "souhlasili", "souhlasit", "souhlasu", "souhlasí", "souhlasím", "souhlasíte", "souhlasíš", "soukromou", "soukromá", "soukromé", "soukromí", "soukromý", "soumraku", "soused", "sousedství", "soustředit", "soustřeď", "soutěž", "současné", "součást", "součástky", "součástí", "spadl", "spadla", "spadlo", "spadne", "spadnout", "spal", "spala", "spali", "spaní", "spatřil", "specialita", "specialitu", "speciality", "specifické", "specifický", "speciál", "speciální", "speciálním", "speciálně", "sperma", "spiknutí", "spinkej", "spis", "spisovatel", "spisu", "spisy", "spisů", "spletl", "spletla", "splnil", "splnit", "spodní", "spojené", "spojení", "spojených", "spojit", "spokojený", "spolek", "společnost", "společné", "společného", "společně", "spolu", "sport", "sportovní", "spousta", "spoustu", "spousty", "spravit", "spraví", "sprchu", "sprchy", "sprej", "správce", "správnou", "správná", "správné", "správného", "správném", "správní", "správný", "správným", "správně", "sprše", "spáchal", "spánku", "spát", "spíš", "spíše", "srdce", "stal", "stala", "stalo", "stane", "stanice", "stanici", "starej", "starost", "starosta", "starosti", "stará", "staré", "starý", "starých", "starší", "statečný", "statistiky", "stačilo", "stačí", "stejnou", "stejná", "stejné", "stejný", "stejným", "stejně", "stodole", "stodolu", "stodoly", "stojí", "stole", "století", "stolu", "stop", "stopa", "stopu", "stopy", "stopách", "stopě", "stovky", "strach", "strana", "stranou", "stranu", "strany", "straně", "strategie", "strategii", "strašné", "strašně", "stres", "stresu", "strhnout", "strkat", "stroj", "strom", "struktura", "strukturu", "stručně", "strávil", "strávit", "strýčka", "strčte", "student", "studenti", "studené", "studia", "studovat", "stupňů", "stál", "stále", "stát", "stává", "stýskalo", "střechu", "střední", "středu", "střelec", "střelil", "střeše", "střílet", "sudu", "sudy", "sukni", "sundat", "sundej", "sundejte", "super", "superman", "sushi", "sušenky", "svaly", "svatba", "svatbou", "svatbu", "svatby", "svatbě", "svatební", "svatosti", "svatyně", "svatá", "svaté", "svatého", "svatý", "svazek", "svazu", "svačinu", "svede", "svedl", "svedla", "svedu", "svetr", "svetru", "svetry", "svetřík", "sveze", "svezeme", "svezení", "svezeš", "svezl", "svezla", "svezu", "svoboda", "svobodná", "svobodné", "svobodní", "svobodný", "svobodou", "svobodu", "svobody", "svobodě", "svoje", "svoji", "svojí", "svolení", "svou", "svého", "svém", "svému", "svých", "svým", "svými", "svědomí", "svět", "světa", "světem", "světla", "světlo", "světě", "svůj", "symbol", "syna", "syndrom", "syndromem", "syndromu", "synem", "synku", "synovce", "synovcem", "synovci", "synovec", "synovi", "synové", "synu", "syny", "synů", "synům", "syrovou", "syrová", "syrové", "syrového", "syrový", "syrových", "syrovým", "syrskou", "syrská", "syrské", "syrského", "syrský", "syrských", "systém", "systému", "sále", "sárí", "sázce", "sázku", "sázky", "sílu", "tady", "tahle", "tajemství", "takhle", "takovou", "takovouhle", "taková", "takové", "takového", "takovém", "takoví", "takový", "takových", "takovým", "taktika", "taktiku", "takto", "taky", "také", "takže", "talent", "talisman", "tamburínu", "tamten", "tango", "tati", "tašku", "tebe", "tebou", "technicky", "technika", "telefon", "telefonní", "telefonu", "telefony", "telefonát", "televize", "televizi", "televizní", "temnota", "temnoty", "temná", "temné", "temný", "tenhle", "tenis", "tenkrát", "tento", "tentokrát", "teoreticky", "teorie", "teple", "teplej", "teplo", "teplota", "teplotu", "teploty", "teplou", "teplouš", "teplouši", "teprve", "testy", "tetování", "tečka", "ticho", "tisíc", "tisíce", "titul", "titulek", "titulky", "tlak", "tlakem", "tlaku", "tlačte", "tlačítko", "tlukot", "tlustý", "tobě", "tohle", "toho", "tohoto", "tolik", "tomhle", "tomu", "tomuhle", "tonikem", "tony", "topení", "toto", "touhle", "toužíte", "tradice", "trefil", "trest", "trestu", "trhat", "trhlina", "trhlinu", "trhliny", "trhni", "trhu", "trhy", "trhá", "trhák", "trik", "trička", "tričko", "trocha", "trochu", "trojzubec", "trosky", "trošku", "trpí", "trubek", "trubice", "trubici", "trubka", "trubku", "trubky", "trup", "trupu", "trvají", "trval", "trvala", "trvale", "trvalo", "trvalé", "trvat", "trvá", "trvám", "trváte", "trváš", "trápení", "trápí", "tudy", "tuhle", "turné", "tuto", "tušení", "tvar", "tvaru", "tvary", "tvoje", "tvoji", "tvojí", "tvou", "tvrdí", "tvrdě", "tvých", "tvým", "tyhle", "typy", "tyto", "tábora", "táta", "tátu", "této", "tímhle", "týden", "týdny", "těch", "tělo", "těmi", "těžké", "těžký", "třeba", "třemi", "třetí", "třicet", "ublížit", "ublížíte", "udržet", "udržíte", "udělal", "udělala", "udělat", "udělá", "udělám", "uděláme", "uhlí", "uhni", "ujistit", "ukazuje", "ukazují", "ukaž", "uklidit", "uklidni", "uklidnit", "uklidněte", "ukradl", "ukradla", "ukradli", "ukázal", "ukázala", "ukázali", "ukázalo", "ukázat", "ukážu", "ulevilo", "ulice", "ulici", "umím", "umíš", "umýt", "umřela", "unavená", "unavený", "unesen", "unesena", "unesl", "unesli", "uniklo", "uniknout", "uniká", "univerzita", "univerzitu", "univerzity", "univerzitě", "unést", "uprostřed", "upřímně", "urážky", "určit", "určité", "určitě", "usadil", "usadit", "usmažit", "usmaží", "usmrcení", "usmrkanče", "usne", "usneš", "uspořádat", "ustupte", "utekl", "utekla", "utekli", "uteklo", "utečte", "utopil", "utopit", "utrpení", "utíkat", "utíkej", "uvidím", "uvidíme", "uvidíš", "uvnitř", "uvolni", "uvolnil", "uvolnit", "uvízla", "uvědomil", "uvědomila", "uvědomuješ", "uvěřit", "učení", "učinil", "učinit", "učit", "ušpinit", "užít", "vajíčka", "vany", "vaně", "varlata", "varoval", "varovala", "varovali", "varovat", "varování", "varuji", "varuju", "vaše", "vašeho", "vaši", "vašich", "vaší", "vede", "vedení", "vedle", "vedlejší", "velení", "velice", "velikost", "velikosti", "velitel", "velitele", "veliteli", "velkou", "velká", "velké", "velkého", "velkém", "velký", "velkých", "velkým", "velmi", "velryba", "velryby", "venku", "versus", "verze", "verzi", "veselá", "veselé", "veselý", "vesmír", "vesmírem", "vesmírná", "vesmírné", "vesmírný", "vesmíru", "vesnice", "vesnici", "vestu", "vesty", "vezmi", "vezmu", "večer", "večera", "večeři", "večírek", "veřejnosti", "veškeré", "vidí", "vidím", "vidíte", "vidíš", "viděl", "viděla", "viděli", "vidět", "vina", "vinen", "vinným", "vinu", "viny", "vitríny", "vitríně", "vkus", "vlajku", "vlak", "vlakem", "vlaku", "vlaky", "vlasech", "vlasti", "vlastnosti", "vlastní", "vlastních", "vlastního", "vlastním", "vlastně", "vlasy", "vlasů", "vlevo", "vliv", "vlkodlak", "vloni", "vloupal", "vláda", "vlády", "voda", "vodní", "vodou", "vodu", "vody", "vodě", "vojenské", "vojenský", "vojáci", "voják", "vojáka", "vojáku", "vojáky", "vojáků", "volal", "volala", "volat", "volba", "vole", "volno", "volný", "volá", "volám", "volání", "vozu", "vracel", "vracet", "vrací", "vracím", "vracíme", "vracíš", "vrazi", "vrazil", "vrať", "vraťme", "vraťte", "vražednou", "vrtat", "vrtulník", "vrtulníku", "vrtulníky", "vrtá", "vrátil", "vrátila", "vrátili", "vrátit", "vrátí", "vrátím", "vrátíme", "vrátíš", "vršek", "vsadil", "vsadila", "vsadit", "vsadím", "vstup", "vstávej", "vtip", "vtipy", "vtrhli", "vtrhnout", "vtípek", "vybavení", "vybral", "vybrala", "vybranou", "vybrat", "vychází", "vydobýt", "vydrž", "vydržíte", "vyděsil", "vyhnout", "vyhraje", "vyhrožoval", "vyhrál", "vyhrát", "vyjádření", "vyjádřil", "vyjádřit", "vyklop", "vylezla", "vymklo", "vymyslet", "vymýt", "vymýtit", "vymýtání", "vynikající", "vypadají", "vypadal", "vypadalo", "vypadat", "vypadni", "vypadnout", "vypadá", "vypadám", "vypadáte", "vypadáš", "vyplnil", "vyplnit", "vypořádat", "vyrazit", "vyrostl", "vysmahni", "vysoce", "vysoko", "vysokou", "vysoká", "vysoké", "vysoký", "vyspal", "vyspala", "vyspat", "vyspi", "vystopoval", "vystopovat", "vystoupení", "vysvětlení", "vysvětli", "vysvětlil", "vysvětlit", "vysvětluje", "vysvětlím", "vysílání", "vytáhnout", "využít", "vyřešit", "vyžaduje", "vzadu", "vzal", "vzala", "vzali", "vzbuď", "vzdal", "vzdala", "vzdali", "vzdechy", "vzdej", "vzdejte", "vzduch", "vzduchu", "vzdát", "vzdělání", "vzhledem", "vzhůru", "vznešená", "vznešené", "vznešený", "vzorek", "vzorky", "vzpomínám", "vzpomínáš", "vzrušení", "vzrušující", "vztahu", "vztek", "vzít", "vámi", "vážně", "více", "víkend", "víkendu", "víme", "víte", "vítejte", "výborně", "výbuch", "výběr", "východ", "výkupné", "výlet", "výslech", "výslechu", "výsledek", "výsledkem", "výsledku", "výsledky", "výsledků", "výslovně", "výsost", "výsosti", "výstava", "výstavu", "výstup", "výstřední", "výstřel", "výstřely", "vývar", "vývoj", "význam", "výšek", "včas", "včera", "včerejšek", "včerejší", "věci", "věcí", "vědomí", "věděl", "věděla", "vědět", "větru", "většina", "většinou", "většinu", "větší", "vězení", "věřit", "věřím", "však", "všech", "všechen", "všechna", "všechno", "všechnu", "všechny", "všecko", "všeho", "všem", "všichni", "všiml", "všude", "vůbec", "vždycky", "whiskey", "whisky", "zabalit", "zabere", "zabit", "zabita", "zabiti", "zabití", "zabralo", "zabrat", "zabránil", "zabránit", "zabíjejí", "zabíjel", "zabíjení", "zabíjet", "zabíjí", "zabývat", "zachránil", "zachránit", "zahlédl", "zahodil", "zahodit", "zahoď", "zahrada", "zahradu", "zahrady", "zahradě", "zahrajeme", "zahraniční", "zahraničí", "zahrnuje", "zahrál", "zahrát", "zahrávat", "zahájit", "zajímalo", "zajímat", "zajímá", "zakazuje", "zakazuji", "zakladatel", "zaklepat", "zakončení", "zakouřit", "zakryl", "zakrýt", "zakázal", "zakázala", "zakázané", "zakázaný", "zakázat", "zakázku", "zakázán", "zakázáno", "založil", "zamilovaná", "zamilovaní", "zamilovaný", "zamkni", "zamčené", "zaplatil", "zaplatit", "zaplatí", "zaplatím", "zaplatíš", "zapletený", "zapletl", "zapomněl", "zaprvé", "zapsal", "zapsala", "zase", "zasloužil", "zaslouží", "zasloužím", "zasloužíte", "zasloužíš", "zastav", "zastavil", "zastavila", "zastavili", "zastavit", "zastavte", "zastaví", "zastavím", "zastřelil", "zastřelit", "zasáhnout", "zatkli", "zatracenou", "zatracená", "zatracený", "zatraceně", "zatím", "zatímco", "zatčen", "zatčení", "zavolal", "zavolat", "zavolej", "zavolejte", "zavolám", "zazvonil", "zazvoní", "začal", "začala", "začali", "začalo", "začaly", "začátek", "začíná", "začínám", "začít", "zařízení", "zaživa", "zažít", "zbabělec", "zbavil", "zbavit", "zbláznil", "zbláznila", "zbohatnout", "zbouchnul", "zbourat", "zbožný", "zboží", "zbožím", "zbožňoval", "zbožňovala", "zbožňovat", "zbožňuje", "zbožňuješ", "zbožňuji", "zbožňuju", "zbožňují", "zbrani", "zbraní", "zbraně", "zbraň", "zbylo", "zbytek", "zbytečně", "zbýt", "zbývá", "zcela", "zdají", "zdaleka", "zdar", "zdarma", "zdech", "zdejší", "zdejších", "zdejším", "zdravotní", "zdravé", "zdraví", "zdravím", "zdravíčko", "zdravý", "zdroj", "zdroje", "zdálo", "zeleninu", "zelenou", "zelená", "zelené", "zelený", "zemi", "zemí", "země", "zemře", "zemřel", "zemřela", "zemřeli", "zemřelo", "zemřeme", "zemřeš", "zemřou", "zemřu", "zemřít", "zeptal", "zeptat", "zhasne", "zhluboka", "zhodnocení", "zhruba", "zima", "zimnice", "zimnici", "zimní", "zimních", "zimního", "zimním", "zimou", "zimu", "zimy", "zimě", "zjistil", "zjistila", "zjistili", "zjistit", "zklamal", "zkoušek", "zkouška", "zkoušku", "zkoušky", "zkus", "zkusil", "zkusila", "zkusit", "zkuste", "zkusím", "zkusíme", "zkušenosti", "zlata", "zlatem", "zlato", "zlatou", "zlatá", "zlaté", "zlatého", "zlatíčko", "zlatý", "zlatých", "zloduch", "zloděj", "zloděje", "zloději", "zlodějka", "zlodějů", "zlom", "zlomenou", "zlomená", "zlomené", "zlomený", "zlomil", "zlomila", "zlomilo", "zlomit", "zlomí", "zlomím", "zločin", "zločince", "zločinci", "zločinec", "zločinu", "zločiny", "zmatek", "zmatená", "zmatený", "zmizel", "zmizela", "zmizeli", "zmizelo", "zmizely", "zmizí", "zmlkni", "zmrazit", "zmáčkni", "změnit", "změny", "znal", "znala", "znamenalo", "znamenat", "znamená", "znamení", "značka", "zneužil", "zneužití", "zneužít", "zneužíval", "zneužívat", "zneužívání", "znečištění", "zneškodnit", "zničehonic", "zničen", "zničení", "zničený", "zničil", "zničit", "zničte", "znova", "znovu", "znám", "znáte", "znáš", "zodpovědný", "zombie", "zopakovat", "zopakuj", "zoufale", "zpomal", "zpomalit", "zpráva", "zprávy", "zpátky", "zpívat", "způsob", "způsobem", "způsobené", "způsobil", "způsobit", "zradil", "zrak", "zranil", "zranit", "zraněn", "zraněná", "zranění", "zraněný", "zrcadla", "zrcadlo", "zrovna", "zrušit", "zrádce", "zticha", "ztracený", "ztratil", "ztratila", "ztratili", "ztratit", "zubatá", "zubař", "zubaře", "zubařem", "zubaři", "zubařské", "zubech", "zubem", "zubní", "zubních", "zubního", "zubu", "zuby", "zubů", "zubům", "zvládneme", "zvládneš", "zvládnout", "zvládnu", "zvláštní", "zvláštního", "zvláště", "zvlášť", "zvolen", "zvolil", "zvolila", "zvolili", "zvolit", "zvon", "zvonek", "zvonit", "zvony", "zvoní", "zvonění", "zvracet", "zvrtlo", "zvuk", "zábava", "záchod", "záchranu", "záda", "zády", "zájem", "zákaz", "zákazníci", "zákazník", "zákazníky", "základ", "základna", "základnu", "základny", "základní", "základně", "základy", "základě", "zákon", "zákona", "zákonem", "zákony", "zákrok", "zákulisí", "záležitost", "záleží", "zápas", "zároveň", "záruku", "zásadní", "zásady", "zásadě", "zástupce", "závod", "záznam", "záznamy", "záznamů", "zázrak", "zázraky", "získal", "získala", "získali", "získat", "zítra", "zčásti", "zůstal", "zůstala", "zůstat", "zůstaň", "údolí", "úkol", "úleva", "úmyslu", "úplnou", "úplná", "úplné", "úplný", "úplně", "úroveň", "úrovni", "úsilí", "úsměv", "úsudek", "úsudku", "úterý", "útvar", "území", "účinky", "úžasnou", "úžasná", "úžasné", "úžasný", "úžasně", "čase", "časem", "časopis", "časopisu", "časování", "často", "častěji", "času", "časy", "časů", "čeho", "čekal", "čekat", "čeká", "čelist", "čelisti", "čemu", "černoch", "černocha", "černochy", "černochů", "černou", "černá", "černé", "černého", "černý", "černým", "čerstvé", "čerstvý", "čertu", "červenou", "červená", "červené", "červený", "červeným", "česnek", "česneku", "četl", "četla", "činu", "činy", "čistý", "člověk", "člověka", "člověkem", "člověku", "člověče", "čtení", "čtete", "čteš", "čtvrt", "čtvrtek", "čtvrti", "čtvrtou", "čtvrtá", "čtvrté", "čtvrtého", "čtvrtém", "čtvrtý", "čtvrtě", "čtyři", "část", "částech", "částečky", "částečný", "částečně", "části", "částic", "částice", "částka", "částku", "částky", "částí", "čísla", "číslo", "číst", "řekl", "řekla", "řekli", "řeklo", "řekne", "řeknete", "řekneš", "řekni", "řeknu", "řekněme", "řekněte", "řečeno", "řešení", "řešit", "řádně", "řádu", "říct", "říkají", "říkal", "říkala", "říkali", "říkat", "říkej", "říká", "říkám", "říkáme", "říkáte", "říkáš", "šachy", "šampaňské", "šampion", "šampión", "šance", "šanci", "šancí", "šatech", "šatny", "šatníku", "šatně", "šaty", "šatů", "šašek", "šekem", "šeky", "šerif", "šerifa", "šerife", "šest", "škoda", "škola", "škole", "školní", "školu", "školy", "španělsky", "špatné", "špatný", "špatným", "špatně", "šperky", "špinavou", "špinavá", "špinavé", "špinavého", "špinavý", "špinavých", "špion", "špiona", "špioni", "špiony", "špionáž", "špionážní", "špitálu", "špión", "špióna", "štve", "štěstí", "šálek", "šéfa", "šéfe", "šéfem", "šťastná", "šťastný", "šťastným", "žabek", "žabka", "žabko", "žabku", "žabky", "žabkách", "žabožrout", "žabožrouti", "žabáci", "žabák", "žabáka", "žabáku", "žabí", "žabích", "žabího", "žabím", "žalobce", "žalobu", "žalovat", "žaludek", "žaludku", "žena", "ženami", "ženatý", "ženit", "ženou", "ženskou", "ženská", "ženské", "ženský", "ženu", "ženy", "ženám", "ženě", "žetony", "židle", "žije", "žiju", "život", "života", "životem", "životní", "životopis", "životu", "životy", "životě", "životů", "živá", "živé", "živého", "živí", "živý", "živě", "žlutou", "žlutá", "žluté", "žlutého", "žlutém", "žlutí", "žlutý", "žlutých", "žlutým", "žlutými", "žlutě", "žluč", "žlučník", "žlučníku", "žlučové", "žlučí", "žraloka", "žádal", "žádat", "žádnou", "žádná", "žádné", "žádného", "žádném", "žádní", "žádný", "žádným", "žádost", "žádá", "žádám"];
+  }
+});
+
+// srv/bomba.js
+var require_bomba = __commonJS({
+  "srv/bomba.js"(exports2, module2) {
+    "use strict";
+    var R = require_rules();
+    var { G: G2, ORDER: ORDER2, shuffle } = R;
+    var D = require_slovnik();
+    var SL = require_slabiky().map((x) => x.split(" "));
+    var BOTS = require_botslova();
+    var FMIN = 8e3;
+    var FMAX = 3e4;
+    var CARD = 1700;
+    var BOOM = 3600;
+    var norm = (w) => String(w === void 0 || w === null ? "" : w).trim().normalize("NFC").toLowerCase();
+    function check(raw, co, used) {
+      const w = norm(raw);
+      if (!w) return { err: "Napiš slovo." };
+      if (!/^[a-záčďéěíňóřšťúůýž]+$/.test(w)) return { err: "Jen jedno slovo a jen písmena." };
+      if (w.indexOf(co.toLowerCase()) < 0) return { err: "Chybí tam „" + co + "“." };
+      if (w.length < 3) return { err: "Moc krátké, aspoň 3 písmena." };
+      if (w === co.toLowerCase()) return { err: "To je jen ta slabika." };
+      if (w.length > 24) return { err: "To slovo je moc dlouhé." };
+      if (used.indexOf(w) >= 0) return { err: "To už tu zaznělo." };
+      if (/(.)\1\1/.test(w) || /(.{2,3})\1\1/.test(w)) return { err: "Tohle není slovo." };
+      return { w, k: D.known(w) };
+    }
+    function round(s, now) {
+      s.rn++;
+      s.ph = "card";
+      s.at = now + CARD;
+      if (!s.deck.length) s.deck = shuffle((s.l === 1 ? SL[0] : s.l === 3 ? SL[1] : SL[0].concat(SL[1])).slice(), s.rnd);
+      s.co = s.deck.pop();
+      s.used = [];
+      s.words = [];
+      s.dq = null;
+      s.ch = s.ch.map(() => 0);
+      s.bt = 0;
+      s.ev = [{ k: "round", p: s.t }];
+    }
+    var others = (s, p) => {
+      let n = 0;
+      for (let i = 0; i < s.n; i++) if (i !== p && !s.lv[i]) n++;
+      return n;
+    };
+    var need = (s) => s.hot ? 1 : Math.floor(others(s, s.dq.p) / 2) + 1;
+    G2.bomba = {
+      name: "Bomba",
+      min: 2,
+      max: 4,
+      tt: 0,
+      rt: true,
+      tick: 100,
+      hot: true,
+      opts: [{ k: "l", name: "Slabiky", v: [[1, "Lehké"], [2, "Mix"], [3, "Těžké"]], d: 2 }, { k: "k", name: "Počet kol", v: [[5, "5"], [10, "10"], [15, "15"]], d: 10 }],
+      init(n, rnd, now, o) {
+        o = o || {};
+        const q = o.opt || {}, z = [];
+        for (let i = 0; i < n; i++) z.push(0);
+        const s = { n, t: Math.floor(rnd() * n), rn: 0, R: [5, 10, 15].indexOf(q.k) >= 0 ? q.k : 10, l: [1, 2, 3].indexOf(q.l) >= 0 ? q.l : 2, cards: z.map(() => []), ch: z, deck: [], lv: o.lv || z, hot: !!o.hot, rnd, end: null };
+        round(s, now || Date.now());
+        return s;
+      },
+      moves() {
+        return [];
+      },
+      mv(s, p, m, rnd, now) {
+        if (s.ph !== "run" || s.end) return false;
+        if (m.c) {
+          const q = s.dq;
+          if (!q || q.p === p || q.v.indexOf(p) >= 0) return false;
+          if (s.ch[p] >= 2 && !s.hot) return { err: "V tomhle kole už zpochybnit nemůžeš." };
+          q.v.push(p);
+          s.ev = [{ k: "vote", p }];
+          if (q.v.length >= need(s)) {
+            q.v.forEach((i) => {
+              s.ch[i]++;
+            });
+            s.used = s.used.filter((w) => w !== q.w);
+            s.words.forEach((x) => {
+              if (x.w === q.w) x.bad = 1;
+            });
+            s.t = q.p;
+            s.bt = 0;
+            s.ev = [{ k: "back", p: q.p, w: q.w }];
+            s.dq = null;
+          }
+          return true;
+        }
+        if (s.t !== p) return typeof m.w === "string" ? { err: "Bombu teď nemáš." } : false;
+        if (typeof m.w !== "string" || m.w.length > 60) return false;
+        const r = check(m.w, s.co, s.used);
+        if (r.err) return { err: r.err };
+        if (r.k === false && !others(s, p)) return { err: "Tohle slovo neznám." };
+        s.used.push(r.w);
+        s.words.push({ p, w: r.w, q: r.k === false ? 1 : 0 });
+        s.dq = r.k === false ? { p, w: r.w, v: [] } : null;
+        s.t = (p + 1) % s.n;
+        s.bt = 0;
+        s.ev = [{ k: "pass", p, to: s.t, w: r.w }];
+        return true;
+      },
+      view(s, p, now) {
+        now = now || Date.now();
+        return { n: s.n, t: s.t, rn: s.rn, R: s.R, l: s.l, ph: s.ph, co: s.co, cards: s.cards, words: s.words.slice(-4), dq: s.dq ? { p: s.dq.p, w: s.dq.w, v: s.dq.v, need: need(s) } : null, wait: s.ph === "card" ? Math.max(0, s.at - now) : 0, ev: s.ev, end: s.end };
+      },
+      step(s, bots, r, now) {
+        if (s.end) return false;
+        if (s.ph === "card") {
+          if (now < s.at) return false;
+          s.ph = "run";
+          s.at = now + FMIN + r() * (FMAX - FMIN);
+          s.bt = 0;
+          s.ev = [{ k: "go" }];
+          return true;
+        }
+        if (s.ph === "boom") {
+          if (now < s.at) return false;
+          if (s.rn >= s.R) {
+            const c = s.cards.map((x) => x.length), mn = Math.min.apply(null, c), w = [];
+            c.forEach((x, i) => {
+              if (x === mn) w.push(i);
+            });
+            s.ev = [];
+            s.end = { w: w.length === s.n ? [] : w, why: mn === 0 ? "Bez jediné karty" : "Nejméně karet: " + mn };
+            return true;
+          }
+          round(s, now);
+          return true;
+        }
+        if (now >= s.at) {
+          s.cards[s.t].push(s.co);
+          s.ph = "boom";
+          s.at = now + BOOM;
+          s.dq = null;
+          s.ev = [{ k: "boom", p: s.t }];
+          return true;
+        }
+        const l = bots[s.t];
+        if (!l) return false;
+        if (!s.bt) {
+          s.bt = now + [0, 3200, 2e3, 1300][l] + r() * [0, 6500, 4e3, 2300][l];
+          return false;
+        }
+        if (now < s.bt) return false;
+        s.bt = 0;
+        if (r() < [0, 0.22, 0.1, 0.03][l]) return false;
+        const co = s.co.toLowerCase(), L = BOTS.filter((w) => w.indexOf(co) >= 0 && s.used.indexOf(w) < 0 && w !== co);
+        if (!L.length) return false;
+        return this.mv(s, s.t, { w: L[Math.floor(r() * L.length)] }, r, now) === true;
+      }
+    };
+    if (ORDER2.indexOf("bomba") < 0) ORDER2.splice(2, 0, "bomba");
+    module2.exports = { check, norm };
   }
 });
 
@@ -2055,6 +2257,7 @@ var require_room = __commonJS({
   "srv/room.js"(exports2, module2) {
     "use strict";
     var { G: G2 } = require_rules();
+    require_bomba();
     var safe = (f) => () => {
       try {
         f();
@@ -2077,6 +2280,7 @@ var require_room = __commonJS({
         this.am = null;
         this.autoAt = 0;
         this.dl = 0;
+        this.opt = this.opt || {};
       }
       get g() {
         return G2[this.game];
@@ -2099,10 +2303,20 @@ var require_room = __commonJS({
           auto: this.autoAt ? Math.max(0, this.autoAt - Date.now()) : 0,
           q: this.auto,
           st: this.st,
+          o: this.opts(),
           me: this.mem.indexOf(m),
           host: this.mem.indexOf(this.host()),
           mem: this.mem.map((x) => ({ n: x.name, a: x.av, b: x.bot || 0, on: x.on !== false, w: x.wins || 0, r: !!x.again }))
         };
+      }
+      /* nastavení hry (zatím má jen Bomba): jen hodnoty, které hra nabízí */
+      opts() {
+        const o = {};
+        for (const d of this.g.opts || []) {
+          const v = (this.opt[this.game] || {})[d.k];
+          o[d.k] = d.v.some((x) => x[0] === v) ? v : d.d;
+        }
+        return o;
       }
       tell() {
         for (const m of this.humans()) this.send(m, this.info(m));
@@ -2204,7 +2418,7 @@ var require_room = __commonJS({
           m.idle = 0;
         }
         this.lv = this.order.map((m) => m.bot || 0);
-        this.s = g.init(this.order.length, this.rnd, Date.now());
+        this.s = g.init(this.order.length, this.rnd, Date.now(), { opt: this.opts(), lv: this.lv, hot: !!this.hot });
         this.st = "play";
         this.mv = 0;
         this.over = false;
@@ -2276,6 +2490,7 @@ var require_room = __commonJS({
         const p = this.order.indexOf(m);
         if (p < 0) return;
         const r = this.g.mv(this.s, p, x, this.rnd, Date.now());
+        if (r && r.err) return this.send(m, { t: "bad", msg: r.err });
         if (r) {
           m.idle = 0;
           if (r !== "quiet") this.push();
@@ -2349,6 +2564,12 @@ var require_room = __commonJS({
               this.tell();
             }
             return;
+          case "opt":
+            if (H && this.st !== "play" && this.g.opts && typeof x.k === "string" && this.g.opts.some((d) => d.k === x.k && d.v.some((v) => v[0] === x.v))) {
+              (this.opt[this.game] = this.opt[this.game] || {})[x.k] = x.v;
+              this.tell();
+            }
+            return;
           case "lobby":
             if (H && this.st === "end") {
               this.st = "wait";
@@ -2389,9 +2610,10 @@ var require_room = __commonJS({
 });
 
 // srv/partie.js
-var { G } = require_rules();
+var { G, ORDER } = require_rules();
+var slovnik = require_slovnik();
 var { Room } = require_room();
-var VERZE = "1.3";
+var VERZE = "1.4";
 var MIN = 1;
 var rooms = /* @__PURE__ */ new Map();
 var users = /* @__PURE__ */ new Map();
@@ -2413,6 +2635,26 @@ var cleanName = (n) => {
   n = String(n || "").replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202f\u2060-\u206f<>]/g, "").replace(/\s+/g, " ").trim();
   return Array.from(n).slice(0, 14).join("") || "Hráč";
 };
+var NEW = { bomba: 5 };
+var knows = (u, g) => !NEW[g] || u.c >= NEW[g];
+var OLD = "Tuhle hru umí až novější verze. Aktualizuj Partii v nastavení.";
+var SLOVA = process.env.PARTIE_SLOVA || "https://raw.githubusercontent.com/matykakh/sklarna-aktualizace/main/partie/slova-1.bin";
+var sT = null;
+var getSlova = async () => {
+  if (slovnik.ready()) return;
+  try {
+    const r = await fetch(SLOVA, { signal: AbortSignal.timeout(3e4) });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const b = new Uint8Array(await r.arrayBuffer());
+    if (b.length < 1e5) throw new Error("krátký");
+    slovnik.load(b);
+  } catch (e) {
+    console.error("[partie] slovník:", e.message);
+    sT = setTimeout(getSlova, 6e4);
+    sT.unref();
+  }
+};
+getSlova();
 var okGame = (g) => typeof g === "string" && Object.prototype.hasOwnProperty.call(G, g);
 function mkRoom(game, pub, auto) {
   const c = code(), r = new Room({ code: c, game, pub, auto, timed: true, botMs: 25, send, empty: () => rooms.delete(c), kicked: (m) => {
@@ -2421,30 +2663,33 @@ function mkRoom(game, pub, auto) {
   rooms.set(c, r);
   return r;
 }
-function lob() {
+function lob(u0) {
   const w = {};
   let on = 0;
   for (const u of users.values()) if (u.ws) on++;
   const list = [];
-  for (const r of rooms.values()) if (r.pub && r.st === "wait" && r.humans().length && r.mem.length < r.cap()) {
+  for (const r of rooms.values()) if (knows(u0, r.game) && r.pub && r.st === "wait" && r.humans().length && r.mem.length < r.cap()) {
     w[r.game] = (w[r.game] || 0) + 1;
     if (list.length < 30) list.push({ c: r.code, g: r.game, n: r.mem.length, m: r.cap(), h: r.host().name, a: r.host().av });
   }
   return { t: "lob", on, w, list };
 }
-var lastL = "";
 var lt = setInterval(() => {
   try {
-    const o = lob(), s = JSON.stringify(o);
-    if (s === lastL) return;
-    lastL = s;
-    for (const u of users.values()) if (!u.room) send(u, o);
+    for (const u of users.values()) if (!u.room && u.ws) {
+      const o = lob(u), s = JSON.stringify(o);
+      if (s !== u.lastL) {
+        u.lastL = s;
+        send(u, o);
+      }
+    }
   } catch (e) {
     console.error("[partie]", e);
   }
 }, 2e3);
 lt.unref();
 function enter(u, r) {
+  if (!knows(u, r.game)) return send(u, { t: "err", msg: OLD });
   const e = r.join(u);
   if (e) return send(u, { t: "err", msg: e });
   u.room = r;
@@ -2455,7 +2700,7 @@ function leave(u) {
   u.room = null;
   r.leave(u);
   send(u, { t: "left" });
-  send(u, lob());
+  send(u, lob(u));
 }
 function onMsg(ws, x) {
   if (x.t === "hi") {
@@ -2484,8 +2729,9 @@ function onMsg(ws, x) {
     ws.u = u2;
     u2.name = cleanName(x.name);
     u2.av = Number.isInteger(x.av) && x.av >= 0 && x.av < 12 ? x.av : 0;
-    send(u2, { t: "hi", v: 1, min: MIN });
-    send(u2, lob());
+    u2.c = Number.isInteger(x.c) ? x.c : 0;
+    send(u2, { t: "hi", v: 1, min: MIN, g: ORDER });
+    send(u2, lob(u2));
     if (u2.room) u2.room.back(u2);
     return;
   }
@@ -2501,11 +2747,13 @@ function onMsg(ws, x) {
       return;
     case "create":
       if (!okGame(x.g)) return;
+      if (!knows(u, x.g)) return send(u, { t: "err", msg: OLD });
       leaveQ(u);
       if (rooms.size >= MAXR) return send(u, { t: "err", msg: "Všechny stoly jsou obsazené." });
       return enter(u, mkRoom(x.g, !!x.pub, false));
     case "quick": {
       if (!okGame(x.g)) return;
+      if (!knows(u, x.g)) return send(u, { t: "err", msg: OLD });
       leaveQ(u);
       let b = null;
       for (const r of rooms.values()) if (r.pub && r.game === x.g && r.st === "wait" && r.mem.length < r.cap() && r.humans().some((m) => m.on)) {
@@ -2526,6 +2774,13 @@ function onMsg(ws, x) {
     }
     case "leave":
       return leave(u);
+    case "game":
+      if (u.room && okGame(x.g)) {
+        const o = u.room.humans().filter((m) => !knows(m, x.g))[0];
+        if (o) return send(u, { t: "err", msg: o === u ? OLD : o.name + " má starší verzi hry a tuhle neumí." });
+        u.room.act(u, x);
+      }
+      return;
     default:
       if (u.room) u.room.act(u, x);
   }
@@ -2624,6 +2879,7 @@ var busy = () => {
 var dead = false;
 function stop() {
   dead = true;
+  clearTimeout(sT);
   clearInterval(lt);
   clearInterval(hb);
   for (const r of rooms.values()) r.stop();
