@@ -1,11 +1,11 @@
 {
- "code": 41,
- "name": "4.1",
- "file": "Sklarna-4.1.apk",
+ "code": 42,
+ "name": "4.2",
+ "file": "Sklarna-4.2.apk",
  "size": 10063175,
- "sha256": "defce9058740bb65d6e5b3afc40029f20dca532bfdec9d4ca4ea771188ac9992",
+ "sha256": "bb0376c8223f2e7df62e18400bf3b10a557d649e08703c1cfd46f442cef8d1cb",
  "news": [
-  "Když skla samy spadnou do čtyřky, pětky, L nebo T, vždycky z nich vznikne power-up",
-  "Počty tahů lehce dorovnané, ať obtížnost zůstane stejná"
+  "Padání skel vrácené přesně tak, jak bylo ve verzi 4.0",
+  "Vrácené i původní počty tahů"
  ]
 }
