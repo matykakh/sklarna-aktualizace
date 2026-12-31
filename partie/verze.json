@@ -1,11 +1,11 @@
 {
- "code": 16,
- "name": "2.4",
- "file": "Partie-2.4.apk",
- "size": 1770684,
- "sha256": "75aa97fa91180fa2b71c5dac23f460e73019752454d73be4531d840e31726563",
+ "code": 17,
+ "name": "2.5",
+ "file": "Partie-2.5.apk",
+ "size": 1803452,
+ "sha256": "67b578294e481611c866d4b25543beeaf21f76c74dd61223071294f2ec387371",
  "news": [
-  "Světelné motorky se zase ovládají přejetím prstu.",
-  "Posouvání her na hlavní stránce už není přehnaně rychlé."
+  "Nová hra Kvíz: 350 otázek, čtyři odpovědi a kdo je nejrychlejší, bere dva body.",
+  "Na výběr témata Svět, Věda, Zábava, nebo všechno dohromady."
  ]
 }

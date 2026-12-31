@@ -2712,6 +2712,535 @@ var require_zatarasy = __commonJS({
   }
 });
 
+// srv/otazky.js
+var require_otazky = __commonJS({
+  "srv/otazky.js"(exports2, module2) {
+    "use strict";
+    var SVET = `
+Která řeka protéká Prahou?|Vltava|Labe|Morava|Odra
+Jaká je nejvyšší hora Česka?|Sněžka|Praděd|Říp|Lysá hora
+Jaká je nejvyšší hora světa?|Mount Everest|K2|Kilimandžáro|Mont Blanc
+Který oceán je největší?|Tichý|Atlantský|Indický|Severní ledový
+Na kterém kontinentu leží pyramidy v Gíze?|Afrika|Austrálie|Evropa|Jižní Amerika
+Která země má na mapě tvar boty?|Itálie|Řecko|Portugalsko|Chorvatsko
+Který stát je nejmenší na světě?|Vatikán|Monako|San Marino|Malta
+Který stát má největší rozlohu?|Rusko|Kanada|Čína|USA
+Kolik krajů má Česko i s Prahou?|14|13|12|16
+S kolika státy sousedí Česko?|4|3|5|6
+Ve kterém městě stojí Eiffelova věž?|Paříž|Londýn|Řím|Brusel
+Ve kterém městě stojí Koloseum?|Řím|Athény|Neapol|Madrid
+Která řeka teče Londýnem?|Temže|Seina|Rýn|Tibera
+Které město leží na dvou kontinentech?|Istanbul|Káhira|Athény|Moskva
+Ve kterém městě stojí Socha Svobody?|New York|Washington|Chicago|Los Angeles
+Ve které zemi najdeš Machu Picchu?|Peru|Mexiko|Chile|Brazílie
+Která země má na vlajce javorový list?|Kanada|Švýcarsko|Norsko|Nový Zéland
+Která země má bílou vlajku s červeným kruhem?|Japonsko|Čína|Vietnam|Turecko
+Jakým jazykem se mluví v Brazílii?|Portugalsky|Španělsky|Brazilsky|Francouzsky
+Čím se platí v Japonsku?|Jen|Jüan|Won|Baht
+Čím se platí ve Velké Británii?|Libra|Euro|Dolar|Frank
+Čím se platí v Polsku?|Zlotý|Euro|Koruna|Forint
+Čím se platí v Maďarsku?|Forint|Zlotý|Lei|Dinár
+Jaká je nejdelší řeka Evropy?|Volha|Dunaj|Rýn|Dněpr
+Která horká poušť je největší na světě?|Sahara|Gobi|Kalahari|Atacama
+U které země leží Velký bariérový útes?|Austrálie|Mexiko|Indonésie|Egypt
+Co odděluje Anglii od Francie?|Lamanš|Gibraltar|Bospor|Baltské moře
+Který průplav spojuje Středozemní a Rudé moře?|Suezský|Panamský|Korintský|Kielský
+Jaký je největší ostrov světa?|Grónsko|Madagaskar|Island|Borneo
+Jaké je nejhlubší jezero světa?|Bajkal|Titicaca|Viktoriino|Ženevské
+Ve které zemi stojí pyramidy v Gíze?|Egypt|Súdán|Mexiko|Irák
+Jaké je hlavní město Austrálie?|Canberra|Sydney|Melbourne|Perth
+Jaké je hlavní město Turecka?|Ankara|Istanbul|Izmir|Antalya
+Jaké je hlavní město Kanady?|Ottawa|Toronto|Montreal|Vancouver
+Jaké je hlavní město Brazílie?|Brasília|Rio de Janeiro|São Paulo|Salvador
+Jaké je hlavní město Švýcarska?|Bern|Curych|Ženeva|Basilej
+Které město je v Česku druhé největší?|Brno|Ostrava|Plzeň|Olomouc
+Ve kterém městě stojí chrám svaté Barbory?|Kutná Hora|Olomouc|Tábor|Litomyšl
+Ve kterém městě se vaří Pilsner Urquell?|Plzeň|České Budějovice|Praha|Žatec
+Kde leží propast Macocha?|Moravský kras|Český ráj|Šumava|Krkonoše
+Kdo založil hrad Karlštejn?|Karel IV.|Václav IV.|Jan Žižka|Rudolf II.
+Kdo doplul roku 1492 do Ameriky?|Kryštof Kolumbus|Vasco da Gama|Magalhães|James Cook
+Kdy začala první světová válka?|1914|1918|1939|1905
+Kdy skončila druhá světová válka?|1945|1944|1946|1939
+Ve kterém roce byla sametová revoluce?|1989|1968|1993|1991
+Kdy vzniklo Československo?|1918|1914|1920|1938
+Od kterého roku je Česko samostatný stát?|1993|1989|1992|1995
+Kdo byl prvním československým prezidentem?|T. G. Masaryk|Edvard Beneš|Václav Havel|Emil Hácha
+Kdo byl prvním prezidentem samostatné České republiky?|Václav Havel|Václav Klaus|T. G. Masaryk|Miloš Zeman
+Ve kterém roce byl upálen Jan Hus?|1415|1420|1348|1526
+Kde byl upálen Jan Hus?|Kostnice|Praha|Řím|Norimberk
+Kdy byla bitva na Bílé hoře?|1620|1526|1618|1648
+Kdy byla založena Univerzita Karlova?|1348|1415|1278|1526
+Ve kterém roce padla Berlínská zeď?|1989|1991|1985|1979
+Která loď se roku 1912 potopila po srážce s ledovcem?|Titanic|Lusitania|Bismarck|Britannic
+Kde byl Napoleon roku 1815 definitivně poražen?|Waterloo|Slavkov|Lipsko|Borodino
+Kde se odehrála bitva tří císařů?|U Slavkova|U Kolína|Na Bílé hoře|U Hradce Králové
+Které zemi vládla Kleopatra?|Egypt|Řecko|Persie|Kartágo
+Kdo řekl „Přišel jsem, viděl jsem, zvítězil jsem“?|Julius Caesar|Augustus|Nero|Napoleon
+Kdo postavil Machu Picchu?|Inkové|Mayové|Aztékové|Španělé
+Odkud pocházeli Vikingové?|Ze Skandinávie|Z Itálie|Z Balkánu|Ze Španělska
+Který svatý je hlavní patron české země?|Svatý Václav|Svatý Mikuláš|Svatý Martin|Svatý Florián
+Koho vedl do boje Jan Žižka?|Husity|Švédy|Prusy|Templáře
+Kdo zavedl v českých zemích povinnou školní docházku?|Marie Terezie|Josef II.|František Josef I.|Karel IV.
+Kdo zrušil roku 1781 nevolnictví?|Josef II.|Marie Terezie|Leopold II.|Rudolf II.
+Kolik států mají Spojené státy americké?|50|48|52|51
+Kdo byl prvním prezidentem USA?|George Washington|Abraham Lincoln|Thomas Jefferson|Benjamin Franklin
+Která země darovala Americe Sochu Svobody?|Francie|Velká Británie|Španělsko|Itálie
+Ve které zemi stojí Stonehenge?|Anglie|Irsko|Francie|Norsko
+Ve kterém městě je Akropole s Parthenónem?|Athény|Řím|Istanbul|Káhira
+Ve kterém městě stojí Sagrada Família?|Barcelona|Madrid|Lisabon|Sevilla
+Ve kterém městě stojí slavná šikmá věž?|Pisa|Florencie|Benátky|Milán
+Ve kterém městě odbíjí Big Ben?|Londýn|Dublin|New York|Edinburgh
+Ve které zemi stojí Tádž Mahal?|Indie|Pákistán|Írán|Thajsko
+Která řeka teče Vídní?|Dunaj|Vltava|Rýn|Inn
+Jaká je nejdelší řeka v Česku?|Vltava|Labe|Morava|Ohře
+U kterého města se Vltava vlévá do Labe?|Mělník|Praha|Ústí nad Labem|Pardubice
+Jaký je největší český rybník?|Rožmberk|Svět|Bezdrev|Máchovo jezero
+Ve kterém pohoří je Praděd?|Jeseníky|Beskydy|Krkonoše|Orlické hory
+Ve kterém pohoří leží Sněžka?|Krkonoše|Šumava|Jeseníky|Krušné hory
+Jaké je hlavní město Slovenska?|Bratislava|Košice|Žilina|Nitra
+Jaká je nejvyšší hora Slovenska?|Gerlachovský štít|Kriváň|Rysy|Lomnický štít
+Jaká je nejvyšší hora Afriky?|Kilimandžáro|Mount Kenya|Teide|Stolová hora
+Jaká je nejvyšší hora Alp?|Mont Blanc|Matterhorn|Grossglockner|Zugspitze
+Která země je známá tulipány a větrnými mlýny?|Nizozemsko|Dánsko|Švédsko|Rakousko
+Která země je známá svými fjordy?|Norsko|Finsko|Polsko|Itálie
+Odkud pocházejí klokani?|Z Austrálie|Z Afriky|Z Asie|Z Jižní Ameriky
+Který oceán leží mezi Evropou a Amerikou?|Atlantský|Tichý|Indický|Jižní
+Které moře leží mezi Evropou a Afrikou?|Středozemní|Černé|Baltské|Severní
+Ve kterém moři tě sůl udrží na hladině?|Mrtvé|Černé|Baltské|Severní
+Ve kterém městě leží Hollywood?|Los Angeles|New York|Las Vegas|Miami
+Ve které zemi leží Kapské Město?|Jihoafrická republika|Keňa|Nigérie|Maroko
+Ve kterém městě stojí Bílý dům?|Washington|New York|Boston|Philadelphia
+Kterému městu se říká stověžaté?|Praha|Brno|Olomouc|Kutná Hora
+Kterému státu patří Havaj?|USA|Japonsko|Austrálie|Velká Británie
+Které město je slavné gondolami?|Benátky|Řím|Neapol|Verona
+Kterou zemí prochází rovník?|Ekvádor|Mexiko|Egypt|Argentina
+Která dívka psala deník v úkrytu v Amsterdamu?|Anne Franková|Sophie Schollová|Marie Curie|Agatha Christie
+Kdy vybuchla jaderná elektrárna v Černobylu?|1986|1991|1979|1968
+Ve které zemi leží Černobyl?|Ukrajina|Bělorusko|Litva|Polsko
+Jaké nemoci se říkalo černá smrt?|Mor|Cholera|Tyfus|Chřipka
+Kde se Spojenci vylodili v den D?|V Normandii|Na Sicílii|V Dunkerku|V Norsku
+Ve kterém roce byl atentát na Heydricha?|1942|1939|1944|1945
+Jak se jmenovala operace proti Heydrichovi?|Anthropoid|Overlord|Barbarossa|Market Garden
+Která sopka zničila Pompeje?|Vesuv|Etna|Stromboli|Krakatoa
+Na kterém ostrově je sopka Etna?|Sicílie|Sardinie|Kréta|Korsika
+Kolik hvězd má vlajka Evropské unie?|12|15|27|10
+Který český král byl zároveň římským císařem?|Karel IV.|Jiří z Poděbrad|Přemysl Otakar II.|Jan Lucemburský
+Které město je slavné největším karnevalem?|Rio de Janeiro|Buenos Aires|Lima|Havana
+Jaké je krajské město Moravskoslezského kraje?|Ostrava|Opava|Olomouc|Karviná
+Které české město je slavné horkými prameny?|Karlovy Vary|Hradec Králové|Jihlava|Liberec
+Ve kterém městě je věž s vysílačem Ještěd?|Liberec|Zlín|Plzeň|Jihlava
+Kde se narodil Karel IV.?|V Praze|V Římě|V Norimberku|Na Karlštejně
+Ve kterém městě začal Baťa vyrábět boty?|Zlín|Třebíč|Brno|Přerov
+`;
+    var VEDA = `
+Kolik planet má sluneční soustava?|8|9|7|10
+Která planeta je nejblíž Slunci?|Merkur|Venuše|Mars|Země
+Která planeta je největší?|Jupiter|Saturn|Neptun|Uran
+Které planetě se říká rudá?|Mars|Venuše|Jupiter|Merkur
+Která planeta má nejvýraznější prstence?|Saturn|Mars|Venuše|Merkur
+Co je Slunce?|Hvězda|Planeta|Kometa|Družice
+Kdo jako první stanul na Měsíci?|Neil Armstrong|Buzz Aldrin|Jurij Gagarin|Michael Collins
+Ve kterém roce člověk poprvé přistál na Měsíci?|1969|1961|1972|1957
+Kdo byl prvním člověkem ve vesmíru?|Jurij Gagarin|Neil Armstrong|Vladimír Remek|Alan Shepard
+Kdo byl prvním československým kosmonautem?|Vladimír Remek|Ivan Bella|Jurij Gagarin|Alexej Leonov
+Jak se jmenovala první fena na oběžné dráze?|Lajka|Lassie|Ťapka|Belka
+Jakou značku má zlato?|Au|Ag|Zl|Go
+Jakou značku má stříbro?|Ag|Au|St|Sr
+Jakou značku má železo?|Fe|Ze|Ir|Zn
+Co je H₂O?|Voda|Kyslík|Peroxid|Čpavek
+Který prvek má značku Na?|Sodík|Dusík|Nikl|Neon
+Co je kuchyňská sůl?|Chlorid sodný|Uhličitan vápenatý|Síran měďnatý|Hydroxid sodný
+Kterého plynu je ve vzduchu nejvíc?|Dusík|Kyslík|Oxid uhličitý|Vodík
+Který prvek je nejlehčí?|Vodík|Helium|Kyslík|Lithium
+Který kov je při pokojové teplotě kapalný?|Rtuť|Olovo|Cín|Zinek
+Z čeho je diamant?|Z uhlíku|Z křemíku|Ze železa|Z vápníku
+Při kolika °C vře voda u hladiny moře?|100|90|120|80
+Kolik kostí má dospělý člověk?|206|180|250|306
+Kolik zubů má dospělý i se zuby moudrosti?|32|28|30|36
+Který lidský orgán je největší?|Kůže|Játra|Plíce|Mozek
+Která kost v lidském těle je nejdelší?|Stehenní|Holenní|Pažní|Loketní
+Kolik oddílů má lidské srdce?|4|2|3|6
+Který vitamín si tělo tvoří na slunci?|D|C|A|E
+Kterého vitamínu je hodně v citronech?|C|D|K|B12
+Která krevní skupina je univerzální dárce?|0|A|B|AB
+Kde v těle vzniká inzulin?|Ve slinivce|V játrech|V ledvinách|V žaludku
+Který orgán tvoří moč?|Ledviny|Játra|Plíce|Slezina
+Kolik chromozomů má lidská buňka?|46|23|48|44
+Které zvíře je na souši nejrychlejší?|Gepard|Lev|Antilopa|Kůň
+Který živočich je největší na světě?|Plejtvák obrovský|Slon africký|Žralok velrybí|Vorvaň
+Které suchozemské zvíře je největší?|Slon africký|Nosorožec|Žirafa|Hroch
+Které zvíře je nejvyšší?|Žirafa|Slon|Velbloud|Pštros
+Který pták je největší?|Pštros|Orel|Kondor|Emu
+Kolik nohou má pavouk?|8|6|10|4
+Kolik nohou má hmyz?|6|8|4|10
+Kolik srdcí má chobotnice?|3|1|2|8
+Který savec umí opravdu létat?|Netopýr|Veverka|Lemur|Krtek
+Který pták neumí létat?|Tučňák|Labuť|Čáp|Papoušek
+Co je velryba?|Savec|Ryba|Obojživelník|Plaz
+Čím se živí panda velká?|Bambusem|Masem|Rybami|Banány
+Jak se říká mláděti koně?|Hříbě|Tele|Jehně|Kůzle
+Jak se říká mláděti kozy?|Kůzle|Jehně|Tele|Sele
+Jak se říká mláděti ovce?|Jehně|Kůzle|Hříbě|Štěně
+Jak se říká samci kachny?|Kačer|Houser|Kohout|Krocan
+Jak se říká samici jelena?|Laň|Srna|Bachyně|Klisna
+Jak se říká samici divokého prasete?|Bachyně|Laň|Klisna|Kobyla
+Jak se říká samci včely?|Trubec|Dělnice|Čmelák|Sršeň
+Které zvíře je slavné měněním barvy?|Chameleon|Krokodýl|Želva|Had
+Které zvíře přečkává zimu spánkem?|Ježek|Liška|Zajíc|Srnec
+Co vyroste z pulce?|Žába|Ryba|Had|Želva
+Co vyroste z housenky?|Motýl|Brouk|Pavouk|Vážka
+Který plyn rostliny na světle uvolňují?|Kyslík|Dusík|Metan|Vodík
+Jak se jmenuje zelené barvivo v listech?|Chlorofyl|Hemoglobin|Melanin|Karoten
+Na kterém stromě rostou žaludy?|Dub|Buk|Javor|Bříza
+Na kterém stromě rostou bukvice?|Buk|Dub|Lípa|Olše
+Který strom má bílou kůru?|Bříza|Smrk|Olše|Lípa
+Který jehličnan na zimu opadává?|Modřín|Smrk|Borovice|Jedle
+Jaký je národní strom Česka?|Lípa|Dub|Buk|Smrk
+Která houba je smrtelně jedovatá?|Muchomůrka zelená|Bedla vysoká|Hřib smrkový|Liška obecná
+Jak rychlé je světlo?|300 000 km/s|30 000 km/s|3 000 km/s|3 000 000 km/s
+Jaká je jednotka síly?|Newton|Watt|Joule|Volt
+Jaká je jednotka elektrického napětí?|Volt|Ampér|Ohm|Watt
+Jaká je jednotka elektrického proudu?|Ampér|Volt|Ohm|Hertz
+Jaká je jednotka elektrického odporu?|Ohm|Volt|Ampér|Newton
+Jaká je jednotka výkonu?|Watt|Newton|Pascal|Volt
+Jaká je jednotka frekvence?|Hertz|Decibel|Pascal|Kelvin
+Kdo popsal zákon gravitace?|Isaac Newton|Albert Einstein|Galileo Galilei|Mikuláš Koperník
+Kdo přišel s teorií relativity?|Albert Einstein|Isaac Newton|Stephen Hawking|Nikola Tesla
+Kdo přišel s evoluční teorií přírodního výběru?|Charles Darwin|G. J. Mendel|Louis Pasteur|Alexander Fleming
+Kdo zkoumal dědičnost na hrachu?|G. J. Mendel|Charles Darwin|J. E. Purkyně|Louis Pasteur
+Kdo objevil penicilin?|Alexander Fleming|Louis Pasteur|Marie Curie|Robert Koch
+Kdo s manželem objevil radium?|Marie Curie|Ada Lovelace|Rosalind Franklin|Lise Meitner
+Kdo vynalezl měkké kontaktní čočky?|Otto Wichterle|Jaroslav Heyrovský|František Křižík|Josef Ressel
+Kdo proslul vynálezem lodního šroubu?|Josef Ressel|František Křižík|Prokop Diviš|Otto Wichterle
+Kdo postavil v Čechách a na Moravě první bleskosvod?|Prokop Diviš|Josef Ressel|František Křižík|Jan Perner
+Který Čech popsal čtyři krevní skupiny?|Jan Janský|J. E. Purkyně|Otto Wichterle|Antonín Holý
+Kdo dostal Nobelovu cenu za polarografii?|Jaroslav Heyrovský|Otto Wichterle|Antonín Holý|Jan Janský
+Kdo si roku 1876 patentoval telefon?|Alexander G. Bell|Thomas Edison|Nikola Tesla|Guglielmo Marconi
+Kdo zavedl v Evropě knihtisk?|Johannes Gutenberg|Leonardo da Vinci|Martin Luther|Isaac Newton
+Kdo tvrdil, že Země obíhá kolem Slunce?|Mikuláš Koperník|Ptolemaios|Aristoteles|Platón
+Kolik minut má jeden den?|1 440|1 240|1 640|3 600
+Kolik sekund má hodina?|3 600|1 800|6 000|360
+Kolik stupňů mají dohromady úhly v trojúhelníku?|180|360|90|270
+Kolik je přibližně číslo pí?|3,14|2,72|1,62|3,41
+Kolik je odmocnina ze 144?|12|14|11|16
+Kolik stěn má krychle?|6|8|4|12
+Kolik hran má krychle?|12|8|6|10
+Kolik je římsky L?|50|100|500|10
+Kolik je římsky D?|500|50|100|1 000
+Které prvočíslo je nejmenší?|2|1|3|5
+Kolik bitů má bajt?|8|4|16|10
+Co je v počítači CPU?|Procesor|Grafická karta|Operační paměť|Pevný disk
+K čemu slouží HTML?|K tvorbě webů|K úpravě fotek|K posílání pošty|Ke stříhání videa
+Která firma vyvíjí Android?|Google|Apple|Microsoft|Samsung
+Která firma vyvíjí Windows?|Microsoft|Google|Apple|IBM
+Jak dlouho letí světlo ze Slunce na Zemi?|Asi 8 minut|Asi 8 sekund|Asi 8 hodin|Asi 8 dní
+Která hvězda je Zemi nejblíž?|Slunce|Sirius|Polárka|Proxima Centauri
+Ve které galaxii žijeme?|Mléčná dráha|Andromeda|Velký vůz|Orion
+Kdo zkoumá houby?|Mykolog|Entomolog|Ornitolog|Geolog
+Kdo zkoumá ptáky?|Ornitolog|Mykolog|Entomolog|Zubař
+Kdo zkoumá hmyz?|Entomolog|Ornitolog|Mykolog|Meteorolog
+Kolik procent povrchu Země kryje voda?|Asi 71|Asi 50|Asi 90|Asi 30
+Která hornina vzniká ze sopečné lávy?|Čedič|Vápenec|Pískovec|Mramor
+Který nerost je nejtvrdší?|Diamant|Křemen|Topaz|Safír
+Čím se měří tlak vzduchu?|Barometrem|Teploměrem|Vlhkoměrem|Tachometrem
+Kolik dní má přestupný rok?|366|365|364|367
+Jak se jmenovala první naklonovaná ovce?|Dolly|Molly|Daisy|Betty
+Kolik váží litr vody?|1 kg|0,5 kg|2 kg|10 kg
+Kolik je absolutní nula ve °C?|−273,15|−100|−200|−373,15
+Co měří Richterova stupnice?|Zemětřesení|Sílu větru|Hlasitost|Teplotu
+Co způsobuje příliv a odliv?|Hlavně Měsíc|Vítr|Velryby|Podmořské sopky
+Které zvíře staví hráze na řekách?|Bobr|Vydra|Ondatra|Hroch
+Kolik kusů chromozomu X má obvykle žena?|2|1|3|0
+Který smysl zajišťuje sítnice?|Zrak|Sluch|Čich|Hmat
+Kde má člověk kladívko, kovadlinku a třmínek?|V uchu|V koleni|V zápěstí|V kotníku
+`;
+    var ZABAVA = `
+Kdo napsal Harryho Pottera?|J. K. Rowlingová|J. R. R. Tolkien|Stephen King|C. S. Lewis
+Kdo napsal Pána prstenů?|J. R. R. Tolkien|George R. R. Martin|C. S. Lewis|Terry Pratchett
+Kdo napsal Hamleta?|William Shakespeare|Charles Dickens|Oscar Wilde|Molière
+Kdo napsal Babičku?|Božena Němcová|Karolína Světlá|Alois Jirásek|Karel Čapek
+Ve které hře se poprvé objevilo slovo robot?|R.U.R.|Bílá nemoc|Hamlet|Lucerna
+Kdo napsal Osudy dobrého vojáka Švejka?|Jaroslav Hašek|Karel Čapek|Bohumil Hrabal|Karel Poláček
+Kdo napsal báseň Máj?|Karel Hynek Mácha|K. J. Erben|Jan Neruda|Petr Bezruč
+Kdo napsal Kytici?|K. J. Erben|Karel Hynek Mácha|Božena Němcová|Jan Neruda
+Kdo napsal Ostře sledované vlaky?|Bohumil Hrabal|Milan Kundera|Josef Škvorecký|Ota Pavel
+Kdo napsal příběhy Rychlých šípů?|Jaroslav Foglar|Ondřej Sekora|Eduard Petiška|Josef Lada
+Kdo vymyslel Ferdu Mravence?|Ondřej Sekora|Zdeněk Miler|Jaroslav Foglar|Josef Lada
+Kdo napsal Malého prince?|A. de Saint-Exupéry|Jules Verne|Victor Hugo|Alexandre Dumas
+Kdo napsal Dvacet tisíc mil pod mořem?|Jules Verne|H. G. Wells|Jack London|Mark Twain
+Kdo nakreslil Krtečka?|Zdeněk Miler|Jiří Trnka|Josef Lada|Karel Zeman
+Jak se jmenují dva kutilové ze seriálu A je to!?|Pat a Mat|Bob a Bobek|Bolek a Lolek|Štaflík a Špagetka
+Kde bydlí králíci Bob a Bobek?|V klobouku|V noře|V kufru|V pařezu
+Kdo složil operu Rusalka?|Antonín Dvořák|Bedřich Smetana|Leoš Janáček|Bohuslav Martinů
+Kdo složil Prodanou nevěstu?|Bedřich Smetana|Antonín Dvořák|Leoš Janáček|Josef Suk
+Kdo složil Novosvětskou symfonii?|Antonín Dvořák|Bedřich Smetana|W. A. Mozart|Gustav Mahler
+Do kterého cyklu patří skladba Vltava?|Má vlast|Slovanské tance|Čtvero ročních dob|Labutí jezero
+Kdo složil Osudovou symfonii?|L. van Beethoven|W. A. Mozart|J. S. Bach|Frédéric Chopin
+Kdo složil Čtvero ročních dob?|Antonio Vivaldi|J. S. Bach|Giuseppe Verdi|Joseph Haydn
+Ve kterém městě se narodil Mozart?|Salcburk|Vídeň|Praha|Mnichov
+Ve kterém městě měl premiéru Don Giovanni?|Praha|Vídeň|Salcburk|Milán
+Kdo namaloval Monu Lisu?|Leonardo da Vinci|Michelangelo|Raffael|Rembrandt
+Kdo namaloval Slunečnice i Hvězdnou noc?|Vincent van Gogh|Claude Monet|Pablo Picasso|Paul Cézanne
+Kdo namaloval Guernicu?|Pablo Picasso|Salvador Dalí|Joan Miró|Henri Matisse
+Ve kterém muzeu visí Mona Lisa?|Louvre|Prado|Ermitáž|Britské muzeum
+Ve které kapele zpíval Freddie Mercury?|Queen|The Beatles|ABBA|Pink Floyd
+Ze kterého města jsou The Beatles?|Liverpool|Londýn|Manchester|Dublin
+Ze které země je ABBA?|Švédsko|Norsko|Dánsko|Nizozemsko
+Komu se říká král popu?|Michael Jackson|Elvis Presley|Prince|Elton John
+Komu se říká král rokenrolu?|Elvis Presley|Michael Jackson|Chuck Norris|Bob Dylan
+Kolik strun má běžná kytara?|6|4|5|8
+Kolik strun mají housle?|4|5|6|3
+Kolik kláves má běžný klavír?|88|76|92|100
+Kdo česky zpíval Včelku Máju?|Karel Gott|Jiří Korn|Waldemar Matuška|Michal David
+Kdo hrál Jacka ve filmu Titanic?|Leonardo DiCaprio|Brad Pitt|Johnny Depp|Tom Cruise
+Kdo natočil filmy Titanic a Avatar?|James Cameron|Steven Spielberg|George Lucas|Ridley Scott
+Kdo natočil Jurský park?|Steven Spielberg|James Cameron|Peter Jackson|Tim Burton
+Kdo hrál Jacka Sparrowa?|Johnny Depp|Orlando Bloom|Brad Pitt|Hugh Jackman
+Čí otec je Darth Vader?|Luka Skywalkera|Hana Sola|Yody|Obi-Wana
+Jak se jmenuje Iron Man občansky?|Tony Stark|Bruce Wayne|Peter Parker|Steve Rogers
+Jak se jmenuje Batman občansky?|Bruce Wayne|Clark Kent|Tony Stark|Peter Parker
+Jak se jmenuje Spider-Man občansky?|Peter Parker|Clark Kent|Bruce Banner|Steve Rogers
+Co oslabuje Supermana?|Kryptonit|Stříbro|Česnek|Magnet
+Jak se jmenuje Thorovo kladivo?|Mjölnir|Excalibur|Žihadlo|Durandal
+Do které koleje patří Harry Potter?|Nebelvír|Zmijozel|Mrzimor|Havraspár
+Jak se jmenuje sova Harryho Pottera?|Hedvika|Hermiona|Prašivka|Křivonožka
+Kde má být zničen Prsten moci?|V Hoře osudu|V Morii|V Roklince|V Kraji
+Co je Shrek?|Zlobr|Trpaslík|Čaroděj|Vodník
+Jaká ryba je Nemo?|Klaun|Kapr|Žralok|Piraňa
+Jak se jmenuje Simbův otec ve Lvím králi?|Mufasa|Scar|Timon|Rafiki
+Kdo natočil Pelíšky?|Jan Hřebejk|Jan Svěrák|Miloš Forman|Zdeněk Troška
+Který český film dostal Oscara za rok 1996?|Kolja|Pelíšky|Obecná škola|Samotáři
+Který film natočil Miloš Forman?|Amadeus|Kmotr|Gladiátor|Čelisti
+Kdo natočil sérii Slunce, seno?|Zdeněk Troška|Jiří Menzel|Jan Svěrák|Jan Hřebejk
+Kdo hrál Popelku v pohádce Tři oříšky pro Popelku?|Libuše Šafránková|Jiřina Bohdalová|Iva Janžurová|Magda Vášáryová
+Kolik hráčů má fotbalový tým na hřišti?|11|10|9|12
+Kolik hráčů má hokejový tým na ledě i s brankářem?|6|5|7|11
+Kolik hráčů má volejbalový tým na hřišti?|6|5|7|8
+Kolik hráčů má basketbalový tým na hřišti?|5|6|7|4
+Jak dlouho se hraje fotbalový zápas?|90 minut|60 minut|80 minut|100 minut
+Jak dlouhá je hokejová třetina?|20 minut|15 minut|25 minut|30 minut
+Který hokejista je slavný číslem 68?|Jaromír Jágr|Dominik Hašek|Patrik Eliáš|David Pastrňák
+Kdo chytal za Česko finále v Naganu?|Dominik Hašek|Roman Čechmánek|Tomáš Vokoun|Petr Čech
+Ve kterém roce vyhráli Češi hokej v Naganu?|1998|1994|2002|2006
+Který Čech dostal Zlatý míč v roce 2003?|Pavel Nedvěd|Tomáš Rosický|Petr Čech|Karel Poborský
+Ve kterém sportu vyhrával Emil Zátopek?|Běh|Plavání|Cyklistika|Veslování
+Ve kterém sportu vyhrávala Věra Čáslavská?|Gymnastika|Tenis|Plavání|Krasobruslení
+V čem kromě snowboardu vyhrála Ester Ledecká olympiádu?|Alpské lyžování|Biatlon|Běh na lyžích|Rychlobruslení
+Kolik je olympijských kruhů?|5|4|6|7
+Ve kterém městě byly první novodobé olympijské hry?|Athény|Paříž|Londýn|Řím
+Na čem se hraje Wimbledon?|Na trávě|Na antuce|Na betonu|Na koberci
+Který grandslam se hraje na antuce?|Roland Garros|Wimbledon|US Open|Australian Open
+Kolik kilometrů má maraton?|42,195|40|45,5|21,1
+Kolik polí má šachovnice?|64|100|81|49
+Kolik figurek má na začátku šachů každý hráč?|16|8|12|20
+Která šachová figurka smí přeskakovat ostatní?|Jezdec|Věž|Střelec|Dáma
+Kolik dají dohromady protější strany kostky?|7|6|8|5
+Která barva patří do mariášových karet?|Žaludy|Piky|Káry|Kříže
+Ve které hře tě honí Creeper?|Minecraft|Fortnite|Among Us|Tetris
+Čím se živí Super Mario?|Je instalatér|Je kuchař|Je pekař|Je policista
+Jak se jmenuje bratr Maria?|Luigi|Wario|Toad|Yoshi
+Která firma vymyslela Maria?|Nintendo|Sega|Sony|Atari
+Jakou barvu má Pac-Man?|Žlutou|Modrou|Červenou|Zelenou
+Jakého typu je pokémon Pikachu?|Elektrický|Ohnivý|Vodní|Travní
+Ve které zemi vznikl Tetris?|Sovětský svaz|Japonsko|USA|Velká Británie
+Kde se odehrává Kingdom Come: Deliverance?|V Čechách|V Polsku|V Německu|Ve Francii
+Jak se jmenuje Zaklínač z Rivie?|Geralt|Aragorn|Kratos|Ezio
+Co znamená zkratka GTA?|Grand Theft Auto|Great Turbo Action|Global Team Arena|Game Time Attack
+Ze které země pochází sushi?|Japonsko|Čína|Thajsko|Korea
+Ze které země pochází pizza?|Itálie|Řecko|USA|Španělsko
+Ze které země pochází tacos?|Mexiko|Brazílie|Španělsko|Kuba
+Z čeho se dělá hummus?|Z cizrny|Z čočky|Z fazolí|Z hrachu
+Z čeho se dělá guacamole?|Z avokáda|Z okurky|Z paprik|Z kiwi
+Z čeho se dělá tofu?|Ze sóji|Z mléka|Z rýže|Z kukuřice
+Ze které květiny je šafrán?|Z krokusu|Z růže|Ze slunečnice|Z tulipánu
+Ze které země je LEGO?|Dánsko|Švédsko|Německo|USA
+Ze které země je IKEA?|Švédsko|Finsko|Norsko|Německo
+Jaké zvíře má ve znaku Ferrari?|Koně|Býka|Lva|Hada
+Jaké zvíře má ve znaku Lamborghini?|Býka|Koně|Lva|Jaguára
+Jaké zvíře má ve znaku Peugeot?|Lva|Tygra|Koně|Orla
+Ve kterém městě sídlí Škoda Auto?|Mladá Boleslav|Plzeň|Kopřivnice|Kolín
+Ve kterém městě se vyrábí Tatra?|Kopřivnice|Mladá Boleslav|Ostrava|Brno
+Ze které země je Toyota?|Japonsko|Jižní Korea|Čína|USA
+Ve které ulici bydlí Sherlock Holmes?|Baker Street|Abbey Road|Wall Street|Downing Street
+Kdo pomáhá Sherlocku Holmesovi?|Doktor Watson|Robin|Pátek|Moriarty
+Kdo vymyslel detektiva Poirota?|Agatha Christie|A. C. Doyle|Dan Brown|Stephen King
+Jaké číslo má James Bond?|007|001|707|009
+Jak se jmenuje otec rodiny Simpsonových?|Homer|Bart|Ned|Moe
+Kdo tvořil slavnou dvojici s Jiřím Voskovcem?|Jan Werich|Miroslav Horníček|Vlasta Burian|Jiří Šlitr
+Kdo psal hry o Járovi Cimrmanovi s Ladislavem Smoljakem?|Zdeněk Svěrák|Jiří Suchý|Jan Werich|Miloslav Šimek
+Která pohádková postava ztratila střevíček?|Popelka|Šípková Růženka|Sněhurka|Karkulka
+Kolik trpaslíků má Sněhurka?|7|6|8|12
+Kdo založil divadlo Semafor s Jiřím Šlitrem?|Jiří Suchý|Jan Werich|Karel Gott|Karel Kryl
+`;
+    var MESTA = [
+      "Německa:Berlín,Francie:Paříž,Španělska:Madrid,Portugalska:Lisabon,Itálie:Řím,Belgie:Brusel,Rakouska:Vídeň,Irska:Dublin,Nizozemska:Amsterdam",
+      "Polska:Varšava,Maďarska:Budapešť,Rumunska:Bukurešť,Bulharska:Sofie,Srbska:Bělehrad,Chorvatska:Záhřeb,Slovinska:Lublaň,Ukrajiny:Kyjev,Řecka:Athény,Albánie:Tirana",
+      "Norska:Oslo,Švédska:Stockholm,Finska:Helsinky,Dánska:Kodaň,Islandu:Reykjavík,Estonska:Tallinn,Lotyšska:Riga,Litvy:Vilnius",
+      "Japonska:Tokio,Číny:Peking,Indie:Nové Dillí,Thajska:Bangkok,Vietnamu:Hanoj,Jižní Koreje:Soul,Mongolska:Ulánbátar,Nepálu:Káthmándú,Filipín:Manila",
+      "Egypta:Káhira,Maroka:Rabat,Keni:Nairobi,Etiopie:Addis Abeba,Iráku:Bagdád,Íránu:Teherán,Saúdské Arábie:Rijád,Libanonu:Bejrút",
+      "Argentiny:Buenos Aires,Peru:Lima,Chile:Santiago,Kolumbie:Bogotá,Venezuely:Caracas,Kuby:Havana,Ekvádoru:Quito,Uruguaye:Montevideo"
+    ].map((r) => r.split(",").map((x) => x.split(":")));
+    var TEM = ["", "Svět", "Věda", "Zábava"];
+    var BANK = [null, SVET, VEDA, ZABAVA].map((t, c) => t ? t.trim().split("\n").map((l) => {
+      const p = l.split("|");
+      return { c, t: p[0], o: p.slice(1) };
+    }) : []);
+    module2.exports = { BANK, MESTA, TEM };
+  }
+});
+
+// srv/kviz.js
+var require_kviz = __commonJS({
+  "srv/kviz.js"(exports2, module2) {
+    "use strict";
+    var R = require_rules();
+    var { G: G2, ORDER: ORDER2, shuffle } = R;
+    var { BANK, MESTA, TEM } = require_otazky();
+    var START = 3200;
+    var ASK = 15e3;
+    var SHOW = 3600;
+    var LAST = 4200;
+    var EXTRA = 5;
+    var ALL = [];
+    BANK.forEach((b) => b.forEach((q) => ALL.push(q)));
+    var seen = [];
+    var KEEP = 240;
+    var hash = (t) => {
+      let h = 5381;
+      for (let i = 0; i < t.length; i++) h = (h * 33 ^ t.charCodeAt(i)) >>> 0;
+      return h % 1000000007;
+    };
+    function city(r) {
+      const L = MESTA[Math.floor(r() * MESTA.length)], i = Math.floor(r() * L.length), w = shuffle(L.map((x, k) => k).filter((k) => k !== i), r).slice(0, 3);
+      return { c: 1, t: "Jaké je hlavní město " + L[i][0] + "?", o: [L[i][1]].concat(w.map((k) => L[k][1])) };
+    }
+    function draw(s, r) {
+      let q = null, best = 1e9;
+      for (let n = 0; n < 40; n++) {
+        const c = s.l || 1 + Math.floor(r() * 3), x = c === 1 && r() < 0.14 ? city(r) : BANK[c][Math.floor(r() * BANK[c].length)], h2 = hash(x.t);
+        if (s.used.indexOf(h2) >= 0) continue;
+        const age = seen.lastIndexOf(h2);
+        if (age < best) {
+          best = age;
+          q = x;
+        }
+        if (age < 0) break;
+      }
+      const h = hash(q.t);
+      s.used.push(h);
+      seen.push(h);
+      if (seen.length > KEEP) seen.splice(0, seen.length - KEEP);
+      const o = shuffle(q.o.map((t, i) => [t, i]), r);
+      return { c: q.c, t: q.t, o: o.map((x) => x[0]), ok: o.findIndex((x) => x[1] === 0) };
+    }
+    function ask(s, r, now) {
+      s.rn++;
+      s.ph = "ask";
+      s.q = draw(s, r);
+      s.at = now + ASK;
+      s.a = s.a.map(() => -1);
+      s.bt = s.bt.map(() => 0);
+      s.ord = [];
+      s.pt = s.pt.map(() => 0);
+      s.ev = [{ k: "q" }];
+    }
+    function reveal(s, now) {
+      let f = -1;
+      for (const p of s.ord) if (s.a[p] === s.q.ok) {
+        if (f < 0) f = p;
+        s.pt[p] = f === p ? 2 : 1;
+        s.sc[p] += s.pt[p];
+      }
+      s.ph = "show";
+      s.at = now + (s.rn >= s.R ? LAST : SHOW);
+      s.ev = [{ k: "show", f }];
+    }
+    var top = (s) => {
+      const m = Math.max.apply(null, s.sc), w = [];
+      s.sc.forEach((x, i) => {
+        if (x === m) w.push(i);
+      });
+      return w;
+    };
+    G2.kviz = {
+      name: "Kvíz",
+      min: 2,
+      max: 4,
+      tt: 0,
+      rt: true,
+      tick: 100,
+      opts: [{ k: "l", name: "Téma", v: [[0, "Mix"], [1, TEM[1]], [2, TEM[2]], [3, TEM[3]]], d: 0 }, { k: "k", name: "Počet otázek", v: [[10, "10"], [15, "15"], [20, "20"]], d: 10 }],
+      init(n, r, now, o) {
+        const q = o && o.opt || {}, z = () => {
+          const a = [];
+          for (let i = 0; i < n; i++) a.push(0);
+          return a;
+        };
+        return { n, t: -1, rn: 0, R: [10, 15, 20].indexOf(q.k) >= 0 ? q.k : 10, l: [0, 1, 2, 3].indexOf(q.l) >= 0 ? q.l : 0, ph: "go", at: (now || Date.now()) + START, q: null, a: z().map(() => -1), bt: z(), ord: [], pt: z(), sc: z(), used: [], ev: [], end: null };
+      },
+      moves() {
+        return [{ a: 0 }, { a: 1 }, { a: 2 }, { a: 3 }];
+      },
+      mv(s, p, m, r, now) {
+        now = now || Date.now();
+        if (s.end || !(m.a === 0 || m.a === 1 || m.a === 2 || m.a === 3)) return false;
+        if (s.ph !== "ask" || now > s.at || s.a[p] >= 0 || m.i !== void 0 && m.i !== s.rn) return "quiet";
+        s.a[p] = m.a;
+        s.ord.push(p);
+        s.ev = [{ k: "ans", p }];
+        if (s.ord.length >= s.n) reveal(s, now);
+        return true;
+      },
+      /* cizí odpovědi a řešení jdou ven až po odhalení */
+      view(s, p, now) {
+        now = now || Date.now();
+        const w = s.ph === "show", L = Math.max(0, s.at - now);
+        return { n: s.n, t: -1, rn: s.rn, R: s.R, ph: s.ph, go: s.ph === "go" ? L : 0, ms: s.ph === "ask" ? L : 0, T: ASK, q: s.q ? { c: TEM[s.q.c], t: s.q.t, o: s.q.o } : null, my: s.a[p], d: s.a.map((x) => x >= 0 ? 1 : 0), a: w ? s.a : null, ok: w ? s.q.ok : -1, pt: w ? s.pt : null, sc: s.sc, ev: s.ev, end: s.end };
+      },
+      step(s, bots, r, now) {
+        if (s.end) return false;
+        if (s.ph === "go") {
+          if (now < s.at) return false;
+          ask(s, r, now);
+          return true;
+        }
+        if (s.ph === "show") {
+          if (now < s.at) return false;
+          const w = top(s);
+          if (s.rn >= s.R && (w.length === 1 || s.rn >= s.R + EXTRA)) {
+            s.ev = [];
+            s.end = { w: w.length === s.n ? [] : w, why: "Body " + s.sc.join(" : ") };
+            return true;
+          }
+          ask(s, r, now);
+          return true;
+        }
+        if (now >= s.at) {
+          reveal(s, now);
+          return true;
+        }
+        let ch = false;
+        for (let p = 0; p < s.n && s.ph === "ask"; p++) {
+          const l = bots[p];
+          if (!l || s.a[p] >= 0) continue;
+          if (!s.bt[p]) {
+            s.bt[p] = now + s.q.t.length * 22 + [0, 3400, 2300, 1600][l] + r() * [0, 5200, 4200, 2600][l];
+            continue;
+          }
+          if (now < s.bt[p]) continue;
+          const ok = r() < [0, 0.52, 0.66, 0.8][l];
+          if (this.mv(s, p, { a: ok ? s.q.ok : (s.q.ok + 1 + Math.floor(r() * 3)) % 4 }, r, now) === true) ch = true;
+        }
+        return ch;
+      }
+    };
+    if (ORDER2.indexOf("kviz") < 0) ORDER2.splice(2, 0, "kviz");
+    module2.exports = { BANK, ALL, getSeen: () => seen, setSeen: (a) => {
+      if (Array.isArray(a)) seen = a.filter((x) => typeof x === "number").slice(-KEEP);
+    } };
+  }
+});
+
 // srv/room.js
 var require_room = __commonJS({
   "srv/room.js"(exports2, module2) {
@@ -2720,6 +3249,7 @@ var require_room = __commonJS({
     require_bomba();
     require_obesenec();
     require_zatarasy();
+    require_kviz();
     var safe = (f) => () => {
       try {
         f();
@@ -3075,7 +3605,7 @@ var require_room = __commonJS({
 var { G, ORDER } = require_rules();
 var slovnik = require_slovnik();
 var { Room } = require_room();
-var VERZE = "2.4";
+var VERZE = "2.5";
 var MIN = 1;
 var rooms = /* @__PURE__ */ new Map();
 var users = /* @__PURE__ */ new Map();
@@ -3097,7 +3627,7 @@ var cleanName = (n) => {
   n = String(n || "").replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202f\u2060-\u206f<>]/g, "").replace(/\s+/g, " ").trim();
   return Array.from(n).slice(0, 14).join("") || "Hráč";
 };
-var NEW = { bomba: 5, obesenec: 7, zatarasy: 6 };
+var NEW = { bomba: 5, obesenec: 7, zatarasy: 6, kviz: 17 };
 var since = (g, o) => Math.max(NEW[g] || 0, g === "piskvorky" && o && o.w && o.w !== 5 ? 8 : 0);
 var knows = (u, g, o) => !since(g, o) || u.c >= since(g, o);
 var OLD = "Tuhle hru umí až novější verze. Aktualizuj Partii v nastavení.";
