@@ -1,10 +1,12 @@
 {
- "code": 12,
- "name": "1.2",
- "file": "Kota-313-1.2.apk",
- "size": 15715624,
- "sha256": "34cd788f4bf2ac82fbcdce0ea1a9b3eed2680c33dcbeba33288f1053e5a21f08",
+ "code": 13,
+ "name": "1.3",
+ "file": "Kota-313-1.3.apk",
+ "size": 25897169,
+ "sha256": "9e2323ecf1c32efbd8b43b78bf6f950fafceadd14a146a0f17f7dc6e3c89f330",
  "news": [
-  "Zkušební aktualizace. Ve hře se nic nemění, jen zkoušíme, že se umí sama aktualizovat."
+  "50 misí v pěti kapitolách: Hranice, Zelené peklo, Písek a sůl, Polární noc a Zbrojovka.",
+  "Noví nepřátelé: Opravář, Vznášedlo, Štítový vůz, Bombardér a vzducholoď Leviatan.",
+  "Přihlášení přes Google v nastavení, postup se pak ukládá sám a máš ho i v novém telefonu."
  ]
 }
