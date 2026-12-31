@@ -583,7 +583,7 @@ var require_rules = __commonJS({
     }
     function pSearch(K, b, me, root, ms) {
       const PWN = K.N, PWC = K.C, PWT = K.T, PEV = K.E, H = K.W - 1;
-      const end = Date.now() + ms, STOP = {}, C = [null, new Int8Array(PWN.length), new Int8Array(PWN.length)], T = [0, 0, 0], F = [0, 0, 0];
+      const end = Date.now() + ms, STOP = {}, C = [null, fill(PWN.length, 0), fill(PWN.length, 0)], T = [0, 0, 0], F = [0, 0, 0];
       let n = 0;
       const put = (i, v, s) => {
         const A = C[v], B = C[3 - v];
@@ -2037,31 +2037,53 @@ var require_rules = __commonJS({
       }
     };
     function moBot(s, i, l, r) {
-      const q = s.p[i], g = s._g, free = (x, y) => x >= 0 && y >= 0 && x < MW && y < MH && !g[y * MW + x];
+      const q = s.p[i], g = s._g, cap = [0, 40, 160, 420][l], N = MW * MH;
       let bd = q.d, bv = -1e9;
-      const cap = [0, 40, 160, 420][l];
-      const ahead = free(q.x + DX[q.d], q.y + DY[q.d]);
+      const ax0 = q.x + DX[q.d], ay0 = q.y + DY[q.d], ahead = ax0 >= 0 && ay0 >= 0 && ax0 < MW && ay0 < MH && !g[ay0 * MW + ax0];
       if (l === 1 && ahead && r() < 0.6) return r() < 0.05 ? (q.d + (r() < 0.5 ? 1 : 3)) % 4 : q.d;
-      for (const d of [q.d, (q.d + 1) % 4, (q.d + 3) % 4]) {
-        const x = q.x + DX[d], y = q.y + DY[d];
-        if (!free(x, y)) continue;
-        const seen = new Uint8Array(MW * MH), st = [y * MW + x];
-        seen[st[0]] = 1;
-        let n = 0;
-        for (let h = 0; h < st.length && n < cap; h++) {
+      const seen = new Uint8Array(N), st = [];
+      for (let z = 0; z < 3; z++) {
+        const d = (q.d + (z === 0 ? 0 : z === 1 ? 1 : 3)) % 4, x = q.x + DX[d], y = q.y + DY[d];
+        if (x < 0 || y < 0 || x >= MW || y >= MH || g[y * MW + x]) continue;
+        const mark = z + 1;
+        let len = 1, n = 0;
+        st[0] = y * MW + x;
+        seen[st[0]] = mark;
+        for (let h = 0; h < len && n < cap; h++) {
           n++;
-          const a = st[h], ax = a % MW, ay = a / MW | 0;
-          for (let k = 0; k < 4; k++) {
-            const X2 = ax + DX[k], Y2 = ay + DY[k], b = Y2 * MW + X2;
-            if (free(X2, Y2) && !seen[b]) {
-              seen[b] = 1;
-              st.push(b);
+          const a = st[h], cx = a % MW, cy = (a - cx) / MW;
+          let b;
+          if (cy > 0) {
+            b = a - MW;
+            if (!g[b] && seen[b] !== mark) {
+              seen[b] = mark;
+              st[len++] = b;
+            }
+          }
+          if (cx < MW - 1) {
+            b = a + 1;
+            if (!g[b] && seen[b] !== mark) {
+              seen[b] = mark;
+              st[len++] = b;
+            }
+          }
+          if (cy < MH - 1) {
+            b = a + MW;
+            if (!g[b] && seen[b] !== mark) {
+              seen[b] = mark;
+              st[len++] = b;
+            }
+          }
+          if (cx > 0) {
+            b = a - 1;
+            if (!g[b] && seen[b] !== mark) {
+              seen[b] = mark;
+              st[len++] = b;
             }
           }
         }
-        let v = n + (d === q.d ? 6 : 0) + r() * 6;
-        let run = 0, X = x, Y = y;
-        while (run < 9 && free(X, Y)) {
+        let v = n + (z === 0 ? 6 : 0) + r() * 6, run = 0, X = x, Y = y;
+        while (run < 9 && X >= 0 && Y >= 0 && X < MW && Y < MH && !g[Y * MW + X]) {
           run++;
           X += DX[d];
           Y += DY[d];
@@ -2069,9 +2091,10 @@ var require_rules = __commonJS({
         v += run * 1.5;
         if (l === 3) {
           let bdst = 99;
-          s.p.forEach((o, j) => {
+          for (let j = 0; j < s.p.length; j++) {
+            const o = s.p[j];
             if (j !== i && o.al) bdst = Math.min(bdst, Math.abs(o.x + DX[o.d] * 5 - x) + Math.abs(o.y + DY[o.d] * 5 - y));
-          });
+          }
           v -= bdst * 0.5;
         }
         if (v > bv) {
@@ -2110,11 +2133,19 @@ var require_slovnik = __commonJS({
       }
       return true;
     };
+    var ext = null;
+    var setKnown = (f) => {
+      ext = f;
+    };
     var known = (w) => {
+      if (ext) {
+        const q = ext(w);
+        return q === null || q === void 0 ? null : q === true || String(q) === "true";
+      }
       if (!g.__partieSlova) return null;
       return raw(w) || w.length > 5 && w.slice(0, 2) === "ne" && raw(w.slice(2)) || w.length > 6 && w.slice(0, 3) === "nej" && raw(w.slice(3));
     };
-    module2.exports = { load, known, ready: () => !!g.__partieSlova };
+    module2.exports = { load, known, setKnown, ready: () => !!g.__partieSlova };
   }
 });
 
@@ -2476,8 +2507,10 @@ var require_zatarasy = __commonJS({
       if (d === 1) return !Vv(s, r, c) && !Vv(s, r - 1, c);
       return !Vv(s, r, c - 1) && !Vv(s, r - 1, c - 1);
     };
+    var NOP = [];
+    for (let i = 0; i < 81; i++) NOP.push(-2);
     function path(s, p, from) {
-      const st = from === void 0 ? s.p[p] : from, prev = new Int16Array(81).fill(-2), q = [st];
+      const st = from === void 0 ? s.p[p] : from, prev = NOP.slice(), q = [st];
       prev[st] = -1;
       const sd = s.sd[p];
       for (let h = 0; h < q.length; h++) {
@@ -2524,12 +2557,24 @@ var require_zatarasy = __commonJS({
       const r = k / M | 0, c = k % M;
       return hor ? !H(s, r, c) && !H(s, r, c - 1) && !H(s, r, c + 1) && !Vv(s, r, c) : !Vv(s, r, c) && !Vv(s, r - 1, c) && !Vv(s, r + 1, c) && !H(s, r, c);
     }
-    function wallOk(s, p, hor, k) {
+    function crosses(from, P, hor, k) {
+      const r = k / M | 0, c = k % M;
+      let a = from;
+      for (let i = 0; i < P.length; i++) {
+        const b = P[i], lo = a < b ? a : b, y = lo / N | 0, x = lo % N, down = b - a === N || a - b === N;
+        if (hor ? down && y === r && (x === c || x === c + 1) : !down && x === c && (y === r || y === r + 1)) return true;
+        a = b;
+      }
+      return false;
+    }
+    var paths = (s) => s.p.map((_, q) => path(s, q));
+    function wallOk(s, p, hor, k, PP) {
       if (s.wl[p] < 1 || !(k % 1 === 0) || k < 0 || k > 63 || !fits(s, hor, k)) return false;
       const A = hor ? s.h : s.v;
-      A[k] = p;
+      if (!PP) PP = paths(s);
       let ok = true;
-      for (let q = 0; q < s.n && ok; q++) if (!path(s, q)) ok = false;
+      A[k] = p;
+      for (let q = 0; q < s.n && ok; q++) if (crosses(s.p[q], PP[q], hor, k) && !path(s, q)) ok = false;
       A[k] = -1;
       return ok;
     }
@@ -2552,9 +2597,10 @@ var require_zatarasy = __commonJS({
       },
       moves(s) {
         const o = steps(s, s.t).map((to) => ({ to }));
-        for (let k = 0; k < 64; k++) {
-          if (wallOk(s, s.t, true, k)) o.push({ h: k });
-          if (wallOk(s, s.t, false, k)) o.push({ v: k });
+        const PP = s.wl[s.t] ? paths(s) : null;
+        if (PP) for (let k = 0; k < 64; k++) {
+          if (wallOk(s, s.t, true, k, PP)) o.push({ h: k });
+          if (wallOk(s, s.t, false, k, PP)) o.push({ v: k });
         }
         return o;
       },
@@ -3029,7 +3075,7 @@ var require_room = __commonJS({
 var { G, ORDER } = require_rules();
 var slovnik = require_slovnik();
 var { Room } = require_room();
-var VERZE = "2.2";
+var VERZE = "2.3";
 var MIN = 1;
 var rooms = /* @__PURE__ */ new Map();
 var users = /* @__PURE__ */ new Map();
