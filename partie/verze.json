@@ -1,11 +1,10 @@
 {
- "code": 7,
- "name": "1.6",
- "file": "Partie-1.6.apk",
+ "code": 8,
+ "name": "1.7",
+ "file": "Partie-1.7.apk",
  "size": 1024900,
- "sha256": "fe1309807b6ec03a26eee22634b40e0ec600ce8f3bcb1a9fe5d980a7092d2b4e",
+ "sha256": "f7b9be5967293df9b80f53b53fbf940952f20d35a6f0598c63d415b024843cd3",
  "news": [
-  "Oběšenec: místo balonků se tužkou kreslí bomba, po osmé chybě vybuchne",
-  "Chyby v Oběšenci jsou společné pro všechny hráče"
+  "Piškvorky: vyber si verzi na tři (3×3), čtyři (7×7) nebo pět (15×15) v řadě"
  ]
 }

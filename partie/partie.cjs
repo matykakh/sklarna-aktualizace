@@ -527,65 +527,62 @@ var require_rules = __commonJS({
       }
       return null;
     }
-    var PW = 15;
-    var PWT = [1, 14, 160, 2600, 9e4];
-    function pScore(b, i, v) {
-      const r = Math.floor(i / PW), c = i % PW;
+    var PCF = {};
+    var PSIZE = { 3: 3, 4: 7, 5: 15 };
+    var PWHY = { 3: "Tři v řadě", 4: "Čtyři v řadě", 5: "Pět v řadě" };
+    function pCfg(W) {
+      if (PCF[W]) return PCF[W];
+      const Z = PSIZE[W], N = [], C = [];
+      for (let i = 0; i < Z * Z; i++) C.push([]);
+      for (let r = 0; r < Z; r++) for (let c = 0; c < Z; c++) for (const d of D4) {
+        const l = [];
+        for (let k = 0; k < W; k++) {
+          const y = r + d[0] * k, x = c + d[1] * k;
+          if (y < 0 || y >= Z || x < 0 || x >= Z) break;
+          l.push(y * Z + x);
+        }
+        if (l.length === W) {
+          for (const i of l) C[i].push(N.length);
+          N.push(l);
+        }
+      }
+      return PCF[W] = { W, Z, S: Z * Z, N, C, T: { 3: [1, 30, 9e4], 4: [1, 20, 500, 9e4], 5: [1, 14, 160, 2600, 9e4] }[W], E: { 3: [0, 1, 20, 0], 4: [0, 1, 14, 160, 0], 5: [0, 1, 11, 90, 700, 0] }[W] };
+    }
+    function pScore(K, b, i, v) {
       let s = 0;
-      for (const d of D4) for (let o = -4; o <= 0; o++) {
+      for (const w of K.C[i]) {
         let n = 0, ok = true;
-        for (let k = 0; k < 5; k++) {
-          const y = r + d[0] * (o + k), x = c + d[1] * (o + k);
-          if (y < 0 || y >= PW || x < 0 || x >= PW) {
-            ok = false;
-            break;
-          }
-          const q = b[y * PW + x];
-          if (q === v) n++;
-          else if (q) {
+        for (const j of K.N[w]) {
+          if (b[j] === v) n++;
+          else if (b[j]) {
             ok = false;
             break;
           }
         }
-        if (ok) s += PWT[n];
+        if (ok) s += K.T[n];
       }
       return s;
     }
-    function pCand(b) {
-      const o = [];
+    function pCand(K, b) {
+      const o = [], Z = K.Z;
       let any = false;
-      for (let i = 0; i < 225; i++) {
+      for (let i = 0; i < K.S; i++) {
         if (b[i]) {
           any = true;
           continue;
         }
-        const r = Math.floor(i / PW), c = i % PW;
+        const r = Math.floor(i / Z), c = i % Z;
         let near = false;
-        for (let y = Math.max(0, r - 2); y <= Math.min(14, r + 2) && !near; y++) for (let x = Math.max(0, c - 2); x <= Math.min(14, c + 2); x++) if (b[y * PW + x]) {
+        for (let y = Math.max(0, r - 2); y <= Math.min(Z - 1, r + 2) && !near; y++) for (let x = Math.max(0, c - 2); x <= Math.min(Z - 1, c + 2); x++) if (b[y * Z + x]) {
           near = true;
           break;
         }
         if (near) o.push(i);
       }
-      return any ? o : [112];
+      return any ? o : [(K.S - 1) / 2];
     }
-    var PWN = [];
-    var PWC = [];
-    for (let i = 0; i < 225; i++) PWC.push([]);
-    for (let r = 0; r < 15; r++) for (let c = 0; c < 15; c++) for (const d of D4) {
-      const l = [];
-      for (let k = 0; k < 5; k++) {
-        const y = r + d[0] * k, x = c + d[1] * k;
-        if (y < 0 || y > 14 || x < 0 || x > 14) break;
-        l.push(y * 15 + x);
-      }
-      if (l.length === 5) {
-        for (const i of l) PWC[i].push(PWN.length);
-        PWN.push(l);
-      }
-    }
-    var PEV = [0, 1, 11, 90, 700, 0];
-    function pSearch(b, me, root, ms) {
+    function pSearch(K, b, me, root, ms) {
+      const PWN = K.N, PWC = K.C, PWT = K.T, PEV = K.E, H = K.W - 1;
       const end = Date.now() + ms, STOP = {}, C = [null, new Int8Array(PWN.length), new Int8Array(PWN.length)], T = [0, 0, 0], F = [0, 0, 0];
       let n = 0;
       const put = (i, v, s) => {
@@ -594,31 +591,31 @@ var require_rules = __commonJS({
           const a = A[w], z = B[w];
           if (!z) {
             T[v] -= PEV[a];
-            if (a === 4) F[v]--;
+            if (a === H) F[v]--;
           } else if (!a) {
             T[3 - v] -= PEV[z];
-            if (z === 4) F[3 - v]--;
+            if (z === H) F[3 - v]--;
           }
           A[w] = a + s;
           const a2 = a + s;
           if (!z) {
             T[v] += PEV[a2];
-            if (a2 === 4) F[v]++;
+            if (a2 === H) F[v]++;
           } else if (!a2) {
             T[3 - v] += PEV[z];
-            if (z === 4) F[3 - v]++;
+            if (z === H) F[3 - v]++;
           }
         }
         b[i] = s > 0 ? v : 0;
       };
-      for (let i = 0; i < 225; i++) if (b[i]) {
+      for (let i = 0; i < K.S; i++) if (b[i]) {
         const v = b[i];
         b[i] = 0;
         put(i, v, 1);
       }
       const hot = (v) => {
         const o = [];
-        for (let w = 0; w < PWN.length; w++) if (C[v][w] === 4 && !C[3 - v][w]) {
+        for (let w = 0; w < PWN.length; w++) if (C[v][w] === H && !C[3 - v][w]) {
           for (const i of PWN[w]) if (!b[i] && o.indexOf(i) < 0) o.push(i);
         }
         return o;
@@ -642,7 +639,7 @@ var require_rules = __commonJS({
           if (ply < 14) d = Math.max(d, 1);
         }
         if (d <= 0) return T[v] * 1.35 - T[3 - v];
-        if (!L) L = pCand(b).map((i) => [val(i, v), i]).sort((x, y) => y[0] - x[0]).slice(0, 9).map((x) => x[1]);
+        if (!L) L = pCand(K, b).map((i) => [val(i, v), i]).sort((x, y) => y[0] - x[0]).slice(0, 9).map((x) => x[1]);
         if (!L.length) return 0;
         for (const i of L) {
           put(i, v, 1);
@@ -661,7 +658,7 @@ var require_rules = __commonJS({
       if (must.length) return must[0];
       let bi = root[0];
       try {
-        for (let d = 1; d <= 8; d++) {
+        for (let d = 1; d <= (K.S < 10 ? 9 : 8); d++) {
           let a = -1e9, x = root[0];
           const o = [];
           for (const i of root) {
@@ -692,8 +689,11 @@ var require_rules = __commonJS({
       min: 2,
       max: 2,
       tt: 45,
-      init() {
-        return { n: 2, t: 0, b: fill(225, 0), last: -1, line: null, c: 0, ev: [], end: null };
+      first: true,
+      opts: [{ k: "w", name: "Kolik v řadě vyhrává", v: [[3, "Tři (3×3)"], [4, "Čtyři (7×7)"], [5, "Pět (15×15)"]], d: 5 }],
+      init(n, rnd, now, o) {
+        const w = o && o.opt && PSIZE[o.opt.w] ? o.opt.w : 5, z = PSIZE[w];
+        return { n: 2, t: 0, w, z, b: fill(z * z, 0), last: -1, line: null, c: 0, ev: [], end: null };
       },
       moves(s) {
         const o = [];
@@ -703,26 +703,26 @@ var require_rules = __commonJS({
         return o;
       },
       mv(s, p, m) {
-        if (s.t !== p || !isInt(m.i, 0, 225) || s.b[m.i]) return false;
+        if (s.t !== p || !isInt(m.i, 0, s.b.length) || s.b[m.i]) return false;
         s.b[m.i] = p + 1;
         s.last = m.i;
         s.c++;
         s.ev = [{ k: "put", i: m.i, p }];
         s.t = 1 - p;
-        const l = lineWin(s.b, 15, 15, m.i, 5);
+        const l = lineWin(s.b, s.z, s.z, m.i, s.w);
         if (l) {
           s.line = l;
-          s.end = { w: [p], why: "Pět v řadě" };
-        } else if (s.c === 225) s.end = { w: [], why: "Plná plocha" };
+          s.end = { w: [p], why: PWHY[s.w] };
+        } else if (s.c === s.b.length) s.end = { w: [], why: "Plná plocha" };
         return true;
       },
       bot(s, p, l, r, ms) {
-        const b = s.b.slice(), me = p + 1, op = 2 - p, C = pCand(b);
-        const sc = (i) => pScore(b, i, me) * 1.15 + pScore(b, i, op);
+        const K = pCfg(s.w), b = s.b.slice(), me = p + 1, op = 2 - p, C = s.w === 3 ? G2.piskvorky.moves(s).map((m) => m.i) : pCand(K, b);
+        if (s.w === 3 && r() < [0, 0.55, 0.2, 0][l]) return { i: pick(r, C) };
+        const sc = (i) => pScore(K, b, i, me) * 1.15 + pScore(K, b, i, op);
         let L = C.map((i) => [sc(i) * (l === 1 ? 0.35 + r() : l === 2 ? 0.85 + r() * 0.3 : 1) + r(), i]).sort((a, z) => z[0] - a[0]);
         if (l < 3 || L[0][0] > 9e4) return { i: L[0][1] };
-        const bi = pSearch(b, me, L.slice(0, 14).map((e) => e[1]), ms || 450);
-        return { i: bi };
+        return { i: pSearch(K, b, me, L.slice(0, 14).map((e) => e[1]), ms || 450) };
       }
     };
     var C4 = (() => {
@@ -2966,7 +2966,7 @@ var require_room = __commonJS({
 var { G, ORDER } = require_rules();
 var slovnik = require_slovnik();
 var { Room } = require_room();
-var VERZE = "1.6";
+var VERZE = "1.7";
 var MIN = 1;
 var rooms = /* @__PURE__ */ new Map();
 var users = /* @__PURE__ */ new Map();
@@ -2989,7 +2989,8 @@ var cleanName = (n) => {
   return Array.from(n).slice(0, 14).join("") || "Hráč";
 };
 var NEW = { bomba: 5, obesenec: 7, zatarasy: 6 };
-var knows = (u, g) => !NEW[g] || u.c >= NEW[g];
+var since = (g, o) => Math.max(NEW[g] || 0, g === "piskvorky" && o && o.w && o.w !== 5 ? 8 : 0);
+var knows = (u, g, o) => !since(g, o) || u.c >= since(g, o);
 var OLD = "Tuhle hru umí až novější verze. Aktualizuj Partii v nastavení.";
 var SLOVA = process.env.PARTIE_SLOVA || "https://raw.githubusercontent.com/matykakh/sklarna-aktualizace/main/partie/slova-1.bin";
 var sT = null;
@@ -3009,8 +3010,22 @@ var getSlova = async () => {
 };
 getSlova();
 var okGame = (g) => typeof g === "string" && Object.prototype.hasOwnProperty.call(G, g);
-function mkRoom(game, pub, auto) {
-  const c = code(), r = new Room({ code: c, game, pub, auto, timed: true, botMs: 25, send, empty: () => rooms.delete(c), kicked: (m) => {
+var clean = (g, o) => {
+  const r = {};
+  for (const d of G[g].opts || []) {
+    const v = o && typeof o === "object" ? o[d.k] : void 0;
+    if (d.v.some((x) => x[0] === v)) r[d.k] = v;
+  }
+  return r;
+};
+var same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+var full = (g, o) => {
+  const r = clean(g, o);
+  for (const d of G[g].opts || []) if (r[d.k] === void 0) r[d.k] = d.d;
+  return r;
+};
+function mkRoom(game, pub, auto, opt) {
+  const c = code(), r = new Room({ code: c, game, opt: { [game]: clean(game, opt) }, pub, auto, timed: true, botMs: 25, send, empty: () => rooms.delete(c), kicked: (m) => {
     m.room = null;
   } });
   rooms.set(c, r);
@@ -3021,9 +3036,9 @@ function lob(u0) {
   let on = 0;
   for (const u of users.values()) if (u.ws) on++;
   const list = [];
-  for (const r of rooms.values()) if (knows(u0, r.game) && r.pub && r.st === "wait" && r.humans().length && r.mem.length < r.cap()) {
+  for (const r of rooms.values()) if (knows(u0, r.game, r.opts()) && r.pub && r.st === "wait" && r.humans().length && r.mem.length < r.cap()) {
     w[r.game] = (w[r.game] || 0) + 1;
-    if (list.length < 30) list.push({ c: r.code, g: r.game, n: r.mem.length, m: r.cap(), h: r.host().name, a: r.host().av });
+    if (list.length < 30) list.push({ c: r.code, g: r.game, n: r.mem.length, m: r.cap(), h: r.host().name, a: r.host().av, v: r.g.first ? r.g.opts[0].v.filter((x) => x[0] === r.opts()[r.g.opts[0].k])[0][1] : void 0 });
   }
   return { t: "lob", on, w, list };
 }
@@ -3042,7 +3057,7 @@ var lt = setInterval(() => {
 }, 2e3);
 lt.unref();
 function enter(u, r) {
-  if (!knows(u, r.game)) return send(u, { t: "err", msg: OLD });
+  if (!knows(u, r.game, r.opts())) return send(u, { t: "err", msg: OLD });
   const e = r.join(u);
   if (e) return send(u, { t: "err", msg: e });
   u.room = r;
@@ -3103,18 +3118,18 @@ function onMsg(ws, x) {
       if (!knows(u, x.g)) return send(u, { t: "err", msg: OLD });
       leaveQ(u);
       if (rooms.size >= MAXR) return send(u, { t: "err", msg: "Všechny stoly jsou obsazené." });
-      return enter(u, mkRoom(x.g, !!x.pub, false));
+      return enter(u, mkRoom(x.g, !!x.pub, false, x.o));
     case "quick": {
       if (!okGame(x.g)) return;
       if (!knows(u, x.g)) return send(u, { t: "err", msg: OLD });
       leaveQ(u);
       let b = null;
-      for (const r of rooms.values()) if (r.pub && r.game === x.g && r.st === "wait" && r.mem.length < r.cap() && r.humans().some((m) => m.on)) {
+      for (const r of rooms.values()) if (r.pub && r.game === x.g && (!G[x.g].first || same(r.opts(), full(x.g, x.o))) && r.st === "wait" && r.mem.length < r.cap() && r.humans().some((m) => m.on)) {
         if (!b || r.mem.length > b.mem.length) b = r;
       }
       if (!b) {
         if (rooms.size >= MAXR) return send(u, { t: "err", msg: "Všechny stoly jsou obsazené." });
-        b = mkRoom(x.g, true, true);
+        b = mkRoom(x.g, true, true, x.o);
       }
       return enter(u, b);
     }
@@ -3129,8 +3144,18 @@ function onMsg(ws, x) {
       return leave(u);
     case "game":
       if (u.room && okGame(x.g)) {
-        const o = u.room.humans().filter((m) => !knows(m, x.g))[0];
+        const o = u.room.humans().filter((m) => !knows(m, x.g, full(x.g, u.room.opt[x.g])))[0];
         if (o) return send(u, { t: "err", msg: o === u ? OLD : o.name + " má starší verzi hry a tuhle neumí." });
+        u.room.act(u, x);
+      }
+      return;
+    case "opt":
+      if (u.room && typeof x.k === "string") {
+        const o = u.room.humans().filter((m) => !knows(m, u.room.game, { [x.k]: x.v }))[0];
+        if (o) {
+          send(u, { t: "err", msg: o.name + " má starší verzi hry a tuhle velikost neumí." });
+          return u.room.tell();
+        }
         u.room.act(u, x);
       }
       return;
