@@ -1,11 +1,11 @@
 {
- "code": 11,
- "name": "1.10",
- "file": "Partie-1.10.apk",
+ "code": 12,
+ "name": "1.11",
+ "file": "Partie-1.11.apk",
  "size": 1024900,
- "sha256": "980f7a7d4945da6f2397847f7395ce0a25ce03f34cb786c03b0974195fb3b8a2",
+ "sha256": "f6234f38212a5eb07511ffcf9049d729c37ff5a587736550c2b49ecf634b47cd",
  "news": [
-  "Klidná hudba na pozadí",
-  "V nastavení jsou posuvníky zvlášť na hudbu a na zvuky"
+  "Oběšenec: za trefu jen jedno písmeno navíc, pak hraje další",
+  "Oběšenec: boti hádají jako lidé a neznají všechna slova"
  ]
 }

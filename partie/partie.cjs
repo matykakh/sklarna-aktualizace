@@ -2314,6 +2314,7 @@ var require_obesenec = __commonJS({
     var plain = (w) => w.split("").map(base).join("").toUpperCase();
     var AZ = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
     var MAXX = 8;
+    var ROW = 2;
     var ROUNDS = [3, 5, 8];
     function next(s) {
       s.rn++;
@@ -2323,6 +2324,7 @@ var require_obesenec = __commonJS({
       s.cat = q[1];
       s.g = "";
       s.x = 0;
+      s.run = 0;
       s.t = (s.st + s.rn - 1) % s.n;
     }
     var openAll = (s) => plain(s.w).split("").every((c) => s.g.indexOf(c) >= 0);
@@ -2340,7 +2342,11 @@ var require_obesenec = __commonJS({
     function miss(s, p, n) {
       s.x = Math.min(MAXX, s.x + n);
       if (s.x >= MAXX) done(s, -1);
-      else s.t = (p + 1) % s.n;
+      else turn(s, p);
+    }
+    function turn(s, p) {
+      s.run = 0;
+      s.t = (p + 1) % s.n;
     }
     G2.obesenec = {
       name: "Oběšenec",
@@ -2352,7 +2358,7 @@ var require_obesenec = __commonJS({
       init(n, rnd, now, o) {
         const q = o && o.opt || {}, z = [];
         for (let i = 0; i < n; i++) z.push(0);
-        const s = { n, t: 0, st: 0, rn: 0, R: ROUNDS.indexOf(q.k) >= 0 ? q.k : 5, sc: z.slice(), x: 0, deck: [], rnd, ev: [], end: null };
+        const s = { n, t: 0, st: 0, rn: 0, R: ROUNDS.indexOf(q.k) >= 0 ? q.k : 5, sc: z.slice(), x: 0, run: 0, deck: [], rnd, ev: [], end: null };
         next(s);
         return s;
       },
@@ -2372,7 +2378,7 @@ var require_obesenec = __commonJS({
             if (openAll(s)) {
               s.sc[p] += 2;
               done(s, p);
-            }
+            } else if (++s.run >= ROW) turn(s, p);
           } else miss(s, p, 1);
           return true;
         }
@@ -2391,30 +2397,38 @@ var require_obesenec = __commonJS({
       },
       view(s) {
         const W = plain(s.w);
-        return { n: s.n, t: s.t, rn: s.rn, R: s.R, cat: s.cat, m: s.w.split("").map((c, i) => s.g.indexOf(W[i]) >= 0 ? c.toUpperCase() : ""), g: s.g, bad: s.g.split("").filter((c) => W.indexOf(c) < 0).join(""), sc: s.sc, x: s.x, X: MAXX, ev: s.ev, end: s.end };
+        return { n: s.n, t: s.t, rn: s.rn, R: s.R, cat: s.cat, m: s.w.split("").map((c, i) => s.g.indexOf(W[i]) >= 0 ? c.toUpperCase() : ""), g: s.g, bad: s.g.split("").filter((c) => W.indexOf(c) < 0).join(""), sc: s.sc, run: s.run, x: s.x, X: MAXX, ev: s.ev, end: s.end };
       },
       wait(s) {
         return s.ev.some((e) => e.k === "word") ? 3300 : 700;
       },
+      /* Bot hádá jako člověk: nejdřív běžná písmena, teprve když je slovo trochu odkryté, zkouší si vzpomenout na slovo, a každý bot jich zná jen část. */
       bot(s, p, l, r) {
-        const W = plain(s.w), F = AZ.split("").filter((c) => s.g.indexOf(c) < 0), fr = "AEOINTSRVKLDUPMZCHYJBGFXWQ";
-        if (l === 1 || r() < [0, 1, 0.45, 0.08][l]) {
-          const o = fr.split("").filter((c) => F.indexOf(c) >= 0);
-          return { l: o[Math.min(o.length - 1, Math.floor(r() * r() * (l === 1 ? 14 : 9)))] };
-        }
-        const C = WORDS.filter((q) => {
-          if (q[1] !== s.cat || q[0].length !== s.w.length) return false;
+        const W = plain(s.w), F = AZ.split("").filter((c) => s.g.indexOf(c) < 0), o = "AEOINTSRVKLDUPMZCHYJBGFXWQ".split("").filter((c) => F.indexOf(c) >= 0), open = W.split("").filter((c) => s.g.indexOf(c) >= 0).length / W.length;
+        const guess = () => ({ l: o[Math.min(o.length - 1, Math.floor(Math.pow(r(), [0, 2, 2.2, 2.4][l]) * [0, 13, 11, 10][l]))] });
+        const warn = s.x >= 5;
+        if (open < (warn ? 0.15 : [0, 0.6, 0.4, 0.3][l]) || r() > (warn ? [0, 0.6, 0.85, 0.95] : [0, 0.3, 0.55, 0.8])[l]) return guess();
+        const know = (i) => {
+          let h = (i + 1) * 2654435761 ^ (p + 1) * 40503 ^ s.rn * 9176;
+          h ^= h >>> 13;
+          h = Math.imul(h, 1540483477);
+          return ((h ^ h >>> 15) >>> 0) / 4294967296 < [0, 0.35, 0.55, 0.8][l];
+        };
+        const C = WORDS.filter((q, i) => {
+          if (q[1] !== s.cat || q[0].length !== s.w.length || !know(i)) return false;
           const Q = plain(q[0]);
-          for (let i = 0; i < Q.length; i++) if ((s.g.indexOf(Q[i]) >= 0 || s.g.indexOf(W[i]) >= 0) && Q[i] !== W[i]) return false;
+          for (let k = 0; k < Q.length; k++) if ((s.g.indexOf(Q[k]) >= 0 || s.g.indexOf(W[k]) >= 0) && Q[k] !== W[k]) return false;
           return true;
         });
-        if (C.length === 1 && l === 3 && W.split("").filter((c) => s.g.indexOf(c) < 0).length > 1) return { w: C[0][0] };
-        let b = 0, bl = F[0];
+        if (!C.length) return guess();
+        if (l === 3 && C.length === 1 && open >= 0.5 && open < 0.85 && r() < 0.5) return { w: C[0][0] };
+        let b = 0, bl = o[0];
         for (const c of F) {
           let n = 0;
           for (const q of C) if (plain(q[0]).indexOf(c) >= 0) n++;
-          if (n + r() * 0.5 > b) {
-            b = n + r() * 0.5;
+          n += n ? r() * 0.5 : 0;
+          if (n > b) {
+            b = n;
             bl = c;
           }
         }
@@ -3002,7 +3016,7 @@ var require_room = __commonJS({
 var { G, ORDER } = require_rules();
 var slovnik = require_slovnik();
 var { Room } = require_room();
-var VERZE = "1.10";
+var VERZE = "1.11";
 var MIN = 1;
 var rooms = /* @__PURE__ */ new Map();
 var users = /* @__PURE__ */ new Map();
