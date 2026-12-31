@@ -2252,12 +2252,374 @@ var require_bomba = __commonJS({
   }
 });
 
+// srv/obesenec.js
+var require_obesenec = __commonJS({
+  "srv/obesenec.js"(exports2, module2) {
+    "use strict";
+    var R = require_rules();
+    var { G: G2, ORDER: ORDER2, shuffle } = R;
+    var RAW = {
+      "Zvíře": "žirafa krokodýl veverka ježek papoušek velbloud tučňák chobotnice klokan netopýr želva medvěd kobylka jezevec nosorožec hroch čmelák slepice kachna štika pstruh mravenec leopard chameleon lenochod plameňák beruška housenka racek vydra bobr lasička mlok krtek tuleň",
+      "Jídlo": "svíčková knedlík palačinka polévka okurka brambora rohlík čokoláda zmrzlina kapusta špagety jahoda broskev meruňka tvaroh řízek omeleta buchta perník kečup rajče pomeranč ananas česnek cibule hořčice lívance bramborák koblihy špenát borůvka koláč",
+      "Povolání": "hasič kuchař zedník učitelka řezník truhlář pilot lékař pekař instalatér kadeřnice zahradník knihovník malíř herec režisér novinář řidič elektrikář kominík hodinář archeolog programátor švadlena rybář lesník číšník veterinář soudce kovář",
+      "Město": "praha brno ostrava plzeň olomouc liberec pardubice zlín jihlava opava kladno teplice chomutov prostějov přerov kroměříž znojmo tábor písek trutnov šumperk beroun londýn paříž berlín řím vídeň madrid tokio budapešť varšava bratislava amsterdam",
+      "Doma": "lednička vysavač koberec pohovka záclona zrcadlo lampička polštář peřina hrnec pánvička vidlička lžička pračka žehlička kartáček ručník mýdlo budík klíče deštník šuplík knihovna televize skříň postel květináč zásuvka svíčka smeták lopatka",
+      "Příroda": "vodopád duha bouřka sněhulák jeskyně ostrov sopka mlha blesk potok rybník louka pralesy poušť ledovec pampeliška kapradina slunečnice borovice bříza kaštan šiška mraveniště vichřice jezero kopretina rákosí skála údolí pramen",
+      "Sport": "fotbal hokej florbal tenis volejbal plavání lyžování šerm judo golf veslování cyklistika gymnastika házená atletika boxování basketbal badminton kuželky lukostřelba horolezectví brankář rozhodčí medaile stadion trenér šachovnice bruslení skateboard",
+      "Doprava": "tramvaj trolejbus letadlo vrtulník ponorka motorka koloběžka náklaďák autobus vlak lokomotiva plachetnice raketa bicykl traktor metro křižovatka semafor dálnice nádraží letiště přístav lanovka karavan sanitka volant převodovka jízdenka tunel",
+      "Oblečení": "kalhoty tričko ponožky rukavice čepice šála mikina svetr bunda kabát sukně kravata pásek boty sandály holínky pyžamo župan plavky kšiltovka košile vesta zástěra punčochy knoflík kapuce rukáv podpatek tkanička",
+      "Škola": "tabule penál sešit pravítko tužka guma kružítko učebnice vysvědčení přestávka matematika zeměpis dějepis chemie fyzika přírodopis lavice aktovka rozvrh zvonek diktát slohovka tělocvik prázdniny kalkulačka ořezávátko písmeno násobilka",
+      "Hudba": "kytara housle klavír bubny flétna trubka harfa saxofon varhany kontrabas mikrofon sluchátka koncert orchestr dirigent písnička refrén noty kapela zpěvačka xylofon triangl akordeon opera sbor rytmus melodie struna",
+      "Pohádka": "princezna drak čaroděj čarodějnice vodník perníková chaloupka ježibaba trpaslík zámek království popelka rytíř skřítek obr zlatovláska kouzelník koště hejkal poklad plášť jednorožec polednice víla rusalka loupežník strašidlo koruna"
+    };
+    var WORDS = [];
+    for (const k in RAW) for (const w of RAW[k].split(" ")) WORDS.push([w, k]);
+    var base = (c) => c.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    var plain = (w) => w.split("").map(base).join("").toUpperCase();
+    var AZ = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    var LIVES = 5;
+    var ROUNDS = [3, 5, 8];
+    function next(s) {
+      s.rn++;
+      if (!s.deck.length) s.deck = shuffle(WORDS.map((_, i) => i), s.rnd);
+      const q = WORDS[s.deck.pop()];
+      s.w = q[0];
+      s.cat = q[1];
+      s.g = "";
+      s.lv = s.lv.map(() => LIVES);
+      s.t = (s.st + s.rn - 1) % s.n;
+    }
+    var openAll = (s) => plain(s.w).split("").every((c) => s.g.indexOf(c) >= 0);
+    function done(s, by) {
+      const e = { k: "word", w: s.w, cat: s.cat, by };
+      s.ev.push(e);
+      if (s.rn >= s.R) {
+        const m = Math.max.apply(null, s.sc), w = [];
+        s.sc.forEach((v, i) => {
+          if (v === m) w.push(i);
+        });
+        s.end = { w: w.length === s.n ? [] : w, why: "Body " + s.sc.join(" : ") };
+      } else next(s);
+    }
+    function pass(s, p) {
+      for (let i = 1; i <= s.n; i++) {
+        const q = (p + i) % s.n;
+        if (s.lv[q] > 0) {
+          s.t = q;
+          return;
+        }
+      }
+      done(s, -1);
+    }
+    G2.obesenec = {
+      name: "Oběšenec",
+      min: 2,
+      max: 4,
+      tt: 30,
+      LIVES,
+      opts: [{ k: "k", name: "Počet slov", v: [[3, "3"], [5, "5"], [8, "8"]], d: 5 }],
+      init(n, rnd, now, o) {
+        const q = o && o.opt || {}, z = [];
+        for (let i = 0; i < n; i++) z.push(0);
+        const s = { n, t: 0, st: 0, rn: 0, R: ROUNDS.indexOf(q.k) >= 0 ? q.k : 5, sc: z.slice(), lv: z.slice(), deck: [], rnd, ev: [], end: null };
+        next(s);
+        return s;
+      },
+      moves(s) {
+        return AZ.split("").filter((c) => s.g.indexOf(c) < 0).map((l) => ({ l }));
+      },
+      mv(s, p, m) {
+        if (s.t !== p || s.end) return false;
+        const W = plain(s.w);
+        if (typeof m.l === "string") {
+          if (m.l.length !== 1 || AZ.indexOf(m.l) < 0 || s.g.indexOf(m.l) >= 0) return false;
+          s.g += m.l;
+          const n = W.split(m.l).length - 1;
+          s.ev = [{ k: "let", p, l: m.l, n }];
+          if (n) {
+            s.sc[p] += n;
+            if (openAll(s)) {
+              s.sc[p] += 2;
+              done(s, p);
+            }
+          } else {
+            s.lv[p]--;
+            pass(s, p);
+          }
+          return true;
+        }
+        if (typeof m.w !== "string" || !m.w.trim() || m.w.length > 30) return false;
+        const ok = plain(m.w.trim()) === W;
+        if (ok) {
+          const n = W.split("").filter((c) => s.g.indexOf(c) < 0).length;
+          s.sc[p] += n + 2;
+          s.ev = [{ k: "full", p, ok: 1 }];
+          done(s, p);
+        } else {
+          s.lv[p] = Math.max(0, s.lv[p] - 2);
+          s.ev = [{ k: "full", p, ok: 0, w: m.w.trim().toLowerCase().slice(0, 16) }];
+          pass(s, p);
+        }
+        return true;
+      },
+      view(s) {
+        const W = plain(s.w);
+        return { n: s.n, t: s.t, rn: s.rn, R: s.R, cat: s.cat, m: s.w.split("").map((c, i) => s.g.indexOf(W[i]) >= 0 ? c.toUpperCase() : ""), g: s.g, bad: s.g.split("").filter((c) => W.indexOf(c) < 0).join(""), sc: s.sc, lv: s.lv, ev: s.ev, end: s.end };
+      },
+      wait(s) {
+        return s.ev.some((e) => e.k === "word") ? 2900 : 700;
+      },
+      bot(s, p, l, r) {
+        const W = plain(s.w), F = AZ.split("").filter((c) => s.g.indexOf(c) < 0), fr = "AEOINTSRVKLDUPMZCHYJBGFXWQ";
+        if (l === 1 || r() < [0, 1, 0.45, 0.08][l]) {
+          const o = fr.split("").filter((c) => F.indexOf(c) >= 0);
+          return { l: o[Math.min(o.length - 1, Math.floor(r() * r() * (l === 1 ? 14 : 9)))] };
+        }
+        const C = WORDS.filter((q) => {
+          if (q[1] !== s.cat || q[0].length !== s.w.length) return false;
+          const Q = plain(q[0]);
+          for (let i = 0; i < Q.length; i++) if ((s.g.indexOf(Q[i]) >= 0 || s.g.indexOf(W[i]) >= 0) && Q[i] !== W[i]) return false;
+          return true;
+        });
+        if (C.length === 1 && l === 3 && W.split("").filter((c) => s.g.indexOf(c) < 0).length > 1) return { w: C[0][0] };
+        let b = 0, bl = F[0];
+        for (const c of F) {
+          let n = 0;
+          for (const q of C) if (plain(q[0]).indexOf(c) >= 0) n++;
+          if (n + r() * 0.5 > b) {
+            b = n + r() * 0.5;
+            bl = c;
+          }
+        }
+        return { l: bl };
+      }
+    };
+    if (ORDER2.indexOf("obesenec") < 0) ORDER2.splice(4, 0, "obesenec");
+    module2.exports = { WORDS, plain };
+  }
+});
+
+// srv/zatarasy.js
+var require_zatarasy = __commonJS({
+  "srv/zatarasy.js"(exports2, module2) {
+    "use strict";
+    var R = require_rules();
+    var { G: G2, ORDER: ORDER2 } = R;
+    var N = 9;
+    var M = 8;
+    var SIDE = { 2: [0, 2], 3: [0, 1, 2], 4: [0, 1, 2, 3] };
+    var START = [76, 36, 4, 44];
+    var WALLS = { 2: 10, 3: 7, 4: 5 };
+    var DD = [[-1, 0], [0, 1], [1, 0], [0, -1]];
+    var goal = (side, i) => side === 0 ? i < 9 : side === 2 ? i > 71 : side === 1 ? i % 9 === 8 : i % 9 === 0;
+    var H = (s, r, c) => r >= 0 && c >= 0 && r < M && c < M && s.h[r * M + c] >= 0;
+    var Vv = (s, r, c) => r >= 0 && c >= 0 && r < M && c < M && s.v[r * M + c] >= 0;
+    var open = (s, r, c, d) => {
+      const y = r + DD[d][0], x = c + DD[d][1];
+      if (y < 0 || x < 0 || y >= N || x >= N) return false;
+      if (d === 0) return !H(s, r - 1, c) && !H(s, r - 1, c - 1);
+      if (d === 2) return !H(s, r, c) && !H(s, r, c - 1);
+      if (d === 1) return !Vv(s, r, c) && !Vv(s, r - 1, c);
+      return !Vv(s, r, c - 1) && !Vv(s, r - 1, c - 1);
+    };
+    function path(s, p, from) {
+      const st = from === void 0 ? s.p[p] : from, prev = new Int16Array(81).fill(-2), q = [st];
+      prev[st] = -1;
+      const sd = s.sd[p];
+      for (let h = 0; h < q.length; h++) {
+        const i = q[h];
+        if (goal(sd, i)) {
+          const o = [];
+          let k = i;
+          while (k !== st) {
+            o.push(k);
+            k = prev[k];
+          }
+          return o.reverse();
+        }
+        const r = i / N | 0, c = i % N;
+        for (let d = 0; d < 4; d++) if (open(s, r, c, d)) {
+          const j = i + DD[d][0] * N + DD[d][1];
+          if (prev[j] === -2) {
+            prev[j] = i;
+            q.push(j);
+          }
+        }
+      }
+      return null;
+    }
+    function steps(s, p) {
+      const i = s.p[p], r = i / N | 0, c = i % N, o = [], occ = (j) => s.p.some((x, k) => k !== p && x === j);
+      for (let d = 0; d < 4; d++) {
+        if (!open(s, r, c, d)) continue;
+        const y = r + DD[d][0], x = c + DD[d][1], j = y * N + x;
+        if (!occ(j)) {
+          o.push(j);
+          continue;
+        }
+        const j2 = j + DD[d][0] * N + DD[d][1];
+        if (open(s, y, x, d) && !occ(j2)) o.push(j2);
+        else for (const e of [(d + 1) % 4, (d + 3) % 4]) {
+          const j3 = j + DD[e][0] * N + DD[e][1];
+          if (open(s, y, x, e) && !occ(j3)) o.push(j3);
+        }
+      }
+      return o.filter((x, k) => o.indexOf(x) === k);
+    }
+    function fits(s, hor, k) {
+      const r = k / M | 0, c = k % M;
+      return hor ? !H(s, r, c) && !H(s, r, c - 1) && !H(s, r, c + 1) && !Vv(s, r, c) : !Vv(s, r, c) && !Vv(s, r - 1, c) && !Vv(s, r + 1, c) && !H(s, r, c);
+    }
+    function wallOk(s, p, hor, k) {
+      if (s.wl[p] < 1 || !(k % 1 === 0) || k < 0 || k > 63 || !fits(s, hor, k)) return false;
+      const A = hor ? s.h : s.v;
+      A[k] = p;
+      let ok = true;
+      for (let q = 0; q < s.n && ok; q++) if (!path(s, q)) ok = false;
+      A[k] = -1;
+      return ok;
+    }
+    var fill = (n, v) => {
+      const a = [];
+      for (let i = 0; i < n; i++) a.push(v);
+      return a;
+    };
+    G2.zatarasy = {
+      name: "Zátarasy",
+      min: 2,
+      max: 4,
+      tt: 60,
+      steps,
+      wallOk,
+      open,
+      init(n) {
+        const sd = SIDE[n];
+        return { n, t: 0, sd, p: sd.map((x) => START[x]), wl: fill(n, WALLS[n]), h: fill(64, -1), v: fill(64, -1), c: 0, last: null, ev: [], end: null };
+      },
+      moves(s) {
+        const o = steps(s, s.t).map((to) => ({ to }));
+        for (let k = 0; k < 64; k++) {
+          if (wallOk(s, s.t, true, k)) o.push({ h: k });
+          if (wallOk(s, s.t, false, k)) o.push({ v: k });
+        }
+        return o;
+      },
+      mv(s, p, m) {
+        if (s.t !== p || s.end) return false;
+        if (typeof m.to === "number") {
+          if (steps(s, p).indexOf(m.to) < 0) return false;
+          s.ev = [{ k: "mv", p, f: s.p[p], t: m.to }];
+          s.p[p] = m.to;
+          if (goal(s.sd[p], m.to)) {
+            s.end = { w: [p], why: "Figurka je v cíli" };
+            return true;
+          }
+        } else {
+          const hor = typeof m.h === "number", k = hor ? m.h : m.v;
+          if (typeof k !== "number" || !wallOk(s, p, hor, k)) return false;
+          (hor ? s.h : s.v)[k] = p;
+          s.wl[p]--;
+          s.ev = [{ k: "wall", p, h: hor ? 1 : 0, i: k }];
+        }
+        s.c++;
+        s.t = (p + 1) % s.n;
+        if (!steps(s, s.t).length && s.wl[s.t] < 1) s.t = (s.t + 1) % s.n;
+        if (s.c >= 110 * s.n) {
+          const d = s.p.map((_, q) => path(s, q).length), mn = Math.min.apply(null, d), w = [];
+          d.forEach((x, q) => {
+            if (x === mn) w.push(q);
+          });
+          s.end = { w: w.length === s.n ? [] : w, why: "Moc dlouhá hra, vyhrává nejblíž cíli" };
+        }
+        return true;
+      },
+      bot(s, p, l, r, ms) {
+        const S = { n: s.n, sd: s.sd, p: s.p.slice(), wl: s.wl.slice(), h: s.h.slice(), v: s.v.slice() }, len = (q) => path(S, q).length;
+        const val = (me) => {
+          let o = 99;
+          for (let q = 0; q < S.n; q++) if (q !== me) o = Math.min(o, len(q) + ((q - me + S.n) % S.n - 1) * 0.3);
+          const a = len(me);
+          return a === 0 ? 1e3 : o <= 0 ? -1e3 : o - a * 1.05 + S.wl[me] * 0.12;
+        };
+        const cand = (me) => {
+          const o = steps(S, me).map((to) => ({ to }));
+          if (S.wl[me]) {
+            let b = -1, bd = 99;
+            for (let q = 0; q < S.n; q++) if (q !== me) {
+              const d = len(q);
+              if (d < bd) {
+                bd = d;
+                b = q;
+              }
+            }
+            const P = [S.p[b]].concat(path(S, b)).slice(0, 7), seen = {};
+            for (let i = 0; i + 1 < P.length; i++) {
+              const a = P[i], z = P[i + 1], r0 = a / N | 0, c0 = a % N, r1 = z / N | 0, c1 = z % N, hor = c0 === c1, R0 = Math.min(r0, r1), C0 = Math.min(c0, c1);
+              for (const g of [0, 1]) {
+                const y = hor ? R0 : R0 - g, x = hor ? C0 - g : C0;
+                if (y < 0 || x < 0 || y > 7 || x > 7) continue;
+                const k = y * M + x, id = (hor ? "h" : "v") + k;
+                if (!seen[id]) {
+                  seen[id] = 1;
+                  if (wallOk(S, me, hor, k)) o.push(hor ? { h: k } : { v: k });
+                }
+              }
+            }
+          }
+          return o;
+        };
+        const go = (me, m, f) => {
+          if (m.to !== void 0) {
+            const a = S.p[me];
+            S.p[me] = m.to;
+            const x2 = f();
+            S.p[me] = a;
+            return x2;
+          }
+          const A = m.h !== void 0 ? S.h : S.v, k = m.h !== void 0 ? m.h : m.v;
+          A[k] = me;
+          S.wl[me]--;
+          const x = f();
+          A[k] = -1;
+          S.wl[me]++;
+          return x;
+        };
+        const L = cand(p);
+        if (!L.length) return G2.zatarasy.moves(s)[0];
+        const nz = [0, 2.6, 0.8, 0.05][l], deep = l === 3 && (ms || 0) > 100, end = Date.now() + (ms || 25);
+        let bv = -1e9, bm = L[0];
+        const nx = (p + 1) % S.n;
+        const E = L.map((m) => [go(p, m, () => val(p)), m]).sort((a, b) => b[0] - a[0]);
+        for (const e of E.slice(0, deep ? 12 : 99)) {
+          let v = e[0];
+          if (v < 900 && deep && Date.now() < end) v = go(p, e[1], () => {
+            let w = 1e9;
+            for (const m of cand(nx)) w = Math.min(w, go(nx, m, () => val(p)));
+            return w;
+          });
+          if (e[1].to !== void 0 && l === 1) v += 0.6;
+          v += (r() - 0.5) * 2 * nz;
+          if (v > bv) {
+            bv = v;
+            bm = e[1];
+          }
+        }
+        return bm;
+      }
+    };
+    if (ORDER2.indexOf("zatarasy") < 0) ORDER2.splice(6, 0, "zatarasy");
+    module2.exports = { path, steps, fits };
+  }
+});
+
 // srv/room.js
 var require_room = __commonJS({
   "srv/room.js"(exports2, module2) {
     "use strict";
     var { G: G2 } = require_rules();
     require_bomba();
+    require_obesenec();
+    require_zatarasy();
     var safe = (f) => () => {
       try {
         f();
@@ -2613,7 +2975,7 @@ var require_room = __commonJS({
 var { G, ORDER } = require_rules();
 var slovnik = require_slovnik();
 var { Room } = require_room();
-var VERZE = "1.4";
+var VERZE = "1.5";
 var MIN = 1;
 var rooms = /* @__PURE__ */ new Map();
 var users = /* @__PURE__ */ new Map();
@@ -2635,7 +2997,7 @@ var cleanName = (n) => {
   n = String(n || "").replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202f\u2060-\u206f<>]/g, "").replace(/\s+/g, " ").trim();
   return Array.from(n).slice(0, 14).join("") || "Hráč";
 };
-var NEW = { bomba: 5 };
+var NEW = { bomba: 5, obesenec: 6, zatarasy: 6 };
 var knows = (u, g) => !NEW[g] || u.c >= NEW[g];
 var OLD = "Tuhle hru umí až novější verze. Aktualizuj Partii v nastavení.";
 var SLOVA = process.env.PARTIE_SLOVA || "https://raw.githubusercontent.com/matykakh/sklarna-aktualizace/main/partie/slova-1.bin";

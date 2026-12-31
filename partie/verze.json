@@ -1,11 +1,12 @@
 {
- "code": 5,
- "name": "1.4",
- "file": "Partie-1.4.apk",
- "size": 1012612,
- "sha256": "0c39a1ac27c498c1c86841a4a6306061ac96e76dbfe8973405957bbeea352e87",
+ "code": 6,
+ "name": "1.5",
+ "file": "Partie-1.5.apk",
+ "size": 1020804,
+ "sha256": "57180b79f1cb6c9302d4bf1ce0f7ade9512f4b5f56ab308e607bbdb74fc6ae07",
  "news": [
-  "Nová hra Bomba: napiš slovo se slabikou, než to bouchne",
-  "Světelné motorky se řídí souvislým tažením, prst nemusíš zvedat"
+  "Nová hra Oběšenec: hádejte slovo po písmenkách, chyba praskne balonek",
+  "Nová desková hra Zátarasy: doběhni na druhou stranu a soupeřům stav zdi",
+  "Vyhledávání her, hvězdička pro oblíbené a políčko Oblíbené nahoře"
  ]
 }
