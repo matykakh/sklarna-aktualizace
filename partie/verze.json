@@ -1,11 +1,10 @@
 {
- "code": 13,
- "name": "1.12",
- "file": "Partie-1.12.apk",
+ "code": 14,
+ "name": "2.2",
+ "file": "Partie-2.2.apk",
  "size": 1024900,
- "sha256": "0bacbd59d778e27cf3833a707af41e18437e08d3061cb3d6d0b8f306dcc60ea0",
+ "sha256": "0c8f64966caf00b438d8b6f215802f5dfdbfc15507bc999c82f9a9ef9dff30c1",
  "news": [
-  "Oběšenec: boti jsou chytřejší, čím víc písmen je odkryto, tím spíš slovo poznají",
-  "Oběšenec: boti umí říct celé slovo naráz"
+  "Nové číslování verzí: 1.12 je teď 2.2, ve hře se nic nemění"
  ]
 }
