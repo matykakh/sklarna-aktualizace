@@ -1,11 +1,11 @@
 {
- "code": 10,
- "name": "1.9",
- "file": "Partie-1.9.apk",
+ "code": 11,
+ "name": "1.10",
+ "file": "Partie-1.10.apk",
  "size": 1024900,
- "sha256": "745a53d5f5d38fede99429d253ba6259493b95f8150f2f64ce4245388f3a8765",
+ "sha256": "980f7a7d4945da6f2397847f7395ce0a25ce03f34cb786c03b0974195fb3b8a2",
  "news": [
-  "Pexeso: neshodné kartičky se po dvou sekundách samy otočí zpátky",
-  "Pexeso: boti si pamatují spíš jako lidé a mají limit dvojic za sebou"
+  "Klidná hudba na pozadí",
+  "V nastavení jsou posuvníky zvlášť na hudbu a na zvuky"
  ]
 }
