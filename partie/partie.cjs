@@ -2277,7 +2277,7 @@ var require_obesenec = __commonJS({
     var base = (c) => c.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     var plain = (w) => w.split("").map(base).join("").toUpperCase();
     var AZ = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-    var LIVES = 5;
+    var MAXX = 8;
     var ROUNDS = [3, 5, 8];
     function next(s) {
       s.rn++;
@@ -2286,12 +2286,12 @@ var require_obesenec = __commonJS({
       s.w = q[0];
       s.cat = q[1];
       s.g = "";
-      s.lv = s.lv.map(() => LIVES);
+      s.x = 0;
       s.t = (s.st + s.rn - 1) % s.n;
     }
     var openAll = (s) => plain(s.w).split("").every((c) => s.g.indexOf(c) >= 0);
     function done(s, by) {
-      const e = { k: "word", w: s.w, cat: s.cat, by };
+      const e = { k: "word", w: s.w, cat: s.cat, by, x: s.x };
       s.ev.push(e);
       if (s.rn >= s.R) {
         const m = Math.max.apply(null, s.sc), w = [];
@@ -2301,27 +2301,22 @@ var require_obesenec = __commonJS({
         s.end = { w: w.length === s.n ? [] : w, why: "Body " + s.sc.join(" : ") };
       } else next(s);
     }
-    function pass(s, p) {
-      for (let i = 1; i <= s.n; i++) {
-        const q = (p + i) % s.n;
-        if (s.lv[q] > 0) {
-          s.t = q;
-          return;
-        }
-      }
-      done(s, -1);
+    function miss(s, p, n) {
+      s.x = Math.min(MAXX, s.x + n);
+      if (s.x >= MAXX) done(s, -1);
+      else s.t = (p + 1) % s.n;
     }
     G2.obesenec = {
       name: "Oběšenec",
       min: 2,
       max: 4,
       tt: 30,
-      LIVES,
+      MAXX,
       opts: [{ k: "k", name: "Počet slov", v: [[3, "3"], [5, "5"], [8, "8"]], d: 5 }],
       init(n, rnd, now, o) {
         const q = o && o.opt || {}, z = [];
         for (let i = 0; i < n; i++) z.push(0);
-        const s = { n, t: 0, st: 0, rn: 0, R: ROUNDS.indexOf(q.k) >= 0 ? q.k : 5, sc: z.slice(), lv: z.slice(), deck: [], rnd, ev: [], end: null };
+        const s = { n, t: 0, st: 0, rn: 0, R: ROUNDS.indexOf(q.k) >= 0 ? q.k : 5, sc: z.slice(), x: 0, deck: [], rnd, ev: [], end: null };
         next(s);
         return s;
       },
@@ -2342,10 +2337,7 @@ var require_obesenec = __commonJS({
               s.sc[p] += 2;
               done(s, p);
             }
-          } else {
-            s.lv[p]--;
-            pass(s, p);
-          }
+          } else miss(s, p, 1);
           return true;
         }
         if (typeof m.w !== "string" || !m.w.trim() || m.w.length > 30) return false;
@@ -2356,18 +2348,17 @@ var require_obesenec = __commonJS({
           s.ev = [{ k: "full", p, ok: 1 }];
           done(s, p);
         } else {
-          s.lv[p] = Math.max(0, s.lv[p] - 2);
           s.ev = [{ k: "full", p, ok: 0, w: m.w.trim().toLowerCase().slice(0, 16) }];
-          pass(s, p);
+          miss(s, p, 2);
         }
         return true;
       },
       view(s) {
         const W = plain(s.w);
-        return { n: s.n, t: s.t, rn: s.rn, R: s.R, cat: s.cat, m: s.w.split("").map((c, i) => s.g.indexOf(W[i]) >= 0 ? c.toUpperCase() : ""), g: s.g, bad: s.g.split("").filter((c) => W.indexOf(c) < 0).join(""), sc: s.sc, lv: s.lv, ev: s.ev, end: s.end };
+        return { n: s.n, t: s.t, rn: s.rn, R: s.R, cat: s.cat, m: s.w.split("").map((c, i) => s.g.indexOf(W[i]) >= 0 ? c.toUpperCase() : ""), g: s.g, bad: s.g.split("").filter((c) => W.indexOf(c) < 0).join(""), sc: s.sc, x: s.x, X: MAXX, ev: s.ev, end: s.end };
       },
       wait(s) {
-        return s.ev.some((e) => e.k === "word") ? 2900 : 700;
+        return s.ev.some((e) => e.k === "word") ? 3300 : 700;
       },
       bot(s, p, l, r) {
         const W = plain(s.w), F = AZ.split("").filter((c) => s.g.indexOf(c) < 0), fr = "AEOINTSRVKLDUPMZCHYJBGFXWQ";
@@ -2975,7 +2966,7 @@ var require_room = __commonJS({
 var { G, ORDER } = require_rules();
 var slovnik = require_slovnik();
 var { Room } = require_room();
-var VERZE = "1.5";
+var VERZE = "1.6";
 var MIN = 1;
 var rooms = /* @__PURE__ */ new Map();
 var users = /* @__PURE__ */ new Map();
@@ -2997,7 +2988,7 @@ var cleanName = (n) => {
   n = String(n || "").replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202f\u2060-\u206f<>]/g, "").replace(/\s+/g, " ").trim();
   return Array.from(n).slice(0, 14).join("") || "Hráč";
 };
-var NEW = { bomba: 5, obesenec: 6, zatarasy: 6 };
+var NEW = { bomba: 5, obesenec: 7, zatarasy: 6 };
 var knows = (u, g) => !NEW[g] || u.c >= NEW[g];
 var OLD = "Tuhle hru umí až novější verze. Aktualizuj Partii v nastavení.";
 var SLOVA = process.env.PARTIE_SLOVA || "https://raw.githubusercontent.com/matykakh/sklarna-aktualizace/main/partie/slova-1.bin";

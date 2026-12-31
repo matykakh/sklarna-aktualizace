@@ -1,12 +1,11 @@
 {
- "code": 6,
- "name": "1.5",
- "file": "Partie-1.5.apk",
- "size": 1020804,
- "sha256": "57180b79f1cb6c9302d4bf1ce0f7ade9512f4b5f56ab308e607bbdb74fc6ae07",
+ "code": 7,
+ "name": "1.6",
+ "file": "Partie-1.6.apk",
+ "size": 1024900,
+ "sha256": "fe1309807b6ec03a26eee22634b40e0ec600ce8f3bcb1a9fe5d980a7092d2b4e",
  "news": [
-  "Nová hra Oběšenec: hádejte slovo po písmenkách, chyba praskne balonek",
-  "Nová desková hra Zátarasy: doběhni na druhou stranu a soupeřům stav zdi",
-  "Vyhledávání her, hvězdička pro oblíbené a políčko Oblíbené nahoře"
+  "Oběšenec: místo balonků se tužkou kreslí bomba, po osmé chybě vybuchne",
+  "Chyby v Oběšenci jsou společné pro všechny hráče"
  ]
 }
