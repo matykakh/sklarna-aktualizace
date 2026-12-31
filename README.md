@@ -11,3 +11,5 @@ Novinky:
 ---
 
 Ve složce [partie](partie) leží druhá hra, **Partie**. Blok „Partie" na konci `sklarna.cjs` spouští její online část, při úpravách Sklárny ho nech být.
+
+Ve složce [kota313](kota313) leží třetí hra, **Kóta 313**. Na serveru nic nepotřebuje.
