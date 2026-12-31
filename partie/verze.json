@@ -1,13 +1,11 @@
 {
- "code": 15,
- "name": "2.3",
- "file": "Partie-2.3.apk",
+ "code": 16,
+ "name": "2.4",
+ "file": "Partie-2.4.apk",
  "size": 1770684,
- "sha256": "e008ef7ee5bd0c05d7ed59f738dfe722329e2a5626cfa9017830a4dda341390c",
+ "sha256": "75aa97fa91180fa2b71c5dac23f460e73019752454d73be4531d840e31726563",
  "news": [
-  "Celá hra je přepsaná do čistého Androidu a neběží už ve WebView. Vypadá stejně a má stejná pravidla.",
-  "Přezdívka, statistiky a oblíbené hry se převezmou samy.",
-  "Odveta na jednom telefonu už se nezasekne.",
-  "Při hledání hry jsou výsledky vidět i s klávesnicí."
+  "Světelné motorky se zase ovládají přejetím prstu.",
+  "Posouvání her na hlavní stránce už není přehnaně rychlé."
  ]
 }
