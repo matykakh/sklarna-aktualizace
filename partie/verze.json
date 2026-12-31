@@ -1,11 +1,11 @@
 {
- "code": 12,
- "name": "1.11",
- "file": "Partie-1.11.apk",
+ "code": 13,
+ "name": "1.12",
+ "file": "Partie-1.12.apk",
  "size": 1024900,
- "sha256": "f6234f38212a5eb07511ffcf9049d729c37ff5a587736550c2b49ecf634b47cd",
+ "sha256": "0bacbd59d778e27cf3833a707af41e18437e08d3061cb3d6d0b8f306dcc60ea0",
  "news": [
-  "Oběšenec: za trefu jen jedno písmeno navíc, pak hraje další",
-  "Oběšenec: boti hádají jako lidé a neznají všechna slova"
+  "Oběšenec: boti jsou chytřejší, čím víc písmen je odkryto, tím spíš slovo poznají",
+  "Oběšenec: boti umí říct celé slovo naráz"
  ]
 }

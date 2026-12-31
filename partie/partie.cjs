@@ -2402,26 +2402,39 @@ var require_obesenec = __commonJS({
       wait(s) {
         return s.ev.some((e) => e.k === "word") ? 3300 : 700;
       },
-      /* Bot hádá jako člověk: nejdřív běžná písmena, teprve když je slovo trochu odkryté, zkouší si vzpomenout na slovo, a každý bot jich zná jen část. */
+      /* Bot hádá jako člověk. Začíná běžnými písmeny, a čím víc je odkryto, tím víc slov ho napadne a tím spíš rovnou řekne celé slovo.
+         Kouká jen na to, co vidí všichni: téma, délku, odkrytá písmena a písmena, která tam nejsou. */
       bot(s, p, l, r) {
         const W = plain(s.w), F = AZ.split("").filter((c) => s.g.indexOf(c) < 0), o = "AEOINTSRVKLDUPMZCHYJBGFXWQ".split("").filter((c) => F.indexOf(c) >= 0), open = W.split("").filter((c) => s.g.indexOf(c) >= 0).length / W.length;
-        const guess = () => ({ l: o[Math.min(o.length - 1, Math.floor(Math.pow(r(), [0, 2, 2.2, 2.4][l]) * [0, 13, 11, 10][l]))] });
-        const warn = s.x >= 5;
-        if (open < (warn ? 0.15 : [0, 0.6, 0.4, 0.3][l]) || r() > (warn ? [0, 0.6, 0.85, 0.95] : [0, 0.3, 0.55, 0.8])[l]) return guess();
-        const know = (i) => {
-          let h = (i + 1) * 2654435761 ^ (p + 1) * 40503 ^ s.rn * 9176;
-          h ^= h >>> 13;
-          h = Math.imul(h, 1540483477);
-          return ((h ^ h >>> 15) >>> 0) / 4294967296 < [0, 0.35, 0.55, 0.8][l];
-        };
-        const C = WORDS.filter((q, i) => {
-          if (q[1] !== s.cat || q[0].length !== s.w.length || !know(i)) return false;
+        const guess = () => ({ l: o[Math.min(o.length - 1, Math.floor(Math.pow(r(), [0, 2, 2.3, 2.6][l]) * [0, 12, 10, 9][l]))] });
+        if (open < [0, 0.3, 0.25, 0.2][l]) return guess();
+        const fits = (q) => {
+          if (q[1] !== s.cat || q[0].length !== s.w.length) return false;
           const Q = plain(q[0]);
           for (let k = 0; k < Q.length; k++) if ((s.g.indexOf(Q[k]) >= 0 || s.g.indexOf(W[k]) >= 0) && Q[k] !== W[k]) return false;
           return true;
+        };
+        const kn = [0, 0.25, 0.37, 0.6][l] + [0, 0.55, 0.6, 0.45][l] * open, know = (i) => {
+          let h = (i + 1) * 2654435761 ^ (p + 1) * 40503 ^ s.rn * 9176;
+          h ^= h >>> 13;
+          h = Math.imul(h, 1540483477);
+          return ((h ^ h >>> 15) >>> 0) / 4294967296 < kn;
+        };
+        const all2 = [], C = [];
+        WORDS.forEach((q, i) => {
+          if (fits(q)) {
+            all2.push(q);
+            if (know(i)) C.push(q);
+          }
         });
-        if (!C.length) return guess();
-        if (l === 3 && C.length === 1 && open >= 0.5 && open < 0.85 && r() < 0.5) return { w: C[0][0] };
+        const sure = all2.length === 1, left = W.split("").filter((c) => s.g.indexOf(c) < 0).length;
+        if (C.length === 1 && (sure || s.x < MAXX - 2)) {
+          let q = (open - [0, 0.45, 0.38, 0.27][l]) * [0, 1, 1.2, 1.7][l];
+          if (sure && open >= 0.6) q = Math.max(q, [0, 0.4, 0.68, 0.95][l]);
+          if (left === 1) q = Math.max(q, 0.6);
+          if (r() < q) return { w: C[0][0] };
+        }
+        if (!C.length || r() > [0, 0.35, 0.47, 0.72][l] + [0, 0.5, 0.5, 0.28][l] * open) return guess();
         let b = 0, bl = o[0];
         for (const c of F) {
           let n = 0;
@@ -3016,7 +3029,7 @@ var require_room = __commonJS({
 var { G, ORDER } = require_rules();
 var slovnik = require_slovnik();
 var { Room } = require_room();
-var VERZE = "1.11";
+var VERZE = "1.12";
 var MIN = 1;
 var rooms = /* @__PURE__ */ new Map();
 var users = /* @__PURE__ */ new Map();
