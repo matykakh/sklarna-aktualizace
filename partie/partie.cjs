@@ -1594,25 +1594,29 @@ var require_rules = __commonJS({
       init(n, rnd) {
         const c = [];
         for (let i = 0; i < 18; i++) c.push(i, i);
-        return { n, t: 0, c: shuffle(c, rnd), got: fill(36, -1), up: [], sc: fill(n, 0), seen: [], ev: [], end: null };
+        return { n, t: 0, c: shuffle(c, rnd), got: fill(36, -1), up: [], sc: fill(n, 0), seen: [], k: 0, run: 0, rl: rnd(), mm: fill(n, 0).map(() => ({})), ev: [], end: null };
       },
       moves(s) {
         const o = [], u = s.up.length === 2 ? [] : s.up;
         for (let i = 0; i < 36; i++) if (s.got[i] < 0 && u.indexOf(i) < 0) o.push({ i });
         return o;
       },
-      mv(s, p, m) {
+      mv(s, p, m, rnd) {
+        rnd = rnd || Math.random;
         if (s.t !== p || !isInt(m.i, 0, 36) || s.got[m.i] >= 0) return false;
         if (s.up.length === 2) s.up = [];
         if (s.up.indexOf(m.i) >= 0) return false;
         s.up = s.up.concat(m.i);
         if (s.seen.indexOf(m.i) < 0) s.seen.push(m.i);
+        s.k++;
+        for (const q of s.mm) q[m.i] = [s.k, rnd()];
         s.ev = [{ k: "flip", i: m.i, p }];
         if (s.up.length === 2) {
           const a = s.up[0], z = s.up[1];
           if (s.c[a] === s.c[z]) {
             s.got[a] = s.got[z] = p;
             s.sc[p]++;
+            s.run++;
             s.up = [];
             s.ev.push({ k: "pair", a, z, p });
             if (s.got.every((g) => g >= 0)) {
@@ -1621,6 +1625,8 @@ var require_rules = __commonJS({
             }
           } else {
             s.t = (p + 1) % s.n;
+            s.run = 0;
+            s.rl = rnd();
             s.ev.push({ k: "no" });
           }
         }
@@ -1630,22 +1636,31 @@ var require_rules = __commonJS({
         const v = Object.assign({}, s);
         v.c = s.c.map((c, i) => s.got[i] >= 0 || s.up.indexOf(i) >= 0 ? c : -1);
         delete v.seen;
+        delete v.mm;
+        delete v.rl;
         return v;
       },
       wait(s) {
-        return s.ev.some((e) => e.k === "no") ? 1500 : s.ev.some((e) => e.k === "pair") ? 950 : 750;
+        return s.ev.some((e) => e.k === "no") ? 2350 : s.ev.some((e) => e.k === "pair") ? 950 : 750;
       },
+      /* Paměť jako u člověka: co viděl dávno nebo si nevšiml, to neví. Limit dvojic za sebou: lehká 2-3, střední 4-5, těžká 6-7. */
       bot(s, p, l, r) {
-        const mem = [0, 0.35, 0.65, 0.95][l], F = G2.pexeso.moves(s).map((m) => m.i), K = s.seen.filter((i) => s.got[i] < 0 && r() < mem), u = s.up.length === 1 ? s.up[0] : -1;
+        const F = G2.pexeso.moves(s).map((m) => m.i), u = s.up.length === 1 ? s.up[0] : -1, cap = [0, 2, 4, 6][l] + (s.rl < 0.6 ? 0 : 1), P = [0, 0.5, 0.74, 0.93][l], H = [1, 7, 15, 40][l];
+        const M = s.mm[p] || {}, mem = (i) => M[i] && M[i][1] < P * Math.exp(-(s.k - M[i][0]) / H), known = F.filter(mem), fresh = F.filter((i) => s.seen.indexOf(i) < 0), any = (a) => pick(r, a.length ? a : F);
         if (u >= 0) {
-          const m = K.filter((i) => i !== u && s.c[i] === s.c[u]);
+          const m = known.filter((i) => s.c[i] === s.c[u]);
+          if (s.run >= cap) {
+            const no = F.filter((i) => s.c[i] !== s.c[u]);
+            return { i: any(fresh.filter((i) => s.c[i] !== s.c[u]).length ? fresh.filter((i) => s.c[i] !== s.c[u]) : no) };
+          }
           if (m.length) return { i: m[0] };
-          const n2 = F.filter((i) => s.seen.indexOf(i) < 0);
-          return { i: pick(r, n2.length ? n2 : F) };
+          return { i: any(fresh.length && r() < [0, 0.6, 0.8, 0.95][l] ? fresh : F.filter((i) => known.indexOf(i) < 0)) };
         }
-        for (const a of K) for (const z of K) if (a !== z && s.c[a] === s.c[z]) return { i: a };
-        const n = F.filter((i) => s.seen.indexOf(i) < 0);
-        return { i: pick(r, n.length ? n : F) };
+        const slip = s.run >= cap || r() < [0, 0.3, 0.2, 0.1][l] * s.run;
+        if (!slip) {
+          for (const a of known) for (const z of known) if (a !== z && s.c[a] === s.c[z]) return { i: a };
+        }
+        return { i: any(fresh.length ? fresh : F.filter((i) => known.indexOf(i) < 0)) };
       }
     };
     function dScore(v) {
@@ -2987,7 +3002,7 @@ var require_room = __commonJS({
 var { G, ORDER } = require_rules();
 var slovnik = require_slovnik();
 var { Room } = require_room();
-var VERZE = "1.8";
+var VERZE = "1.9";
 var MIN = 1;
 var rooms = /* @__PURE__ */ new Map();
 var users = /* @__PURE__ */ new Map();

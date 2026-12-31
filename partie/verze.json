@@ -1,10 +1,11 @@
 {
- "code": 9,
- "name": "1.8",
- "file": "Partie-1.8.apk",
+ "code": 10,
+ "name": "1.9",
+ "file": "Partie-1.9.apk",
  "size": 1024900,
- "sha256": "a7d43ec3dfa0c9ef7deb732d2b6cb0035c08e4dda9ec5d69a69d35fd538c5cc5",
+ "sha256": "745a53d5f5d38fede99429d253ba6259493b95f8150f2f64ce4245388f3a8765",
  "news": [
-  "Tečky a čtverečky: za čtvereček je jen jedna čára navíc, pak hraje další"
+  "Pexeso: neshodné kartičky se po dvou sekundách samy otočí zpátky",
+  "Pexeso: boti si pamatují spíš jako lidé a mají limit dvojic za sebou"
  ]
 }
