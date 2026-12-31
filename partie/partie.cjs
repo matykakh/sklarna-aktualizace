@@ -1509,7 +1509,7 @@ var require_rules = __commonJS({
       H: TH,
       TE,
       init(n) {
-        return { n, t: 0, e: fill(TB.length, -1), bx: fill(TW * TH, -1), sc: fill(n, 0), last: -1, ev: [], end: null };
+        return { n, t: 0, e: fill(TB.length, -1), bx: fill(TW * TH, -1), sc: fill(n, 0), last: -1, ex: 0, ev: [], end: null };
       },
       moves(s) {
         const o = [];
@@ -1528,7 +1528,11 @@ var require_rules = __commonJS({
           s.sc[p]++;
           s.ev[0].b.push(b);
         }
-        if (!s.ev[0].b.length) s.t = (p + 1) % s.n;
+        if (s.ev[0].b.length && !s.ex) s.ex = 1;
+        else {
+          s.ex = 0;
+          s.t = (p + 1) % s.n;
+        }
         if (s.bx.every((b) => b >= 0)) {
           const w = best(s.sc);
           s.end = { w: w.length === s.n ? [] : w, why: s.sc.join(" : ") };
@@ -1536,30 +1540,47 @@ var require_rules = __commonJS({
         return true;
       },
       bot(s, p, l, r) {
-        const e = s.e, F = G2.tecky.moves(s).map((m) => m.e), take = F.filter((x) => TB[x].some((b) => tDeg(e, b) === 3));
-        if (take.length && (l > 1 || r() < 0.7)) return { e: pick(r, take) };
-        const safe = F.filter((x) => TB[x].every((b) => tDeg(e, b) < 2));
-        if (safe.length && (l > 1 || r() < 0.6)) return { e: pick(r, safe) };
-        if (l < 3) return { e: pick(r, F) };
-        let bv = 1e9, o = [];
-        for (const x of F) {
-          const c = e.slice();
-          c[x] = 0;
-          let n = 0, go = true;
-          while (go) {
-            go = false;
-            for (let b = 0; b < TW * TH; b++) if (tDeg(c, b) === 3) {
-              const k = tEd(Math.floor(b / TW), b % TW).filter((q) => c[q] < 0)[0];
-              c[k] = 0;
-              n++;
-              go = true;
-            }
+        const e = s.e, F = G2.tecky.moves(s).map((m) => m.e), gain = (x) => {
+          let n = 0;
+          for (const b of TB[x]) if (tDeg(e, b) === 3) n++;
+          return n;
+        };
+        if (l === 1 && r() < 0.4) return { e: pick(r, F) };
+        const top = () => {
+          let m = 0;
+          for (const y of F) if (e[y] < 0) {
+            const q = gain(y);
+            if (q > m) m = q;
           }
-          if (n < bv) {
-            bv = n;
+          return m;
+        };
+        const opp = () => {
+          let m = 0;
+          for (const y of F) if (e[y] < 0) {
+            const q = gain(y);
+            if (!q) continue;
+            e[y] = p;
+            const v = q + top();
+            e[y] = -1;
+            if (v > m) m = v;
+          }
+          return m;
+        };
+        let bv = -1e9, o = [];
+        for (const x of F) {
+          const g = gain(x);
+          e[x] = p;
+          let v = g;
+          if (l > 1) {
+            const more = g && !s.ex;
+            v = more ? g + top() + 0.1 : g - (l === 3 || r() < 0.75 ? opp() * 0.9 : 0);
+          }
+          e[x] = -1;
+          if (v > bv + 1e-9) {
+            bv = v;
             o = [];
           }
-          if (n === bv) o.push(x);
+          if (v > bv - 1e-9) o.push(x);
         }
         return { e: pick(r, o) };
       }
@@ -2966,7 +2987,7 @@ var require_room = __commonJS({
 var { G, ORDER } = require_rules();
 var slovnik = require_slovnik();
 var { Room } = require_room();
-var VERZE = "1.7";
+var VERZE = "1.8";
 var MIN = 1;
 var rooms = /* @__PURE__ */ new Map();
 var users = /* @__PURE__ */ new Map();

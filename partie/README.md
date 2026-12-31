@@ -2,9 +2,9 @@
 
 17 her pro víc hráčů na Android. Tady leží poslední verze, ze které se hra sama aktualizuje.
 
-**[Stáhnout Partii 1.7](https://github.com/matykakh/sklarna-aktualizace/raw/main/partie/Partie-1.7.apk)** (Android 7 a novější, 1001 kB)
+**[Stáhnout Partii 1.8](https://github.com/matykakh/sklarna-aktualizace/raw/main/partie/Partie-1.8.apk)** (Android 7 a novější, 1001 kB)
 
 Novinky:
-- Piškvorky: vyber si verzi na tři (3×3), čtyři (7×7) nebo pět (15×15) v řadě
+- Tečky a čtverečky: za čtvereček je jen jedna čára navíc, pak hraje další
 
 `partie.cjs` je online část. Server si ji stahuje sám do pěti minut po nahrání, stará se o to blok „Partie" na konci `sklarna.cjs`. `slova-1.bin` je slovník pro Bombu, vyrobený z [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (OpenSubtitles), licence CC BY-SA 4.0.

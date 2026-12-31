@@ -1,10 +1,10 @@
 {
- "code": 8,
- "name": "1.7",
- "file": "Partie-1.7.apk",
+ "code": 9,
+ "name": "1.8",
+ "file": "Partie-1.8.apk",
  "size": 1024900,
- "sha256": "f7b9be5967293df9b80f53b53fbf940952f20d35a6f0598c63d415b024843cd3",
+ "sha256": "a7d43ec3dfa0c9ef7deb732d2b6cb0035c08e4dda9ec5d69a69d35fd538c5cc5",
  "news": [
-  "Piškvorky: vyber si verzi na tři (3×3), čtyři (7×7) nebo pět (15×15) v řadě"
+  "Tečky a čtverečky: za čtvereček je jen jedna čára navíc, pak hraje další"
  ]
 }
