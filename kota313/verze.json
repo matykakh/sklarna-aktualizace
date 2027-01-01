@@ -1,12 +1,13 @@
 {
- "code": 19,
- "name": "1.9",
- "file": "Kota-313-1.9.apk",
- "size": 42048736,
- "sha256": "5fe4a517e83db1941f7b7d6226b0b9ac3333f3d9413d37a803d385c17d5bd34a",
+ "code": 20,
+ "name": "2.0",
+ "file": "Kota-313-2.0.apk",
+ "size": 42975599,
+ "sha256": "fdfc2cb6de593d7989adce880e952f90a7bb85ab69be304abec918b04584be93",
  "news": [
-  "Zbraň teď vylepšíš čtyřikrát, a pak si vybereš jednu ze tří elitních výzbrojí.",
-  "Muniční sklad: postavíš ho kamkoliv mimo cestu a vozí zásoby celou bitvu.",
-  "Pět nových zbraní: Hlídka, Pancéřovka, Rotační věž Smršť, Raketové silo a Plazmové dělo."
+  "Od druhé kapitoly chodí jednotky, které ničí budovy. Naučí tě to výcvik, mise 0.",
+  "Budovy mají výdrž, dají se opravit a z trosek obnovit.",
+  "Zbraně se v obchodě odemykají postupně, pět nejsilnějších za bosse. Nejsilnější je nová Věž Kolos.",
+  "Nová velitelka Skála a v každé misi dva kruhy vzadu, kam patří třeba muniční sklad."
  ]
 }
