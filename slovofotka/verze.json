@@ -1,12 +1,11 @@
 {
- "code": 6,
- "name": "1.5",
- "file": "Slovofotka-1.5.apk",
- "size": 28503335,
- "sha256": "b1b8300196a2ce0a9d865c016ec69032121d6c3e9a8d877a2af5bde6003815d3",
+ "code": 7,
+ "name": "1.6",
+ "file": "Slovofotka-1.6.apk",
+ "size": 30312258,
+ "sha256": "56139c6ff9a27e7c15e7ecb80cacba9ecc4f41601d73352ccc254e843c7ff2e6",
  "news": [
-  "Dvanáct nových levelů, celkem jich je 100.",
-  "Obtížnost teď roste až do konce: písmenek navíc přibývá a jsou záludnější.",
-  "Nové nápovědy Náhodné písmeno a První písmeno místo odkrytí slova a přeskočení levelu."
+  "Klidná hudba na pozadí, v nastavení ji jde vypnout.",
+  "Opravené písmenko, které po vrácení ze slova zůstalo zmenšené."
  ]
 }
