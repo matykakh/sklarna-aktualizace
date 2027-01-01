@@ -1,13 +1,14 @@
 {
- "code": 14,
- "name": "1.4",
- "file": "Kota-313-1.4.apk",
- "size": 34228905,
- "sha256": "f11377736b62013aa15aca1f76ceca238675e03c470e61a938ef45565715b30f",
+ "code": 15,
+ "name": "1.5",
+ "file": "Kota-313-1.5.apk",
+ "size": 37671107,
+ "sha256": "cbb344c5bf1b5d42e70cafdb065d9302c47c0e7f2d36f9231fcc359bd50a9bb1",
  "news": [
-  "Vojenský obchod v hlavním menu: 7 velitelů a 12 nových zbraní za hvězdy.",
-  "Velitele posíláš po cestách, zastaví nepřátele a má vlastní schopnost.",
-  "Kasárny, granátníci a těžká garda: vojáci drží nepřátele a můžeš je přesouvat.",
-  "Před misí si vybereš velitele a osm zbraní, příště ti je hra nabídne znovu."
+  "Pět hvězd za misi, každá za jiný úkol. Dosavadní hvězdy a nákupy ti zůstanou.",
+  "Boss na konci každé kapitoly: Goliáš, Krtek, Leviatan, Mamut a Kolos.",
+  "Zbraně z tažení jsou v obchodě a všechno má nové ceny.",
+  "Mise jsou postupně těžší a u každé vidíš obtížnost.",
+  "Nápověda v nastavení."
  ]
 }
