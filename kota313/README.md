@@ -2,10 +2,10 @@
 
 Vojenská tower defense pro Android, na šířku. Tady leží poslední verze, ze které se hra sama aktualizuje.
 
-**[Stáhnout Kótu 313 2.2](https://github.com/matykakh/sklarna-aktualizace/raw/main/kota313/Kota-313-2.2.apk)** (Android 7 a novější, 41,6 MB)
+**[Stáhnout Kótu 313 2.3](https://github.com/matykakh/sklarna-aktualizace/raw/main/kota313/Kota-313-2.3.apk)** (Android 7 a novější, 41,6 MB)
 
 Novinky:
-- Po klepnutí na trosky si vybereš: obnovit budovu i s vylepšeními za 60 % ceny, nebo trosky zdarma uklidit.
+- Po klepnutí na trosky si vybereš: obnovit budovu za 60 % ceny nové, nebo trosky zdarma uklidit. Obnovená budova začíná od první úrovně.
 - Nová budova Opravářská četa sama opravuje všechno v dosahu. Dostaneš ji ve výcviku, a kdo ho má za sebou, už ji má.
 - Nová budova Lapač raket sestřelí střely, které letí na tvoje budovy. V obchodě je po misi 25.
 - Poškozené budovy opravíš jednu po druhé: klepni na ni a dej Opravit. Tlačítko na všechny zmizelo.
