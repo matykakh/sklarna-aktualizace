@@ -322,5 +322,35 @@ if (!http.Server.prototype.__kota313) {
     return em.apply(this, arguments);
   };
 }
+/* ---------- Slovofotka (čtvrtá hra) – TENTO BLOK NECHÁVEJ I PŘI ÚPRAVÁCH SKLÁRNY ----------
+   Přihlášení a uložený postup Slovofotky leží v tomhle repozitáři jako slovofotka/slovofotka.cjs. Server si ho stáhne po startu a každých 5 minut
+   zkontroluje novou verzi. Obslouží jen adresy /slovofotka, ověřování Googlem a databázi má společné se Sklárnou, data má vlastní. */
+if (!http.Server.prototype.__slovofotka) {
+  http.Server.prototype.__slovofotka = true;
+  const Module = require('module'), LOC = path.join(__dirname, 'slovofotka.cjs'), SRC = env.SLOVOFOTKA_URL || 'https://raw.githubusercontent.com/matykakh/sklarna-aktualizace/main/slovofotka/slovofotka.cjs';
+  let mod = null, code = '', bad = '';
+  const check = async () => {
+    let c = '';
+    try {
+      const r = await fetch(SRC + '?t=' + Date.now(), { signal: AbortSignal.timeout(20000) }); if (!r.ok) throw new Error('HTTP ' + r.status); c = await r.text();
+      if (c !== code && c !== bad && /\/\* konec slovofotka \*\/\s*$/.test(c) && !(mod && mod.busy())) {
+        const m = new Module(LOC, module); m.filename = LOC; m.paths = Module._nodeModulePaths(__dirname); m._compile(c, LOC);
+        if (['handle', 'init', 'status', 'stop', 'busy'].some(k => typeof m.exports[k] !== 'function')) throw new Error('neúplný soubor');
+        m.exports.init({ google, cid: CID, redis, cloud }); const old = mod; mod = m.exports; code = c; console.log('[slovofotka] běží verze ' + mod.VERZE); if (old) old.stop();
+      }
+    } catch (e) { if (c) bad = c; console.error('[slovofotka]', e.message); }
+    setTimeout(check, mod ? +env.SLOVOFOTKA_CHECK || 300000 : 30000).unref();
+  };
+  check();
+  const em = http.Server.prototype.emit;
+  http.Server.prototype.emit = function (ev, req, res) {
+    if (ev === 'request' && req && /^\/slovofotka(\/|\?|$)/.test(req.url || '')) {
+      try { if (mod) mod.handle(req, res); else { res.writeHead(503, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(JSON.stringify({ err: 'Server se probouzí, zkus to za chvilku.' })); } }
+      catch (e) { console.error('[slovofotka]', e.message); try { res.destroy(); } catch (x) { /* už zavřeno */ } }
+      return true;
+    }
+    return em.apply(this, arguments);
+  };
+}
 if (require.main === module) http.createServer((q, r) => { r.writeHead(404); r.end(); }).listen(env.PORT || 3000, () => console.log('[sklarna] běží na portu ' + (env.PORT || 3000)));
 module.exports = { handle, flush, censor };
