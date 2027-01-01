@@ -1,11 +1,11 @@
 {
- "code": 50,
- "name": "5.0",
- "file": "Sklarna-5.0.apk",
+ "code": 51,
+ "name": "5.1",
+ "file": "Sklarna-5.1.apk",
  "size": 10087751,
- "sha256": "72e31227c5e9acb2406a60925e80b5bb5e8cff7e7a10bb588ea6c559eeadb819",
+ "sha256": "cbb90ade8239c43fdca405987e75f13b5203c40876695ed0c0e2ecb2b31c9eff",
  "news": [
-  "Tři hvězdy za dohrání do poloviny tahů, dvě do tří čtvrtin",
+  "Tři hvězdy, když ti zbude polovina tahů, dvě za čtvrtinu",
   "Prostřední vzhled v továrně má novou, modrou barvu",
   "Čas u vylepšení zdarma v okně běží"
  ]
