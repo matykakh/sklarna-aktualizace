@@ -2,11 +2,12 @@
 
 Match-3 hra pro Android. Tady leží jen poslední verze, ze které si ji hra sama aktualizuje.
 
-**[Stáhnout Sklárnu 4.7](https://github.com/matykakh/sklarna-aktualizace/raw/main/Sklarna-4.7.apk)** (Android 7 a novější, 9.6 MB)
+**[Stáhnout Sklárnu 4.8](https://github.com/matykakh/sklarna-aktualizace/raw/main/Sklarna-4.8.apk)** (Android 7 a novější, 9.6 MB)
 
 Novinky:
-- Duhová koule rozbije i barevné bedny, když vedle nich smaže jejich barvu
-- Deset nových úrovní na tři části, první je úroveň 51
+- Když uletí jediná bublina, úroveň hned končí
+- Bublina úplně nahoře před odletem červeně bliká
+- Levely s bublinami jsou znovu vyladěné
 
 ---
 

@@ -1,11 +1,12 @@
 {
- "code": 47,
- "name": "4.7",
- "file": "Sklarna-4.7.apk",
+ "code": 48,
+ "name": "4.8",
+ "file": "Sklarna-4.8.apk",
  "size": 10071367,
- "sha256": "ab391f0ffaa9dbd95de3100d3d70f53b50dac54cc0bb2c71412634e19483bd19",
+ "sha256": "b9557df0e09591331a35325394068b4a85de644bd2aa36d85b5de5fc1a7ff06d",
  "news": [
-  "Duhová koule rozbije i barevné bedny, když vedle nich smaže jejich barvu",
-  "Deset nových úrovní na tři části, první je úroveň 51"
+  "Když uletí jediná bublina, úroveň hned končí",
+  "Bublina úplně nahoře před odletem červeně bliká",
+  "Levely s bublinami jsou znovu vyladěné"
  ]
 }
