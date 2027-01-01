@@ -1,11 +1,12 @@
 {
- "code": 49,
- "name": "4.9",
- "file": "Sklarna-4.9.apk",
- "size": 10071367,
- "sha256": "66000a7573da7ff02914b1eb2d7d88bd9bcadb0d816c86cf338f8bdc52b80f5b",
+ "code": 50,
+ "name": "5.0",
+ "file": "Sklarna-5.0.apk",
+ "size": 10087751,
+ "sha256": "72e31227c5e9acb2406a60925e80b5bb5e8cff7e7a10bb588ea6c559eeadb819",
  "news": [
-  "Pevné hvězdy: tři za aspoň třetinu zbylých tahů, dvě za šestinu",
-  "Vylepšení Rakety dává na začátek 3 rakety místo 5"
+  "Tři hvězdy za dohrání do poloviny tahů, dvě do tří čtvrtin",
+  "Prostřední vzhled v továrně má novou, modrou barvu",
+  "Čas u vylepšení zdarma v okně běží"
  ]
 }
