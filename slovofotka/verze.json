@@ -1,11 +1,11 @@
 {
- "code": 7,
- "name": "1.6",
- "file": "Slovofotka-1.6.apk",
- "size": 30312258,
- "sha256": "56139c6ff9a27e7c15e7ecb80cacba9ecc4f41601d73352ccc254e843c7ff2e6",
+ "code": 8,
+ "name": "1.7",
+ "file": "Slovofotka-1.7.apk",
+ "size": 30314106,
+ "sha256": "4ca2d4d5dd179f33e76b698d5be19f79cfd8300f4faa909f01ec8093d6741f1d",
  "news": [
-  "Klidná hudba na pozadí, v nastavení ji jde vypnout.",
-  "Opravené písmenko, které po vrácení ze slova zůstalo zmenšené."
+  "Od levelu 15 delší slova.",
+  "Od levelu 35 hodně dlouhá slova a dvouslovné výrazy, třeba HUDEBNÍ NÁSTROJ."
  ]
 }
