@@ -1,10 +1,11 @@
 {
- "code": 53,
- "name": "5.3",
- "file": "Sklarna-5.3.apk",
+ "code": 54,
+ "name": "5.4",
+ "file": "Sklarna-5.4.apk",
  "size": 10087751,
- "sha256": "5822100be08ce361ab96365336cf2fdc254eb4a6103efcb19efcd01fc848d919",
+ "sha256": "0a70587e4c2849dd413a826b7ff6cbd318625b95ef46d7b746e5f3d2b87ebcee",
  "news": [
+  "Opravené počítání hvězdiček v továrně: po zlevnění se omylem vrátily i hvězdičky za hotové opravy",
   "Vylepšení zdarma z odměn trvají nejvýš 40 minut"
  ]
 }
