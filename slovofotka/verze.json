@@ -1,10 +1,11 @@
 {
- "code": 14,
- "name": "2.3",
- "file": "Slovofotka-2.3.apk",
- "size": 41802470,
- "sha256": "9b05723d2d64cded2c4bb250167b25f0dcd23e72195606f77dbc399a48acbb57",
+ "code": 15,
+ "name": "2.4",
+ "file": "Slovofotka-2.4.apk",
+ "size": 41802526,
+ "sha256": "0939d6f0f9c59f866fbfd24dc70495fe6504d2842fb6d11f344a342f0158e6c4",
  "news": [
-  "Nápověda Navíc pryč odstraní písmenka navíc jen u vybraného slova, ne v celém levelu."
+  "Klepáním do prázdných políček slova mažeš písmenka před nimi, jedno po druhém.",
+  "Nápověda První písmeno stojí 30 mincí."
  ]
 }
