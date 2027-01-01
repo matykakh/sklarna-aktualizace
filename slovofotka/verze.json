@@ -1,10 +1,11 @@
 {
- "code": 10,
- "name": "1.9",
- "file": "Slovofotka-1.9.apk",
- "size": 41795638,
- "sha256": "0027b449b2cfb43971cbc060580b81e9df1ea7c47efda447aab224d0c15c510f",
+ "code": 11,
+ "name": "2.0",
+ "file": "Slovofotka-2.0.apk",
+ "size": 41801350,
+ "sha256": "9e343988f7706703b32a848c7365b1e39ccab4b224999ac71f349517caddceac",
  "news": [
-  "Zamíchaná písmenka už nikdy neukážou slovo nebo jeho větší kus hned vedle sebe."
+  "Kolečko štěstí v hlavním menu: jednou denně zdarma, s malou šancí na jackpot 500 mincí.",
+  "Bonus 10 mincí za level dohraný bez nápovědy."
  ]
 }
