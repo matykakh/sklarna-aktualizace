@@ -1,11 +1,12 @@
 {
- "code": 5,
- "name": "1.4",
- "file": "Slovofotka-1.4.apk",
- "size": 24858483,
- "sha256": "6b43e0718d084b211e443c91d013768dd5647c80d1c71bd70ef74cce8cafad41",
+ "code": 6,
+ "name": "1.5",
+ "file": "Slovofotka-1.5.apk",
+ "size": 28503335,
+ "sha256": "b1b8300196a2ce0a9d865c016ec69032121d6c3e9a8d877a2af5bde6003815d3",
  "news": [
-  "Přihlášení přes Google v nastavení, postup se pak ukládá sám a máš ho i v novém telefonu.",
-  "Hra se odteď aktualizuje sama, novou verzi ti nabídne hned po spuštění."
+  "Dvanáct nových levelů, celkem jich je 100.",
+  "Obtížnost teď roste až do konce: písmenek navíc přibývá a jsou záludnější.",
+  "Nové nápovědy Náhodné písmeno a První písmeno místo odkrytí slova a přeskočení levelu."
  ]
 }
