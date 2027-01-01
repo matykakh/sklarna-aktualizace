@@ -1,11 +1,10 @@
 {
- "code": 15,
- "name": "2.4",
- "file": "Slovofotka-2.4.apk",
- "size": 41802526,
- "sha256": "0939d6f0f9c59f866fbfd24dc70495fe6504d2842fb6d11f344a342f0158e6c4",
+ "code": 16,
+ "name": "2.5",
+ "file": "Slovofotka-2.5.apk",
+ "size": 41802530,
+ "sha256": "febc23a83c3caf3baeac410570fc890e6c0f644da47151ad2c97718985b5accd",
  "news": [
-  "Klepáním do prázdných políček slova mažeš písmenka před nimi, jedno po druhém.",
-  "Nápověda První písmeno stojí 30 mincí."
+  "Míchání písmenek hlídá slovo jen vedle sebe v řadě, ne nahoru a dolů."
  ]
 }
