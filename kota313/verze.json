@@ -1,14 +1,13 @@
 {
- "code": 15,
- "name": "1.5",
- "file": "Kota-313-1.5.apk",
- "size": 37671107,
- "sha256": "cbb344c5bf1b5d42e70cafdb065d9302c47c0e7f2d36f9231fcc359bd50a9bb1",
+ "code": 16,
+ "name": "1.6",
+ "file": "Kota-313-1.6.apk",
+ "size": 37675203,
+ "sha256": "3f3a52604dd02f874338434a7b181c68091052f8fba44c7932bea6a07ae811a4",
  "news": [
-  "Pět hvězd za misi, každá za jiný úkol. Dosavadní hvězdy a nákupy ti zůstanou.",
-  "Boss na konci každé kapitoly: Goliáš, Krtek, Leviatan, Mamut a Kolos.",
-  "Zbraně z tažení jsou v obchodě a všechno má nové ceny.",
-  "Mise jsou postupně těžší a u každé vidíš obtížnost.",
-  "Nápověda v nastavení."
+  "Mise s bossem jsou nově hodně těžké a mají víc než dvakrát tolik nepřátel.",
+  "Před koncem přijde poslední nápor a boss dorazí, až když nikdo nezbyde.",
+  "Bossové víc vydrží.",
+  "Když s bossem prohraješ, můžeš začít znovu rovnou od něj."
  ]
 }
