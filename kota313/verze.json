@@ -1,13 +1,12 @@
 {
- "code": 16,
- "name": "1.6",
- "file": "Kota-313-1.6.apk",
- "size": 37675203,
- "sha256": "3f3a52604dd02f874338434a7b181c68091052f8fba44c7932bea6a07ae811a4",
+ "code": 17,
+ "name": "1.7",
+ "file": "Kota-313-1.7.apk",
+ "size": 37671107,
+ "sha256": "a4ff5f6f443a57e360be3edf767bf28a11f98b65c45bef83d8b78fad6379787a",
  "news": [
-  "Mise s bossem jsou nově hodně těžké a mají víc než dvakrát tolik nepřátel.",
-  "Před koncem přijde poslední nápor a boss dorazí, až když nikdo nezbyde.",
-  "Bossové víc vydrží.",
-  "Když s bossem prohraješ, můžeš začít znovu rovnou od něj."
+  "Vylepšení ve výzbroji stojí o jednu až dvě hvězdy víc. Co už máš, ti zůstane.",
+  "Když v misi s bossem prohraješ, hraje se celá znovu od začátku.",
+  "Lehce upravená obtížnost misí 31 a 40."
  ]
 }
