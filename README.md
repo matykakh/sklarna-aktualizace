@@ -2,10 +2,10 @@
 
 Match-3 hra pro Android. Tady leží jen poslední verze, ze které si ji hra sama aktualizuje.
 
-**[Stáhnout Sklárnu 5.1](https://github.com/matykakh/sklarna-aktualizace/raw/main/Sklarna-5.1.apk)** (Android 7 a novější, 9.6 MB)
+**[Stáhnout Sklárnu 5.2](https://github.com/matykakh/sklarna-aktualizace/raw/main/Sklarna-5.2.apk)** (Android 7 a novější, 9.6 MB)
 
 Novinky:
-- Tři hvězdy, když ti zbude polovina tahů, dvě za čtvrtinu
+- Na tři hvězdy stačí o jeden zbylý tah míň, třeba 7 z 16
 - Prostřední vzhled v továrně má novou, modrou barvu
 - Čas u vylepšení zdarma v okně běží
 
