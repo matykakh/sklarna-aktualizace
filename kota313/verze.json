@@ -1,13 +1,14 @@
 {
- "code": 27,
- "name": "2.7",
- "file": "Kota-313-2.7.apk",
- "size": 43590779,
- "sha256": "fe5bf3a6968e76267350f5531fe8e7836f6619df84cac07c8cd83a86165da647",
+ "code": 28,
+ "name": "3.0",
+ "file": "Kota-313-3.0.apk",
+ "size": 53185619,
+ "sha256": "3db0ea357dbd1cc4e07903d801d71fa1f2487f12f06e6a3696f6a9df2fd42ac8",
  "news": [
-  "Z hlavního menu zmizelo počítadlo hvězd v levém dolním rohu.",
-  "Spojené cesty mají jen jednu oranžovou rýhu. Kde dřív byly dvě daleko od sebe, leží teď mezi nimi.",
-  "Po klepnutí na trosky si vybereš: obnovit budovu za 60 % ceny nové, nebo trosky zdarma uklidit. Obnovená budova začíná od první úrovně.",
-  "Nová budova Opravářská četa sama opravuje všechno v dosahu. Dostaneš ji ve výcviku, a kdo ho má za sebou, už ji má."
+  "Každá kapitola má vlastní armádu. Jednotky v ní jinak vypadají a mají jinou výdrž i rychlost.",
+  "Deset nových nepřátel, v každé kapitole dva. Třeba Plížič, Cisterna, Ledoborec nebo Kráčedlo.",
+  "Hlídka teď označuje cíle, kterým pak všechny zbraně dají víc. Pancéřovka si v klidu nabije a vypálí celou salvu.",
+  "V nápovědě je nová stránka Pancíř a přehled nepřátel po kapitolách.",
+  "Miny a nálet se nabíjejí, jen když bitva běží."
  ]
 }
