@@ -1,12 +1,10 @@
 {
- "code": 52,
- "name": "5.2",
- "file": "Sklarna-5.2.apk",
+ "code": 53,
+ "name": "5.3",
+ "file": "Sklarna-5.3.apk",
  "size": 10087751,
- "sha256": "a2044ba740baf17aef88bf7d5106a705b14667d8a4de2a35e51d2d10998631af",
+ "sha256": "5822100be08ce361ab96365336cf2fdc254eb4a6103efcb19efcd01fc848d919",
  "news": [
-  "Na tři hvězdy stačí o jeden zbylý tah míň, třeba 7 z 16",
-  "Prostřední vzhled v továrně má novou, modrou barvu",
-  "Čas u vylepšení zdarma v okně běží"
+  "Vylepšení zdarma z odměn trvají nejvýš 40 minut"
  ]
 }
