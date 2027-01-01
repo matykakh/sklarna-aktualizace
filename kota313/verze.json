@@ -1,13 +1,13 @@
 {
- "code": 21,
- "name": "2.1",
- "file": "Kota-313-2.1.apk",
- "size": 43586683,
- "sha256": "c37b92a271bbd932760e5272d00ac7a68022dc0f80e49c7983c48b19a46b1929",
+ "code": 22,
+ "name": "2.2",
+ "file": "Kota-313-2.2.apk",
+ "size": 43590779,
+ "sha256": "2803783c5932a362857dafc429a0b3cc118933642e933747a2ea1d6acae57767",
  "news": [
+  "Po klepnutí na trosky si vybereš: obnovit budovu i s vylepšeními za 60 % ceny, nebo trosky zdarma uklidit.",
   "Nová budova Opravářská četa sama opravuje všechno v dosahu. Dostaneš ji ve výcviku, a kdo ho má za sebou, už ji má.",
   "Nová budova Lapač raket sestřelí střely, které letí na tvoje budovy. V obchodě je po misi 25.",
-  "Poškozené budovy opravíš jednu po druhé: klepni na ni a dej Opravit. Tlačítko na všechny zmizelo.",
-  "Jednotek proti budovám chodí míň, ubírají méně a opravy jsou levnější."
+  "Poškozené budovy opravíš jednu po druhé: klepni na ni a dej Opravit. Tlačítko na všechny zmizelo."
  ]
 }
