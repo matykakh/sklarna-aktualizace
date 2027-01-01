@@ -1,12 +1,10 @@
 {
- "code": 9,
- "name": "1.8",
- "file": "Slovofotka-1.8.apk",
- "size": 41795310,
- "sha256": "f2eee8cdc04e0a21848b53c18dfaa6119d1d645d0b1dbedc41388413353cd2a9",
+ "code": 10,
+ "name": "1.9",
+ "file": "Slovofotka-1.9.apk",
+ "size": 41795638,
+ "sha256": "0027b449b2cfb43971cbc060580b81e9df1ea7c47efda447aab224d0c15c510f",
  "news": [
-  "Dalších 100 levelů, celkem jich je 200.",
-  "Krátká a dlouhá slova jsou teď promíchaná. Delší slova chodí od levelu 40, hodně dlouhá a dvouslovná od levelu 70.",
-  "Obtížnost roste postupně až do levelu 200."
+  "Zamíchaná písmenka už nikdy neukážou slovo nebo jeho větší kus hned vedle sebe."
  ]
 }
