@@ -1,11 +1,11 @@
 {
- "code": 11,
- "name": "2.0",
- "file": "Slovofotka-2.0.apk",
- "size": 41801350,
- "sha256": "9e343988f7706703b32a848c7365b1e39ccab4b224999ac71f349517caddceac",
+ "code": 12,
+ "name": "2.1",
+ "file": "Slovofotka-2.1.apk",
+ "size": 41801342,
+ "sha256": "33794e8d37c7dd593abeccd192af06984708069eb16370f4e9b5719082f2ae6d",
  "news": [
-  "Kolečko štěstí v hlavním menu: jednou denně zdarma, s malou šancí na jackpot 500 mincí.",
+  "Kolečko štěstí v hlavním menu, jedno zatočení denně zdarma.",
   "Bonus 10 mincí za level dohraný bez nápovědy."
  ]
 }
