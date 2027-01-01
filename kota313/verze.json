@@ -1,13 +1,13 @@
 {
- "code": 20,
- "name": "2.0",
- "file": "Kota-313-2.0.apk",
- "size": 42975599,
- "sha256": "fdfc2cb6de593d7989adce880e952f90a7bb85ab69be304abec918b04584be93",
+ "code": 21,
+ "name": "2.1",
+ "file": "Kota-313-2.1.apk",
+ "size": 43586683,
+ "sha256": "c37b92a271bbd932760e5272d00ac7a68022dc0f80e49c7983c48b19a46b1929",
  "news": [
-  "Od druhé kapitoly chodí jednotky, které ničí budovy. Naučí tě to výcvik, mise 0.",
-  "Budovy mají výdrž, dají se opravit a z trosek obnovit.",
-  "Zbraně se v obchodě odemykají postupně, pět nejsilnějších za bosse. Nejsilnější je nová Věž Kolos.",
-  "Nová velitelka Skála a v každé misi dva kruhy vzadu, kam patří třeba muniční sklad."
+  "Nová budova Opravářská četa sama opravuje všechno v dosahu. Dostaneš ji ve výcviku, a kdo ho má za sebou, už ji má.",
+  "Nová budova Lapač raket sestřelí střely, které letí na tvoje budovy. V obchodě je po misi 25.",
+  "Poškozené budovy opravíš jednu po druhé: klepni na ni a dej Opravit. Tlačítko na všechny zmizelo.",
+  "Jednotek proti budovám chodí míň, ubírají méně a opravy jsou levnější."
  ]
 }

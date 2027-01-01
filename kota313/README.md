@@ -2,12 +2,12 @@
 
 Vojenská tower defense pro Android, na šířku. Tady leží poslední verze, ze které se hra sama aktualizuje.
 
-**[Stáhnout Kótu 313 2.0](https://github.com/matykakh/sklarna-aktualizace/raw/main/kota313/Kota-313-2.0.apk)** (Android 7 a novější, 41,0 MB)
+**[Stáhnout Kótu 313 2.1](https://github.com/matykakh/sklarna-aktualizace/raw/main/kota313/Kota-313-2.1.apk)** (Android 7 a novější, 41,6 MB)
 
 Novinky:
-- Od druhé kapitoly chodí jednotky, které ničí budovy. Naučí tě to výcvik, mise 0.
-- Budovy mají výdrž, dají se opravit a z trosek obnovit.
-- Zbraně se v obchodě odemykají postupně, pět nejsilnějších za bosse. Nejsilnější je nová Věž Kolos.
-- Nová velitelka Skála a v každé misi dva kruhy vzadu, kam patří třeba muniční sklad.
+- Nová budova Opravářská četa sama opravuje všechno v dosahu. Dostaneš ji ve výcviku, a kdo ho má za sebou, už ji má.
+- Nová budova Lapač raket sestřelí střely, které letí na tvoje budovy. V obchodě je po misi 25.
+- Poškozené budovy opravíš jednu po druhé: klepni na ni a dej Opravit. Tlačítko na všechny zmizelo.
+- Jednotek proti budovám chodí míň, ubírají méně a opravy jsou levnější.
 
 `kota313.cjs` je přihlášení Googlem a uložený postup. Server si ho stahuje sám do pěti minut po nahrání, stará se o to blok „Kóta 313" na konci `sklarna.cjs`. Písma Saira (licence OFL 1.1).
