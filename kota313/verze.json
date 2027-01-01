@@ -1,13 +1,13 @@
 {
- "code": 23,
- "name": "2.3",
- "file": "Kota-313-2.3.apk",
+ "code": 24,
+ "name": "2.4",
+ "file": "Kota-313-2.4.apk",
  "size": 43590779,
- "sha256": "3b83b13ce2e303a45431df790be0c18d4559e4a9a7257249e60e7ef67a77553c",
+ "sha256": "7b776a63b63ed89502cb6d83749b9cdebc5aaa793026e2e11b5022f8fe7df5a9",
  "news": [
+  "Kde se cesty spojí, je teď jen jedna oranžová rýha společná pro všechny. Červené zůstaly na každé cestě.",
   "Po klepnutí na trosky si vybereš: obnovit budovu za 60 % ceny nové, nebo trosky zdarma uklidit. Obnovená budova začíná od první úrovně.",
   "Nová budova Opravářská četa sama opravuje všechno v dosahu. Dostaneš ji ve výcviku, a kdo ho má za sebou, už ji má.",
-  "Nová budova Lapač raket sestřelí střely, které letí na tvoje budovy. V obchodě je po misi 25.",
-  "Poškozené budovy opravíš jednu po druhé: klepni na ni a dej Opravit. Tlačítko na všechny zmizelo."
+  "Nová budova Lapač raket sestřelí střely, které letí na tvoje budovy. V obchodě je po misi 25."
  ]
 }
