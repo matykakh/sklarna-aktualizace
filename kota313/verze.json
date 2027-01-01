@@ -1,12 +1,12 @@
 {
- "code": 17,
- "name": "1.7",
- "file": "Kota-313-1.7.apk",
- "size": 37671107,
- "sha256": "a4ff5f6f443a57e360be3edf767bf28a11f98b65c45bef83d8b78fad6379787a",
+ "code": 18,
+ "name": "1.8",
+ "file": "Kota-313-1.8.apk",
+ "size": 38085068,
+ "sha256": "53c117692158447d62590df7aa8b445761e703e5cfecb96ec7062b7b244fb2bb",
  "news": [
-  "Vylepšení ve výzbroji stojí o jednu až dvě hvězdy víc. Co už máš, ti zůstane.",
-  "Když v misi s bossem prohraješ, hraje se celá znovu od začátku.",
-  "Lehce upravená obtížnost misí 31 a 40."
+  "Místo čar jsou v cestě opravdové rýhy s praporkem.",
+  "Nápověda vysvětluje, co která rýha znamená pro hvězdy.",
+  "Ve třech misích je první rýha o kousek dál, takže čtvrtá hvězda jde získat úplně všude."
  ]
 }
