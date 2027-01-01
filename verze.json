@@ -1,12 +1,11 @@
 {
- "code": 48,
- "name": "4.8",
- "file": "Sklarna-4.8.apk",
+ "code": 49,
+ "name": "4.9",
+ "file": "Sklarna-4.9.apk",
  "size": 10071367,
- "sha256": "b9557df0e09591331a35325394068b4a85de644bd2aa36d85b5de5fc1a7ff06d",
+ "sha256": "66000a7573da7ff02914b1eb2d7d88bd9bcadb0d816c86cf338f8bdc52b80f5b",
  "news": [
-  "Když uletí jediná bublina, úroveň hned končí",
-  "Bublina úplně nahoře před odletem červeně bliká",
-  "Levely s bublinami jsou znovu vyladěné"
+  "Pevné hvězdy: tři za aspoň třetinu zbylých tahů, dvě za šestinu",
+  "Vylepšení Rakety dává na začátek 3 rakety místo 5"
  ]
 }
