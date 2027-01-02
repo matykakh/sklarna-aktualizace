@@ -1,11 +1,10 @@
 {
- "code": 60,
- "name": "6.0",
- "file": "Sklarna-6.0.apk",
+ "code": 61,
+ "name": "6.1",
+ "file": "Sklarna-6.1.apk",
  "size": 10449817,
- "sha256": "49259c18d987a2c3959142814ad5a664182cde5fa72b5d287ef5acb2c60ea207",
+ "sha256": "0d63cac4324462946968275fe604fff9e273d9e06e9c1a86eae0c4bf208a3a93",
  "news": [
-  "25 úrovní s pecí má o jeden tah víc",
-  "Duhová koule vyletí z pece zhruba jednou za 30 výbuchů"
+  "Po dohrání úrovně ji můžeš hned zkusit znovu a dohnat hvězdičky"
  ]
 }

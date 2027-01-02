@@ -2,11 +2,10 @@
 
 Match-3 hra pro Android. Tady leží jen poslední verze, ze které si ji hra sama aktualizuje.
 
-**[Stáhnout Sklárnu 6.0](https://github.com/matykakh/sklarna-aktualizace/raw/main/Sklarna-6.0.apk)** (Android 7 a novější, 10.0 MB)
+**[Stáhnout Sklárnu 6.1](https://github.com/matykakh/sklarna-aktualizace/raw/main/Sklarna-6.1.apk)** (Android 7 a novější, 10.0 MB)
 
 Novinky:
-- 25 úrovní s pecí má o jeden tah víc
-- Duhová koule vyletí z pece zhruba jednou za 30 výbuchů
+- Po dohrání úrovně ji můžeš hned zkusit znovu a dohnat hvězdičky
 
 ---
 
