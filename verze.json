@@ -1,11 +1,11 @@
 {
- "code": 58,
- "name": "5.8",
- "file": "Sklarna-5.8.apk",
+ "code": 59,
+ "name": "5.9",
+ "file": "Sklarna-5.9.apk",
  "size": 10449817,
- "sha256": "804bdc886153bcdef6d09c116bbb93ba7d0825505e6f55245be4fee799821a08",
+ "sha256": "e52ac298c92e65d41b5be5886b52adaccaf52954fd9c35221ecc7845cab87e9e",
  "news": [
-  "16 nových dražších emotů od 1 600 do 6 000 mincí, třeba Upír, Samuraj, Kraken nebo Císař klenotů",
-  "Ceny a jména emotů se v obchodě vejdou i na menší displej"
+  "Z pece teď vyletí dva power-upy místo tří",
+  "Úplně výjimečně může z pece vyletět i duhová koule"
  ]
 }
