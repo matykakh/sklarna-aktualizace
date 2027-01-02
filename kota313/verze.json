@@ -1,14 +1,14 @@
 {
- "code": 29,
- "name": "3.1",
- "file": "Kota-313-3.1.apk",
+ "code": 30,
+ "name": "3.2",
+ "file": "Kota-313-3.2.apk",
  "size": 65910358,
- "sha256": "8974e952d303694a88c08e6aa23490cdbf1cb02e725f6c34fa579ece667cc96c",
+ "sha256": "aad61786b14e6a88d2c45a8dbb22825cbd48d7ce210ee82f9d9bd7f73b5f7168",
  "news": [
+  "Nové budovy se odemykají postupně přes celých dvacet nových misí: po misi 52, 56, 60, 64 a 68.",
   "Dvacet nových misí ve dvou kapitolách: Země ohně (51 až 60) a Hlavní město (61 až 70). Každá má vlastní armádu a bosse.",
   "Tři budovy, které posilují zbraně kolem sebe: Generátor zrychluje střelbu, Muniční dílna pomáhá proti pancíři a Cvičiště zbraně učí.",
   "Jedovatá bažina na cestě zpomalí a otráví každého, kdo do ní vjede. Zátarasník hází zátarasy, které musí nepřátelé rozbít.",
-  "Čtyři noví nepřátelé: Tavič, Vzducholoď, Fantom a Zrcadlový tank.",
-  "Nové budovy se odemykají v misích 51 až 59."
+  "Čtyři noví nepřátelé: Tavič, Vzducholoď, Fantom a Zrcadlový tank."
  ]
 }
