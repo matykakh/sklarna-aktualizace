@@ -1,12 +1,13 @@
 {
- "code": 31,
- "name": "3.3",
- "file": "Kota-313-3.3.apk",
- "size": 66042275,
- "sha256": "eb252e96f35bd4b2bec7c33c3823329eb6f91119b20295c72a904e6fededfaa0",
+ "code": 32,
+ "name": "3.4",
+ "file": "Kota-313-3.4.apk",
+ "size": 66046371,
+ "sha256": "3132cd0bc3824487137dc0258c17fca94eb136d5a571327e119ec0abe8d4e9e1",
  "news": [
-  "Za Vulkána v misi 60 je nová věž Výheň. Pálí jednoho nepřítele, dokud nepadne, a čím déle na něj svítí, tím víc mu dává.",
-  "Za Titána v misi 70 je Gravitační věž. Otevře na cestě černou díru, stáhne do ní nepřátele i letadla a na konci je rozdrtí.",
-  "Ostatní nové budovy se odemykají po misích 52, 55, 58, 63 a 67."
+  "Nekonečné tažení v hlavním menu: každý den po půlnoci jiná náhodná mapa z celé hry.",
+  "Za každých deset vln, které ten den udržíš, dostaneš hvězdu do obchodu. V každé desáté vlně přijede boss.",
+  "Nepřátelé jsou v něm vždy tak silní, jak daleko jsi v tažení. Nekonečný režim u jednotlivých misí tím končí.",
+  "Novinka z minula: za Vulkána je věž Výheň a za Titána Gravitační věž."
  ]
 }
