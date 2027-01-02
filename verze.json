@@ -1,11 +1,11 @@
 {
- "code": 54,
- "name": "5.4",
- "file": "Sklarna-5.4.apk",
+ "code": 55,
+ "name": "5.5",
+ "file": "Sklarna-5.5.apk",
  "size": 10087751,
- "sha256": "0a70587e4c2849dd413a826b7ff6cbd318625b95ef46d7b746e5f3d2b87ebcee",
+ "sha256": "65983f879aeae14bfccaa8969636ec73b8cef3ce2bc534d9efc739070b028d04",
  "news": [
-  "Opravené počítání hvězdiček v továrně: po zlevnění se omylem vrátily i hvězdičky za hotové opravy",
-  "Vylepšení zdarma z odměn trvají nejvýš 40 minut"
+  "Ohňostroj dává víc skóre: každý smazaný dílek má body a srážky power-upů zvedají násobič až na ×10",
+  "Obrázky cílů už před úrovní nepřečuhují z rámečku"
  ]
 }
