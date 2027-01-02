@@ -1,11 +1,11 @@
 {
- "code": 59,
- "name": "5.9",
- "file": "Sklarna-5.9.apk",
+ "code": 60,
+ "name": "6.0",
+ "file": "Sklarna-6.0.apk",
  "size": 10449817,
- "sha256": "e52ac298c92e65d41b5be5886b52adaccaf52954fd9c35221ecc7845cab87e9e",
+ "sha256": "49259c18d987a2c3959142814ad5a664182cde5fa72b5d287ef5acb2c60ea207",
  "news": [
-  "Z pece teď vyletí dva power-upy místo tří",
-  "Úplně výjimečně může z pece vyletět i duhová koule"
+  "25 úrovní s pecí má o jeden tah víc",
+  "Duhová koule vyletí z pece zhruba jednou za 30 výbuchů"
  ]
 }
