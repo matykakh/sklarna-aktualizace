@@ -2,10 +2,11 @@
 
 Match-3 hra pro Android. Tady leží jen poslední verze, ze které si ji hra sama aktualizuje.
 
-**[Stáhnout Sklárnu 5.6](https://github.com/matykakh/sklarna-aktualizace/raw/main/Sklarna-5.6.apk)** (Android 7 a novější, 9.7 MB)
+**[Stáhnout Sklárnu 5.7](https://github.com/matykakh/sklarna-aktualizace/raw/main/Sklarna-5.7.apk)** (Android 7 a novější, 9.7 MB)
 
 Novinky:
-- Drobné novinky ve hře
+- Hezčí počítadlo při ohňostroji
+- V nápovědě je vysvětlené, jak se počítají body z ohňostroje
 
 ---
 

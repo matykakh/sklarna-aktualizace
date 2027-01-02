@@ -1,10 +1,11 @@
 {
- "code": 56,
- "name": "5.6",
- "file": "Sklarna-5.6.apk",
+ "code": 57,
+ "name": "5.7",
+ "file": "Sklarna-5.7.apk",
  "size": 10120649,
- "sha256": "34e92d5862bc883e76dfd4197c4110b0a33d04dcbcd8ce16e1dc952be8fbb125",
+ "sha256": "a00d5db0082fbc09338e3288ddf04e9f14f0e43a4a17422df276f3a946d71c6f",
  "news": [
-  "Drobné novinky ve hře"
+  "Hezčí počítadlo při ohňostroji",
+  "V nápovědě je vysvětlené, jak se počítají body z ohňostroje"
  ]
 }
