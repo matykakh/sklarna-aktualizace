@@ -1,11 +1,10 @@
 {
- "code": 55,
- "name": "5.5",
- "file": "Sklarna-5.5.apk",
- "size": 10087751,
- "sha256": "65983f879aeae14bfccaa8969636ec73b8cef3ce2bc534d9efc739070b028d04",
+ "code": 56,
+ "name": "5.6",
+ "file": "Sklarna-5.6.apk",
+ "size": 10120649,
+ "sha256": "34e92d5862bc883e76dfd4197c4110b0a33d04dcbcd8ce16e1dc952be8fbb125",
  "news": [
-  "Ohňostroj dává víc skóre: každý smazaný dílek má body a srážky power-upů zvedají násobič až na ×10",
-  "Obrázky cílů už před úrovní nepřečuhují z rámečku"
+  "Drobné novinky ve hře"
  ]
 }
