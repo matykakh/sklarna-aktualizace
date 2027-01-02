@@ -1,11 +1,11 @@
 {
- "code": 33,
- "name": "3.5",
- "file": "Kota-313-3.5.apk",
+ "code": 34,
+ "name": "3.6",
+ "file": "Kota-313-3.6.apk",
  "size": 66046371,
- "sha256": "468d44fe18e195bcb059da1eb56bcdfea2b1457ed94114c089ed9aa5cb661d80",
+ "sha256": "e862eebb11ce3a3ec9fb365e0186664f76445605bfd9e0070f5168ab2ab8c537",
  "news": [
-  "V Nekonečném tažení je nahoře místo Hotovo nápis Poražené vlny a jejich počet.",
+  "V Nekonečném tažení je nahoře místo Hotovo Poražené vlny: a jejich počet.",
   "Novinka z minula: Nekonečné tažení v hlavním menu. Každý den po půlnoci jiná mapa a za každých deset vln hvězda."
  ]
 }
