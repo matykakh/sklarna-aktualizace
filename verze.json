@@ -1,11 +1,11 @@
 {
- "code": 57,
- "name": "5.7",
- "file": "Sklarna-5.7.apk",
- "size": 10120649,
- "sha256": "a00d5db0082fbc09338e3288ddf04e9f14f0e43a4a17422df276f3a946d71c6f",
+ "code": 58,
+ "name": "5.8",
+ "file": "Sklarna-5.8.apk",
+ "size": 10449817,
+ "sha256": "804bdc886153bcdef6d09c116bbb93ba7d0825505e6f55245be4fee799821a08",
  "news": [
-  "Hezčí počítadlo při ohňostroji",
-  "V nápovědě je vysvětlené, jak se počítají body z ohňostroje"
+  "16 nových dražších emotů od 1 600 do 6 000 mincí, třeba Upír, Samuraj, Kraken nebo Císař klenotů",
+  "Ceny a jména emotů se v obchodě vejdou i na menší displej"
  ]
 }
